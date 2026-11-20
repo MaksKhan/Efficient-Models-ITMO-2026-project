@@ -1,0 +1,4 @@
+# Local upload/download tooling; not needed inside the GPU notebook.
+kaggle==2.2.5
+kagglehub==1.0.3
+six==1.17.0
