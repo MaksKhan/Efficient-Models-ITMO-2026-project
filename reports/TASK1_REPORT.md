@@ -33,7 +33,28 @@ Pytest: 27 passed, 10 skipped, 0 failures, 0 errors.
 
 ## GPU-проверки Kaggle
 
-Ещё не выполнено. Подготовлен standalone запуск; результатов GPU пока нет.
+Статус: **PASS**, 23 проверочных матриц. Дата UTC: `2026-11-20T22:57:35.522048+00:00`.
+Pytest: 37 passed, 0 skipped, 0 failures, 0 errors.
+
+- Python: `3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]`.
+- PyTorch: `2.5.1+cu124`; Triton: `3.1.0`; CUDA runtime: `12.4`.
+- Устройство: `Tesla T4`.
+- Seed: `20261120`.
+- SHA256 набора исходников: `8db74160e8923c2739800d203d6d493fc40bf3c0735e23893faa0ca17dc963e6`.
+- Исходный JSON: [task1_gpu_validation.json](../results/kaggle/task1_gpu_validation.json).
+
+Запуск: [Kaggle notebook](https://www.kaggle.com/code/makskhan/llm-int4-project-task1-validation), версия 2. [Receipt загрузки](../results/kaggle/download_receipt.json), [JUnit](../results/kaggle/task1_pytest.xml), [лог](../results/kaggle/llm-int4-project-task1-validation.log). SHA256 исходников и архива совпали с локальным кодом. Использовано одно устройство `cuda:0`.
+
+Для каждой матрицы проверены точное совпадение packed bytes и FP16-масштабов с PyTorch, знаки, диапазон INT4, нулевой padding, конечность восстановления и ошибка не более 0,50001 масштаба.
+
+| Случай | Форма W | Ошибки байтов / масштабов | MAE | RMSE | Max abs error | Packed / total compression |
+|---|---|---:|---:|---:|---:|---:|
+| llama_q_o_proj | [2048, 2048] | 0 / 0 | 0.002004237 | 0.002345562 | 0.007202148 | 4.0000× / 3.8788× |
+| llama_k_v_proj | [512, 2048] | 0 / 0 | 0.00200275 | 0.002343834 | 0.006729126 | 4.0000× / 3.8788× |
+| llama_gate_up_proj | [8192, 2048] | 0 / 0 | 0.002004799 | 0.002345995 | 0.007751465 | 4.0000× / 3.8788× |
+| llama_down_proj | [2048, 8192] | 0 / 0 | 0.002004981 | 0.002346356 | 0.007766724 | 4.0000× / 3.8788× |
+| llama_lm_head | [128256, 2048] | 0 / 0 | 0.002004306 | 0.002345435 | 0.008361816 | 4.0000× / 3.8788× |
+
 
 ## Воспроизведение
 

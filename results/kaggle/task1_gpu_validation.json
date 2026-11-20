@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-20T22:57:35.522048+00:00",
+  "seed": 20261120,
+  "group_size": 128,
+  "quantized_range": [
+    -7,
+    7
+  ],
+  "rounding": "nearest_ties_to_even",
+  "scale_dtype": "float16",
+  "source": {
+    "sha256": "8db74160e8923c2739800d203d6d493fc40bf3c0735e23893faa0ca17dc963e6",
+    "files": {
+      "src/llm_int4/__init__.py": "6ef1436afcc8509ae2f10cb91453c23b5f4710978882428a37328f913d6d6c90",
+      "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
+      "src/llm_int4/kernels.py": "8b83791266736072ded2206d724b7a9bf2737ff05ea724a0efe27472f42b1597",
+      "src/llm_int4/quantize.py": "be443f694f6096b7423d50af5b38d36437af38ddcb658178a69456d8c5ea3b9f",
+      "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
+      "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
+      "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
+      "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
+      "pyproject.toml": "c372a38ee10317a4e20c1bb69a0b62a07fa3be0c135baa6d70b45bbd89bfeae8"
+    }
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.5.1+cu124",
+    "cuda_runtime": "12.4",
+    "device": "cuda",
+    "cuda_available": true,
+    "triton": "3.1.0",
+    "gpu": "Tesla T4",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "device_total_memory_bytes": 15636037632,
+    "visible_gpu_count": 2
+  },
+  "scope": "synthetic FP16 matrices; no model inference or task-2 matmul",
+  "cases": [
+    {
+      "name": "zeros",
+      "shape": [
+        3,
+        129
+      ],
+      "input_stride": [
+        129,
+        1
+      ],
+      "packed_shape": [
+        3,
+        65
+      ],
+      "scale_shape": [
+        3,
+        2
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_absolute_error": 0.0,
+      "max_error_in_scale_units": 0.0,
+      "original_fp16_bytes": 774,
+      "packed_bytes": 195,
+      "scale_bytes": 12,
+      "total_bytes": 207,
+      "packed_compression": 3.9692307692307693,
+      "total_compression": 3.739130434782609,
+      "passed": true,
+      "peak_allocated_bytes": 16384
+    },
+    {
+      "name": "positive_constant",
+      "shape": [
+        3,
+        256
+      ],
+      "input_stride": [
+        256,
+        1
+      ],
+      "packed_shape": [
+        3,
+        128
+      ],
+      "scale_shape": [
+        3,
+        2
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.00048828125,
+      "rmse": 0.00048828125,
+      "max_absolute_error": 0.00048828125,
+      "max_error_in_scale_units": 0.0017094017239287496,
+      "original_fp16_bytes": 1536,
+      "packed_bytes": 384,
+      "scale_bytes": 12,
+      "total_bytes": 396,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 23040
+    },
+    {
+      "name": "negative_constant",
+      "shape": [
+        3,
+        256
+      ],
+      "input_stride": [
+        256,
+        1
+      ],
+      "packed_shape": [
+        3,
+        128
+      ],
+      "scale_shape": [
+        3,
+        2
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.00048828125,
+      "rmse": 0.00048828125,
+      "max_absolute_error": 0.00048828125,
+      "max_error_in_scale_units": 0.0017094017239287496,
+      "original_fp16_bytes": 1536,
+      "packed_bytes": 384,
+      "scale_bytes": 12,
+      "total_bytes": 396,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 23040
+    },
+    {
+      "name": "rounding_ties",
+      "shape": [
+        1,
+        10
+      ],
+      "input_stride": [
+        10,
+        1
+      ],
+      "packed_shape": [
+        1,
+        5
+      ],
+      "scale_shape": [
+        1,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.4000000059604645,
+      "rmse": 0.4472135901451111,
+      "max_absolute_error": 0.5,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 20,
+      "packed_bytes": 5,
+      "scale_bytes": 2,
+      "total_bytes": 7,
+      "packed_compression": 4.0,
+      "total_compression": 2.857142857142857,
+      "passed": true,
+      "peak_allocated_bytes": 7168
+    },
+    {
+      "name": "tiny_subnormals",
+      "shape": [
+        1,
+        5
+      ],
+      "input_stride": [
+        5,
+        1
+      ],
+      "packed_shape": [
+        1,
+        3
+      ],
+      "scale_shape": [
+        1,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_absolute_error": 0.0,
+      "max_error_in_scale_units": 0.0,
+      "original_fp16_bytes": 10,
+      "packed_bytes": 3,
+      "scale_bytes": 2,
+      "total_bytes": 5,
+      "packed_compression": 3.3333333333333335,
+      "total_compression": 2.0,
+      "passed": true,
+      "peak_allocated_bytes": 7168
+    },
+    {
+      "name": "fp16_limits",
+      "shape": [
+        1,
+        5
+      ],
+      "input_stride": [
+        5,
+        1
+      ],
+      "packed_shape": [
+        1,
+        3
+      ],
+      "scale_shape": [
+        1,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 1875.2000732421875,
+      "rmse": 2954.849609375,
+      "max_absolute_error": 4672.0,
+      "max_error_in_scale_units": 0.4991452991962433,
+      "original_fp16_bytes": 10,
+      "packed_bytes": 3,
+      "scale_bytes": 2,
+      "total_bytes": 5,
+      "packed_compression": 3.3333333333333335,
+      "total_compression": 2.0,
+      "passed": true,
+      "peak_allocated_bytes": 7168
+    },
+    {
+      "name": "normal_1x1",
+      "shape": [
+        1,
+        1
+      ],
+      "input_stride": [
+        1,
+        1
+      ],
+      "packed_shape": [
+        1,
+        1
+      ],
+      "scale_shape": [
+        1,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.0001220703125,
+      "rmse": 0.0001220703125,
+      "max_absolute_error": 0.0001220703125,
+      "max_error_in_scale_units": 0.0016155089251697063,
+      "original_fp16_bytes": 2,
+      "packed_bytes": 1,
+      "scale_bytes": 2,
+      "total_bytes": 3,
+      "packed_compression": 2.0,
+      "total_compression": 0.6666666666666666,
+      "passed": true,
+      "peak_allocated_bytes": 7168
+    },
+    {
+      "name": "normal_3x127",
+      "shape": [
+        3,
+        127
+      ],
+      "input_stride": [
+        127,
+        1
+      ],
+      "packed_shape": [
+        3,
+        64
+      ],
+      "scale_shape": [
+        3,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.10051204264163971,
+      "rmse": 0.11660481244325638,
+      "max_absolute_error": 0.2288818359375,
+      "max_error_in_scale_units": 0.49967968463897705,
+      "original_fp16_bytes": 762,
+      "packed_bytes": 192,
+      "scale_bytes": 6,
+      "total_bytes": 198,
+      "packed_compression": 3.96875,
+      "total_compression": 3.8484848484848486,
+      "passed": true,
+      "peak_allocated_bytes": 12800
+    },
+    {
+      "name": "normal_3x128",
+      "shape": [
+        3,
+        128
+      ],
+      "input_stride": [
+        128,
+        1
+      ],
+      "packed_shape": [
+        3,
+        64
+      ],
+      "scale_shape": [
+        3,
+        1
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.108247309923172,
+      "rmse": 0.12776102125644684,
+      "max_absolute_error": 0.267822265625,
+      "max_error_in_scale_units": 0.4990900754928589,
+      "original_fp16_bytes": 768,
+      "packed_bytes": 192,
+      "scale_bytes": 6,
+      "total_bytes": 198,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 12800
+    },
+    {
+      "name": "normal_3x129",
+      "shape": [
+        3,
+        129
+      ],
+      "input_stride": [
+        129,
+        1
+      ],
+      "packed_shape": [
+        3,
+        65
+      ],
+      "scale_shape": [
+        3,
+        2
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.10087581723928452,
+      "rmse": 0.11813711374998093,
+      "max_absolute_error": 0.24072265625,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 774,
+      "packed_bytes": 195,
+      "scale_bytes": 12,
+      "total_bytes": 207,
+      "packed_compression": 3.9692307692307693,
+      "total_compression": 3.739130434782609,
+      "passed": true,
+      "peak_allocated_bytes": 16384
+    },
+    {
+      "name": "normal_7x257",
+      "shape": [
+        7,
+        257
+      ],
+      "input_stride": [
+        257,
+        1
+      ],
+      "packed_shape": [
+        7,
+        129
+      ],
+      "scale_shape": [
+        7,
+        3
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.09465523064136505,
+      "rmse": 0.11092231422662735,
+      "max_absolute_error": 0.2490234375,
+      "max_error_in_scale_units": 0.4997091293334961,
+      "original_fp16_bytes": 3598,
+      "packed_bytes": 903,
+      "scale_bytes": 42,
+      "total_bytes": 945,
+      "packed_compression": 3.9844961240310077,
+      "total_compression": 3.8074074074074074,
+      "passed": true,
+      "peak_allocated_bytes": 56832
+    },
+    {
+      "name": "normal_2x1153",
+      "shape": [
+        2,
+        1153
+      ],
+      "input_stride": [
+        1153,
+        1
+      ],
+      "packed_shape": [
+        2,
+        577
+      ],
+      "scale_shape": [
+        2,
+        10
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.10147718340158463,
+      "rmse": 0.11799208074808121,
+      "max_absolute_error": 0.258056640625,
+      "max_error_in_scale_units": 0.49971893429756165,
+      "original_fp16_bytes": 4612,
+      "packed_bytes": 1154,
+      "scale_bytes": 40,
+      "total_bytes": 1194,
+      "packed_compression": 3.996533795493934,
+      "total_compression": 3.862646566164154,
+      "passed": true,
+      "peak_allocated_bytes": 68608
+    },
+    {
+      "name": "normal_small_scale",
+      "shape": [
+        11,
+        513
+      ],
+      "input_stride": [
+        513,
+        1
+      ],
+      "packed_shape": [
+        11,
+        257
+      ],
+      "scale_shape": [
+        11,
+        5
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 9.742021939018741e-05,
+      "rmse": 0.00011405989062041044,
+      "max_absolute_error": 0.00023794174194335938,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 11286,
+      "packed_bytes": 2827,
+      "scale_bytes": 110,
+      "total_bytes": 2937,
+      "packed_compression": 3.992217898832685,
+      "total_compression": 3.842696629213483,
+      "passed": true,
+      "peak_allocated_bytes": 163840
+    },
+    {
+      "name": "normal_large_scale",
+      "shape": [
+        11,
+        513
+      ],
+      "input_stride": [
+        513,
+        1
+      ],
+      "packed_shape": [
+        11,
+        257
+      ],
+      "scale_shape": [
+        11,
+        5
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 101.14924621582031,
+      "rmse": 117.92926025390625,
+      "max_absolute_error": 295.5,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 11286,
+      "packed_bytes": 2827,
+      "scale_bytes": 110,
+      "total_bytes": 2937,
+      "packed_compression": 3.992217898832685,
+      "total_compression": 3.842696629213483,
+      "passed": true,
+      "peak_allocated_bytes": 163840
+    },
+    {
+      "name": "uniform",
+      "shape": [
+        5,
+        513
+      ],
+      "input_stride": [
+        513,
+        1
+      ],
+      "packed_shape": [
+        5,
+        257
+      ],
+      "scale_shape": [
+        5,
+        5
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.14098630845546722,
+      "rmse": 0.16301751136779785,
+      "max_absolute_error": 0.28466796875,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 5130,
+      "packed_bytes": 1285,
+      "scale_bytes": 50,
+      "total_bytes": 1335,
+      "packed_compression": 3.992217898832685,
+      "total_compression": 3.842696629213483,
+      "passed": true,
+      "peak_allocated_bytes": 77824
+    },
+    {
+      "name": "group_outliers",
+      "shape": [
+        3,
+        257
+      ],
+      "input_stride": [
+        257,
+        1
+      ],
+      "packed_shape": [
+        3,
+        129
+      ],
+      "scale_shape": [
+        3,
+        3
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.06552073359489441,
+      "rmse": 1.2223726511001587,
+      "max_absolute_error": 24.0,
+      "max_error_in_scale_units": 0.49776896834373474,
+      "original_fp16_bytes": 1542,
+      "packed_bytes": 387,
+      "scale_bytes": 18,
+      "total_bytes": 405,
+      "packed_compression": 3.9844961240310077,
+      "total_compression": 3.8074074074074074,
+      "passed": true,
+      "peak_allocated_bytes": 27136
+    },
+    {
+      "name": "noncontiguous_transpose",
+      "shape": [
+        7,
+        257
+      ],
+      "input_stride": [
+        1,
+        7
+      ],
+      "packed_shape": [
+        7,
+        129
+      ],
+      "scale_shape": [
+        7,
+        3
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.09287558495998383,
+      "rmse": 0.1089882180094719,
+      "max_absolute_error": 0.2451171875,
+      "max_error_in_scale_units": 0.4996448755264282,
+      "original_fp16_bytes": 3598,
+      "packed_bytes": 903,
+      "scale_bytes": 42,
+      "total_bytes": 945,
+      "packed_compression": 3.9844961240310077,
+      "total_compression": 3.8074074074074074,
+      "passed": true,
+      "peak_allocated_bytes": 58880
+    },
+    {
+      "name": "noncontiguous_columns",
+      "shape": [
+        7,
+        257
+      ],
+      "input_stride": [
+        514,
+        2
+      ],
+      "packed_shape": [
+        7,
+        129
+      ],
+      "scale_shape": [
+        7,
+        3
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.09283265471458435,
+      "rmse": 0.10874826461076736,
+      "max_absolute_error": 0.2275390625,
+      "max_error_in_scale_units": 0.49966734647750854,
+      "original_fp16_bytes": 3598,
+      "packed_bytes": 903,
+      "scale_bytes": 42,
+      "total_bytes": 945,
+      "packed_compression": 3.9844961240310077,
+      "total_compression": 3.8074074074074074,
+      "passed": true,
+      "peak_allocated_bytes": 62464
+    },
+    {
+      "name": "llama_q_o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "input_stride": [
+        2048,
+        1
+      ],
+      "packed_shape": [
+        2048,
+        1024
+      ],
+      "scale_shape": [
+        2048,
+        16
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.002004236914217472,
+      "rmse": 0.0023455615155398846,
+      "max_absolute_error": 0.0072021484375,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 8388608,
+      "packed_bytes": 2097152,
+      "scale_bytes": 65536,
+      "total_bytes": 2162688,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 113379328
+    },
+    {
+      "name": "llama_k_v_proj",
+      "shape": [
+        512,
+        2048
+      ],
+      "input_stride": [
+        2048,
+        1
+      ],
+      "packed_shape": [
+        512,
+        1024
+      ],
+      "scale_shape": [
+        512,
+        16
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.002002750290557742,
+      "rmse": 0.0023438341449946165,
+      "max_absolute_error": 0.0067291259765625,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 2097152,
+      "packed_bytes": 524288,
+      "scale_bytes": 16384,
+      "total_bytes": 540672,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 28346368
+    },
+    {
+      "name": "llama_gate_up_proj",
+      "shape": [
+        8192,
+        2048
+      ],
+      "input_stride": [
+        2048,
+        1
+      ],
+      "packed_shape": [
+        8192,
+        1024
+      ],
+      "scale_shape": [
+        8192,
+        16
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.00200479943305254,
+      "rmse": 0.0023459945805370808,
+      "max_absolute_error": 0.00775146484375,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 33554432,
+      "packed_bytes": 8388608,
+      "scale_bytes": 262144,
+      "total_bytes": 8650752,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 453511168
+    },
+    {
+      "name": "llama_down_proj",
+      "shape": [
+        2048,
+        8192
+      ],
+      "input_stride": [
+        8192,
+        1
+      ],
+      "packed_shape": [
+        2048,
+        4096
+      ],
+      "scale_shape": [
+        2048,
+        64
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.00200498104095459,
+      "rmse": 0.002346356399357319,
+      "max_absolute_error": 0.0077667236328125,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 33554432,
+      "packed_bytes": 8388608,
+      "scale_bytes": 262144,
+      "total_bytes": 8650752,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 453511168
+    },
+    {
+      "name": "llama_lm_head",
+      "shape": [
+        128256,
+        2048
+      ],
+      "input_stride": [
+        2048,
+        1
+      ],
+      "packed_shape": [
+        128256,
+        1024
+      ],
+      "scale_shape": [
+        128256,
+        16
+      ],
+      "triton_executed": true,
+      "scale_mismatches": 0,
+      "packed_byte_mismatches": 0,
+      "mae": 0.0020043058320879936,
+      "rmse": 0.002345434622839093,
+      "max_absolute_error": 0.00836181640625,
+      "max_error_in_scale_units": 0.5,
+      "original_fp16_bytes": 525336576,
+      "packed_bytes": 131334144,
+      "scale_bytes": 4104192,
+      "total_bytes": 135438336,
+      "packed_compression": 4.0,
+      "total_compression": 3.878787878787879,
+      "passed": true,
+      "peak_allocated_bytes": 7100614656
+    }
+  ],
+  "passed": true,
+  "case_count": 23
+}

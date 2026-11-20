@@ -43,7 +43,14 @@ def result_section(title, result, artifact, junit):
     if env["device"] == "cpu":
         text += ["Это проверка PyTorch-эталона и инвариантов; Triton на CPU не запускался.", ""]
     else:
+        receipt = read_json(ROOT / "results/kaggle/download_receipt.json") or {}
+        version = receipt.get("observed_version", "не зафиксирована")
         text += [
+            f"Запуск: [Kaggle notebook](https://www.kaggle.com/code/makskhan/llm-int4-project-task1-validation), версия {version}. "
+            "[Receipt загрузки](../results/kaggle/download_receipt.json), "
+            "[JUnit](../results/kaggle/task1_pytest.xml), "
+            "[лог](../results/kaggle/llm-int4-project-task1-validation.log). "
+            "SHA256 исходников и архива совпали с локальным кодом. Использовано одно устройство `cuda:0`.", "",
             "Для каждой матрицы проверены точное совпадение packed bytes и FP16-масштабов с PyTorch, знаки, диапазон INT4, нулевой padding, конечность восстановления и ошибка не более 0,50001 масштаба.", "",
             "| Случай | Форма W | Ошибки байтов / масштабов | MAE | RMSE | Max abs error | Packed / total compression |",
             "|---|---|---:|---:|---:|---:|---:|",

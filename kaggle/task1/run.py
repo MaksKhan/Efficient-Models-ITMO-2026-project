@@ -28,35 +28,36 @@ if not torch.cuda.is_available():
 gpu = torch.cuda.get_device_name(0)
 capability = torch.cuda.get_device_capability(0)
 print('GPU:', gpu, 'compute capability:', capability, flush=True)
+run_python = sys.executable
 # T4 (sm75) needs an explicitly compatible PyTorch/Triton pair.
 # Restart Python for actual checks after installation; no stale imported modules.
 if capability[0] < 8:
     if not ((3, 10) <= sys.version_info[:2] <= (3, 12)):
-        raise RuntimeError('The T4 validation environment requires Python 3.10-3.12')
-    expected = {'torch': '2.5.1', 'triton': '3.1.0'}
-    required = []
-    for package, version in expected.items():
-        try:
-            installed = importlib.metadata.version(package).split('+')[0]
-        except importlib.metadata.PackageNotFoundError:
-            installed = None
-        if installed != version:
-            required.append(package + '==' + version)
-    if required:
-        subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', *required], check=True)
-try:
-    importlib.metadata.version('pytest')
-except importlib.metadata.PackageNotFoundError:
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'pytest>=8,<9'], check=True)
+        # Current Kaggle images may use Python 3.13, without older Triton wheels.
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'uv>=0.8,<1'], check=True)
+        venv = '/tmp/task1-py312'
+        subprocess.run([sys.executable, '-m', 'uv', 'venv', '--python', '3.12', venv], check=True)
+        run_python = venv + '/bin/python'
+        subprocess.run([
+            sys.executable, '-m', 'uv', 'pip', 'install', '--python', run_python,
+            'torch==2.5.1', 'triton==3.1.0', 'pytest>=8,<9',
+        ], check=True)
+    else:
+        subprocess.run([
+            run_python, '-m', 'pip', 'install', '--quiet',
+            'torch==2.5.1', 'triton==3.1.0', 'pytest>=8,<9',
+        ], check=True)
+else:
+    subprocess.run([run_python, '-m', 'pip', 'install', '--quiet', 'pytest>=8,<9'], check=True)
 
 out = Path('/kaggle/working')
 (out / 'task1_bundle.json').write_text(json.dumps({'archive_sha256': ARCHIVE_SHA256}, indent=2) + '\n')
 subprocess.run([
-    sys.executable, '-m', 'pytest', 'tests/test_reference.py', 'tests/test_gpu.py',
+    run_python, '-m', 'pytest', 'tests/test_reference.py', 'tests/test_gpu.py',
     '-q', '--junitxml=/kaggle/working/task1_pytest.xml',
 ], cwd=root, check=True)
 subprocess.run([
-    sys.executable, 'scripts/run_task1.py', '--device', 'cuda', '--large',
+    run_python, 'scripts/run_task1.py', '--device', 'cuda', '--large',
     '--output', '/kaggle/working/task1_gpu_validation.json',
 ], cwd=root, check=True)
 print('TASK1_GPU_VALIDATION_COMPLETE', flush=True)
