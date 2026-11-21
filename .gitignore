@@ -1,5 +1,6 @@
 .venv/
 .venv-tools/
+.venv-cpu/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -8,3 +9,4 @@ __pycache__/
 build/
 dist/
 .kaggle/
+quantized_model/

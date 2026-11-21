@@ -1,0 +1,37 @@
+{
+  "notebook": "makskhan/llm-int4-project-smoke",
+  "requested_version": 1,
+  "observed_version": 1,
+  "files": [
+    {
+      "file": "bundle.json",
+      "bytes": 78,
+      "sha256": "4d8dd1c0040e47b7911970dd64a0ac637cec2d19acb0477ff822e60053182b97"
+    },
+    {
+      "file": "pytest.xml",
+      "bytes": 7918,
+      "sha256": "3b35d77e131bc5edd9cea51f671b48c6beb8b309726b797f3702c10fb24b3fff"
+    },
+    {
+      "file": "results/baseline_ppl.json",
+      "bytes": 981,
+      "sha256": "60a57378c936eb392a8a0844e212bbd8c8fe5705aae9b1dae807cbd2941c96c1"
+    },
+    {
+      "file": "results/quantized_ppl.json",
+      "bytes": 980,
+      "sha256": "84382a62ddaf394d1a6fd6178681e5c1992a3351750e3809ef1a5853757e6e7f"
+    },
+    {
+      "file": "results/task4_integration.json",
+      "bytes": 84938,
+      "sha256": "655b5489e387f50345ce085255a4e1a888f0d71b4bc66fdd0d5e978b4c9150bf"
+    },
+    {
+      "file": "results/task5_evaluation.json",
+      "bytes": 20298,
+      "sha256": "f0d55853bab7339604b6b863d16df7fcc025705207d67290b33dd676074955b6"
+    }
+  ]
+}

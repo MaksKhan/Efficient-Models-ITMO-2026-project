@@ -1,0 +1,46 @@
+{
+  "notebook": "makskhan/llm-int4-project-evaluate",
+  "version": 1,
+  "files": [
+    {
+      "file": "quantized_model/chat_template.jinja",
+      "bytes": 3827,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/config.json",
+      "bytes": 884,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/generation_config.json",
+      "bytes": 234,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/quantization.json",
+      "bytes": 83231,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/quantized_state.pt",
+      "bytes": 1162738631,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/special_tokens_map.json",
+      "bytes": 454,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/tokenizer.json",
+      "bytes": 17209920,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    },
+    {
+      "file": "quantized_model/tokenizer_config.json",
+      "bytes": 50641,
+      "method": "GET Range bytes=0-0; length verified; not downloaded"
+    }
+  ]
+}

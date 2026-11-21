@@ -1,0 +1,12 @@
+{
+  "notebook": "makskhan/llm-int4-project-assets",
+  "requested_version": 1,
+  "observed_version": 1,
+  "files": [
+    {
+      "file": "llm_int4_assets/asset_manifest.json",
+      "bytes": 5361,
+      "sha256": "5ada89052a170d89945495242b9d986b55ca278fb3626749e472ad9d4151f97b"
+    }
+  ]
+}

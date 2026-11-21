@@ -1,0 +1,624 @@
+{
+  "mode": "smoke",
+  "passed": true,
+  "environment": {
+    "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "cuda_available": true,
+    "triton": "3.6.0",
+    "gpu": "NVIDIA L4",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "device_total_memory_bytes": 23659151360,
+    "visible_gpu_count": 4
+  },
+  "transformers": "4.57.6",
+  "source": {
+    "sha256": "05d7057af3550fa73db002d5ee7c77a061b0da36e6786e5cf43b159572bbbfd6",
+    "files": {
+      "src/llm_int4/__init__.py": "6461f306bdbd1740e2886b7203da0000e5374611caec5f9248efb691beb8873d",
+      "src/llm_int4/evaluation.py": "e28b96bc18a260414e8bbab4c24dd3d1eb25ed4fe0010d00c8ddaf33655babd2",
+      "src/llm_int4/experiments.py": "29f21c965c9a160c4fbbf40e8d86cd37fbf10644391ff045a18efad7a014ae5d",
+      "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
+      "src/llm_int4/kernels.py": "8b83791266736072ded2206d724b7a9bf2737ff05ea724a0efe27472f42b1597",
+      "src/llm_int4/linear.py": "4dd9f68106ae4b1af3f8c2358893ee862c455dee5ada71edba85dd08b25414d3",
+      "src/llm_int4/matmul.py": "f6f6dc827b1505277f6beaeca752c8898e1e67305ac91f60488095a8ed77beab",
+      "src/llm_int4/matmul_kernel.py": "6c8881621a828cbb03c1fd8af284af3b76db3e42eecc13825949655fa689fd0b",
+      "src/llm_int4/quantize.py": "be443f694f6096b7423d50af5b38d36437af38ddcb658178a69456d8c5ea3b9f",
+      "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
+      "tests/test_evaluation.py": "231d0e83b86386c22d657f50209aff097e4ffdd8a0290b9e8272eff428956753",
+      "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
+      "tests/test_linear.py": "6484002a9da5b629d15d9fb199aa7167ef1f09ccbc2147492fbea613f0575e70",
+      "tests/test_matmul.py": "743b7ad3f0316ec0cc7d15ba83698f3c51803d08a645831b05edcbffac4c0052",
+      "tests/test_matmul_gpu.py": "c30a13bfd670c58fc6fa1295ed0a72b6a880749d81275aeefc47fc814f843554",
+      "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
+      "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
+      "scripts/run_task2.py": "c081f36c5d8b3e728dfff088cdfff99509bb8eb8821f3b6f85f32e878ed73a87",
+      "scripts/run_task3.py": "dd16e29ab9b7ae2820cce261756557f3520ac0878df0e5c9ff3bd952d1683cee",
+      "scripts/run_task45.py": "8f50f45c36f55f2ee30e9c6aa0a32f2411abd8d95d1eb3dd1aeb8927e5b330ec",
+      "pyproject.toml": "c372a38ee10317a4e20c1bb69a0b62a07fa3be0c135baa6d70b45bbd89bfeae8"
+    }
+  },
+  "assets": {
+    "model_id": "unsloth/Llama-3.2-1B-Instruct",
+    "model_revision": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+    "dataset_id": "Salesforce/wikitext",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dataset_config": "wikitext-2-raw-v1",
+    "split": "test",
+    "text_rows": 4358,
+    "text_join": "\\n\\n",
+    "add_special_tokens": true,
+    "chat_template": false,
+    "token_count": 289077,
+    "transformers": "4.57.6",
+    "torch": "2.10.0+cu128",
+    "files": {
+      "model/README.md": {
+        "bytes": 5743,
+        "sha256": "691f034445e79cee0fac0558363db74cf664ec68cf22df82db398049610d9133"
+      },
+      "model/chat_template.jinja": {
+        "bytes": 3827,
+        "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
+      },
+      "model/config.json": {
+        "bytes": 894,
+        "sha256": "dfb67fd8afe73a1c75245824ef9d64a6ba8983025447e3bf76aa1ea57ee46152"
+      },
+      "model/generation_config.json": {
+        "bytes": 239,
+        "sha256": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c"
+      },
+      "model/model.safetensors": {
+        "bytes": 2471645608,
+        "sha256": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f"
+      },
+      "model/special_tokens_map.json": {
+        "bytes": 454,
+        "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f"
+      },
+      "model/tokenizer.json": {
+        "bytes": 17209920,
+        "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+      },
+      "model/tokenizer_config.json": {
+        "bytes": 54669,
+        "sha256": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458"
+      },
+      "wheels/certifi-2026.11.20-py3-none-any.whl": {
+        "bytes": 127913,
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+      },
+      "wheels/charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 257601,
+        "sha256": "3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649"
+      },
+      "wheels/filelock-4.2.12-py3-none-any.whl": {
+        "bytes": 222442,
+        "sha256": "21decfec02f116ed4c954433cdb31f28c3b346b784543177b6d7059da2702ee9"
+      },
+      "wheels/fsspec-2026.9.0-py3-none-any.whl": {
+        "bytes": 221738,
+        "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+      },
+      "wheels/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "bytes": 4292483,
+        "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"
+      },
+      "wheels/huggingface_hub-0.36.2-py3-none-any.whl": {
+        "bytes": 566395,
+        "sha256": "48f0c8eac16145dfce371e9d2d7772854a4f591bcb56c9cf548accf531d54270"
+      },
+      "wheels/idna-3.20-py3-none-any.whl": {
+        "bytes": 69583,
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+      },
+      "wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 15720599,
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+      },
+      "wheels/packaging-26.3-py3-none-any.whl": {
+        "bytes": 129956,
+        "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+      },
+      "wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 849249,
+        "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+      },
+      "wheels/regex-2026.11.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 809234,
+        "sha256": "8a966a5afe94ed9fb06deeecd9e3e51c3a5ab7d920e13f8128338e3fcdfed2b0"
+      },
+      "wheels/requests-2.34.2-py3-none-any.whl": {
+        "bytes": 73075,
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+      },
+      "wheels/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "bytes": 516040,
+        "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774"
+      },
+      "wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "bytes": 3274982,
+        "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+      },
+      "wheels/tqdm-4.70.1-py3-none-any.whl": {
+        "bytes": 80199,
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+      },
+      "wheels/transformers-4.57.6-py3-none-any.whl": {
+        "bytes": 11993498,
+        "sha256": "4c9e9de11333ddfe5114bc872c9f370509198acf0b87a832a0ab9458e2bd0550"
+      },
+      "wheels/typing_extensions-4.16.0-py3-none-any.whl": {
+        "bytes": 45571,
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      "wheels/urllib3-2.8.0-py3-none-any.whl": {
+        "bytes": 135717,
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+      },
+      "wikitext2_test.parquet": {
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "wikitext2_test.txt": {
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      },
+      "wikitext2_test_tokens.pt": {
+        "bytes": 2314251,
+        "sha256": "577a74a1ffdfbd918c7acf16635ad2d322772085229f029ad82d2f97cd6d0352"
+      }
+    }
+  },
+  "benchmark_sha256": "c3afadbdda8a03ad0de3263def2988edc541910c7245b50a2ebf841ef6c8a2b2",
+  "seed": 20261121,
+  "created_at_utc": "2026-11-21T20:36:36.228754+00:00",
+  "generation_prompt": "The capital of France is",
+  "corpus_tokens": 4096,
+  "attention_backend": "sdpa",
+  "all_linear_including_lm_head": true,
+  "baseline": {
+    "storage": {
+      "unique_storage_bytes": 2471628800,
+      "by_dtype": {
+        "torch.bfloat16": 2471628800
+      },
+      "unique_storages": 146
+    },
+    "speed": {
+      "forward": [
+        {
+          "cuda_ms": {
+            "median": 26.299392700195312,
+            "min": 26.28607940673828,
+            "max": 26.394624710083008,
+            "p20": 26.28607940673828,
+            "p80": 26.299392700195312
+          },
+          "wall_ms": {
+            "median": 26.34229900002083,
+            "min": 26.32035299996005,
+            "max": 27.877736999926128,
+            "p20": 26.32035299996005,
+            "p80": 26.34229900002083
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 128,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            128,
+            128256
+          ],
+          "tokens_per_second": 4859.105122142102,
+          "requested_bytes_before": 2480149680,
+          "peak_requested_bytes": 2513507504,
+          "peak_allocated_bytes": 2515277824,
+          "peak_reserved_bytes": 2617245696
+        },
+        {
+          "cuda_ms": {
+            "median": 38.32217788696289,
+            "min": 36.30796813964844,
+            "max": 38.88947296142578,
+            "p20": 36.30796813964844,
+            "p80": 38.32217788696289
+          },
+          "wall_ms": {
+            "median": 38.36481600001207,
+            "min": 36.34146399997462,
+            "max": 38.922444000036194,
+            "p20": 36.34146399997462,
+            "p80": 38.36481600001207
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 512,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            512,
+            128256
+          ],
+          "tokens_per_second": 13345.561203782105,
+          "requested_bytes_before": 2480152752,
+          "peak_requested_bytes": 2613584048,
+          "peak_allocated_bytes": 2615419904,
+          "peak_reserved_bytes": 2749366272
+        },
+        {
+          "cuda_ms": {
+            "median": 141.02528381347656,
+            "min": 135.8592071533203,
+            "max": 143.36102294921875,
+            "p20": 135.8592071533203,
+            "p80": 141.02528381347656
+          },
+          "wall_ms": {
+            "median": 141.12277699996412,
+            "min": 135.910896999917,
+            "max": 143.44062199995733,
+            "p20": 135.910896999917,
+            "p80": 141.12277699996412
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 2048,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            2048,
+            128256
+          ],
+          "tokens_per_second": 14512.186080355552,
+          "requested_bytes_before": 2480165040,
+          "peak_requested_bytes": 3013890224,
+          "peak_allocated_bytes": 3015988224,
+          "peak_reserved_bytes": 3275751424
+        }
+      ],
+      "generation": {
+        "cuda_ms": {
+          "median": 563.6267700195312,
+          "min": 563.0352783203125,
+          "max": 564.21826171875,
+          "p20": 563.0352783203125,
+          "p80": 563.0352783203125
+        },
+        "wall_ms": {
+          "median": 563.6596989999703,
+          "min": 563.0609099999901,
+          "max": 564.2584879999504,
+          "p20": 563.0609099999901,
+          "p80": 563.0609099999901
+        },
+        "repeats": 2,
+        "warmup": 1,
+        "prompt_tokens": 6,
+        "new_tokens": 32,
+        "batch_size": 1,
+        "use_cache": true,
+        "do_sample": false,
+        "tokens_per_second": 56.77184311167453,
+        "token_ids": [
+          128000,
+          791,
+          6864,
+          315,
+          9822,
+          374,
+          12366,
+          13,
+          578,
+          469,
+          3168,
+          301,
+          22703,
+          374,
+          7559,
+          304,
+          12366,
+          13,
+          578,
+          469,
+          3168,
+          301,
+          22703,
+          374,
+          832,
+          315,
+          279,
+          1455,
+          11495,
+          61024,
+          304,
+          279,
+          1917,
+          13,
+          1102,
+          574,
+          5918,
+          369
+        ],
+        "text": "<|begin_of_text|>The capital of France is Paris. The Eiffel Tower is located in Paris. The Eiffel Tower is one of the most famous landmarks in the world. It was built for"
+      }
+    },
+    "ppl": {
+      "perplexity": 12.524959348550553,
+      "mean_nll": 2.527723401340955,
+      "total_nll": 10351.027328491211,
+      "predicted_tokens": 4095,
+      "corpus_tokens": 4096,
+      "window": 2048,
+      "stride": 1024,
+      "head_chunk": 128,
+      "windows": [
+        {
+          "window": 0,
+          "begin": 0,
+          "end": 2048,
+          "first_target": 1,
+          "targets": 2047,
+          "nll": 4677.95442199707,
+          "cumulative_tokens": 2047,
+          "cumulative_ppl": 9.828371840124927
+        },
+        {
+          "window": 1,
+          "begin": 1024,
+          "end": 3072,
+          "first_target": 2048,
+          "targets": 1024,
+          "nll": 2740.4346313476562,
+          "cumulative_tokens": 3071,
+          "cumulative_ppl": 11.19678320708934
+        },
+        {
+          "window": 2,
+          "begin": 2048,
+          "end": 4096,
+          "first_target": 3072,
+          "targets": 1024,
+          "nll": 2932.6382751464844,
+          "cumulative_tokens": 4095,
+          "cumulative_ppl": 12.524959348550553
+        }
+      ],
+      "elapsed_seconds": 0.5198429729999816,
+      "passed": true
+    }
+  },
+  "quantized": {
+    "storage": {
+      "unique_storage_bytes": 1162653696,
+      "by_dtype": {
+        "torch.bfloat16": 525471744,
+        "torch.int8": 617873408,
+        "torch.float16": 19308544
+      },
+      "unique_storages": 260
+    },
+    "speed": {
+      "forward": [
+        {
+          "cuda_ms": {
+            "median": 39.426048278808594,
+            "min": 39.03385543823242,
+            "max": 39.49465560913086,
+            "p20": 39.03385543823242,
+            "p80": 39.426048278808594
+          },
+          "wall_ms": {
+            "median": 39.459260999933576,
+            "min": 39.066817000048104,
+            "max": 39.5661250000785,
+            "p20": 39.066817000048104,
+            "p80": 39.459260999933576
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 128,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            128,
+            128256
+          ],
+          "tokens_per_second": 3243.851931241578,
+          "requested_bytes_before": 1171174576,
+          "peak_requested_bytes": 1204532400,
+          "peak_allocated_bytes": 1207179264,
+          "peak_reserved_bytes": 1337982976
+        },
+        {
+          "cuda_ms": {
+            "median": 104.72755432128906,
+            "min": 103.43014526367188,
+            "max": 105.19347381591797,
+            "p20": 103.43014526367188,
+            "p80": 104.72755432128906
+          },
+          "wall_ms": {
+            "median": 104.78617499995835,
+            "min": 103.5196889999952,
+            "max": 105.2546659999507,
+            "p20": 103.5196889999952,
+            "p80": 104.78617499995835
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 512,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            512,
+            128256
+          ],
+          "tokens_per_second": 4886.1407528254895,
+          "requested_bytes_before": 1171177648,
+          "peak_requested_bytes": 1304608944,
+          "peak_allocated_bytes": 1307321344,
+          "peak_reserved_bytes": 1470103552
+        },
+        {
+          "cuda_ms": {
+            "median": 404.34381103515625,
+            "min": 401.8892822265625,
+            "max": 411.1954040527344,
+            "p20": 401.8892822265625,
+            "p80": 404.34381103515625
+          },
+          "wall_ms": {
+            "median": 404.4480460000841,
+            "min": 401.9863359999363,
+            "max": 411.3209719999986,
+            "p20": 401.9863359999363,
+            "p80": 404.4480460000841
+          },
+          "repeats": 3,
+          "warmup": 3,
+          "m": 2048,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            2048,
+            128256
+          ],
+          "tokens_per_second": 5063.69117184355,
+          "requested_bytes_before": 1171189936,
+          "peak_requested_bytes": 1704915120,
+          "peak_allocated_bytes": 1707889664,
+          "peak_reserved_bytes": 1996488704
+        }
+      ],
+      "generation": {
+        "cuda_ms": {
+          "median": 917.6658020019531,
+          "min": 917.1222534179688,
+          "max": 918.2093505859375,
+          "p20": 917.1222534179688,
+          "p80": 917.1222534179688
+        },
+        "wall_ms": {
+          "median": 917.7062064999859,
+          "min": 917.144076999989,
+          "max": 918.2683359999828,
+          "p20": 917.144076999989,
+          "p80": 917.144076999989
+        },
+        "repeats": 2,
+        "warmup": 1,
+        "prompt_tokens": 6,
+        "new_tokens": 32,
+        "batch_size": 1,
+        "use_cache": true,
+        "do_sample": false,
+        "tokens_per_second": 34.86954732718209,
+        "token_ids": [
+          128000,
+          791,
+          6864,
+          315,
+          9822,
+          374,
+          12366,
+          13,
+          12366,
+          374,
+          279,
+          7928,
+          3363,
+          304,
+          9822,
+          323,
+          374,
+          3967,
+          369,
+          1202,
+          6366,
+          18112,
+          323,
+          9257,
+          3925,
+          13,
+          578,
+          3363,
+          374,
+          2162,
+          311,
+          1690,
+          11495,
+          13820,
+          11,
+          16483,
+          11,
+          323
+        ],
+        "text": "<|begin_of_text|>The capital of France is Paris. Paris is the largest city in France and is known for its beautiful architecture and rich history. The city is home to many famous artists, writers, and"
+      }
+    },
+    "ppl": {
+      "perplexity": 16.229832904360265,
+      "mean_nll": 2.786851085993542,
+      "total_nll": 11412.155197143555,
+      "predicted_tokens": 4095,
+      "corpus_tokens": 4096,
+      "window": 2048,
+      "stride": 1024,
+      "head_chunk": 128,
+      "windows": [
+        {
+          "window": 0,
+          "begin": 0,
+          "end": 2048,
+          "first_target": 1,
+          "targets": 2047,
+          "nll": 5205.752578735352,
+          "cumulative_tokens": 2047,
+          "cumulative_ppl": 12.71920595184488
+        },
+        {
+          "window": 1,
+          "begin": 1024,
+          "end": 3072,
+          "first_target": 2048,
+          "targets": 1024,
+          "nll": 2978.562530517578,
+          "cumulative_tokens": 3071,
+          "cumulative_ppl": 14.36841792376931
+        },
+        {
+          "window": 2,
+          "begin": 2048,
+          "end": 4096,
+          "first_target": 3072,
+          "targets": 1024,
+          "nll": 3227.840087890625,
+          "cumulative_tokens": 4095,
+          "cumulative_ppl": 16.229832904360265
+        }
+      ],
+      "elapsed_seconds": 1.5037261909999415,
+      "passed": true
+    }
+  },
+  "comparison": {
+    "ppl_absolute_change": 3.704873555809712,
+    "ppl_relative_change": 0.29579924794234613,
+    "storage_reduction": 2.1258512388541875,
+    "forward_speedup": {
+      "128": 0.6675821678481301,
+      "512": 0.3661247869771687,
+      "2048": 0.3489268359574045
+    },
+    "generation_speedup": 0.6142049547095211
+  }
+}

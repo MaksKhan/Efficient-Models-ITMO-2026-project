@@ -1,152 +1,194 @@
 # INT4-квантизация весов LLM на Triton
 
-Учебный проект: собственные GPU-кернели квантизации FP16-весов и инференса с INT4-весами для `unsloth/Llama-3.2-1B-Instruct`.
+Собственные кернели FP16 → INT4 и BF16 × INT4, квантизованный Linear и
+инференс `unsloth/Llama-3.2-1B-Instruct`. Код содержит комментарии к упаковке,
+тайлам, замене общих весов, сохранению модели и подсчёту perplexity.
 
-## Задание и статус
+## Задание и результаты
 
-| Этап | Что требуется | Статус |
+| Этап | Результат | Подробный отчёт |
 |---|---|---|
-| 1 | FP16 → INT4, упаковка в INT8/INT32 | Готово: Kaggle T4, 37 тестов и 23 проверочные матрицы прошли |
-| 2 | Умножение BF16-активаций на INT4-веса | Готово: Kaggle L4, 57 тестов и 30 умножений прошли |
-| 3 | Сравнение с BF16 matmul, 128/512/2048 токенов | Не реализовано |
-| 4 | `QuantLinear` и замена всех Linear в Llama | Не реализовано |
-| 5 | Скорость модели и perplexity на WikiText-2 | Не реализовано |
+| 1. Квантизация и упаковка | Kaggle T4: 37 тестов, 23 матрицы; payload 4×, с масштабами 3,8788× | [Этап 1](reports/TASK1_REPORT.md) |
+| 2. BF16 × INT4 | Kaggle L4: 57 тестов, 30 случаев; BF16 Tensor Cores, FP32 accumulation | [Этап 2](reports/TASK2_REPORT.md) |
+| 3. Сравнение matmul | Все 15 сочетаний форм и M; шесть конфигураций; текущий INT4 медленнее BF16 | [Этап 3](reports/TASK3_REPORT.md) |
+| 4. Настоящая Llama | Заменены все 113 Linear, включая lm_head; forward, генерация, checkpoint roundtrip | [Этап 4](reports/TASK4_REPORT.md) |
+| 5. Скорость и PPL | Полный WikiText-2 test, 289 076 целевых токенов; измерены обе модели | [Этап 5](reports/TASK5_REPORT.md) |
 
-Общий согласованный план: [LLM_INT4_PROJECT_PLAN.md](LLM_INT4_PROJECT_PLAN.md).
-Алгоритм, фактические проверки и ограничения первого этапа: [reports/TASK1_REPORT.md](reports/TASK1_REPORT.md).
+Итоговые числа: **PPL 11.637 → 15.300 (+31.48%); хранение модели 2,302 → 1,083 GiB (2,126× меньше)**
 
-Первый этап проверен на Kaggle Tesla T4: PyTorch `2.5.1+cu124`, Triton `3.1.0`, Python `3.12.3`. На всех 23 матрицах байты INT4 и FP16-масштабы точно совпали с PyTorch-эталоном. Проверены все пять уникальных размеров Linear Llama, включая `lm_head`. [GPU-результаты](results/kaggle/task1_gpu_validation.json), [JUnit](results/kaggle/task1_pytest.xml) и [лог запуска](results/kaggle/llm-int4-project-task1-validation.log) сохранены в репозитории.
+Корректность кернеля, потери качества и скорость — отдельные результаты.
+INT4-код работает, но ускорение не получилось: упаковка экономит память,
+а восстановление BF16-тайлов и текущая схема matmul добавляют вычисления.
 
-## Реализация первого этапа
+[Исходный согласованный план](LLM_INT4_PROJECT_PLAN.md) сохранён как документ
+начала проекта. Актуальные результаты и решения о доступе к GPU находятся
+в отчётах. Для этапов 2–5 действительно использована L4, без эмуляции BF16 на T4.
 
-- Собственный Triton-кернель выполняет вычисление масштабов, квантизацию и упаковку за один запуск. Одна Triton-программа обрабатывает до восьми групп одной строки.
-- Группа: 128 последовательных весов строки. Значения INT4: `[-7, 7]`, код `-8` не используется.
-- Один масштаб FP16 на группу, редукция и деление в FP32. Квантизация использует именно округлённый сохраняемый масштаб.
-- Округление: к ближайшему целому, при равенстве — к чётному.
-- Два INT4-веса в одном **знаковом INT8**: чётный столбец в младших четырёх битах, нечётный — в старших.
-- Поддерживаются нечётная ширина, неполная последняя группа и неконтинуальные входы с положительными strides. Отсутствующий последний вес кодируется нулём.
-- Вход: конечные FP16-значения, непустая 2D-матрица. Обучение и обработка NaN/Inf вне контракта.
+## Как устроен проект
+
+```text
+W_fp16 [N,K]
+  → Triton: масштабы, округление, упаковка
+  → Q: INT8 [N,ceil(K/2)] + FP16 scales [N,ceil(K/128)]
+
+X_bf16 [M,K] + Q
+  → Triton: загрузка тайлов, INT4 decode, scale, BF16 dot, FP32 accumulator
+  → Y_bf16 [M,N]
+
+Llama Linear → QuantLinear → тот же matmul
+  → forward / генерация / WikiText-2 PPL
+```
+
+В группе 128 весов: симметричные значения `[-7,7]`, один масштаб FP16.
+Чётный вес лежит в младшем полубайте INT8, нечётный — в старшем.
+Сохраняется исходная форма для обработки нечётной ширины и неполной группы.
+Полная восстановленная W в production matmul не создаётся.
+
+Для 128 весов FP16 требует 256 байт, INT4-payload — 64, масштаб — ещё 2:
+**4× без масштабов и 256/66 ≈ 3,8788× с масштабами**.
+Вся Llama сжимается в **2,1259×**: входной embedding и нормы остаются BF16,
+а ранее общий с embedding `lm_head` получает отдельную INT4-копию.
+
+## Быстрый пример кернелей
 
 ```python
 import torch
-from llm_int4 import quantize, dequantize_reference
+from llm_int4 import quantize, matmul
 
-W = torch.randn((512, 2048), dtype=torch.float16, device="cuda")
+W = torch.randn((512, 2048), device="cuda", dtype=torch.float16)
 Q = quantize(W)
-print(Q.packed.shape, Q.scales.shape)  # [512, 1024], [512, 16]
+X = torch.randn((128, 2048), device="cuda", dtype=torch.bfloat16)
+Y = matmul(X, Q)  # [128, 512], BF16
 print(Q.storage_bytes())
-
-# Только для проверки; matmul восстанавливает блоки внутри кернеля.
-W_restored = dequantize_reference(Q, dtype=torch.bfloat16)
 ```
 
-`PackedInt4` не сохраняет исходную FP16-матрицу. Поля `shape`, `group_size`, `packed` и `scales` образуют интерфейс для matmul.
+Для проверки есть `quantize_reference`, `unpack_int4`, `dequantize_reference`
+и `matmul_reference`. Они отделены от production-пути; CPU-эталон не выдаётся
+за исполнение Triton. BF16 matmul требует NVIDIA CC >= 8.0.
 
-## Память: что именно уменьшается в 4 раза
-
-Для 128 весов: FP16 — 256 байт; упакованный INT4 — 64 байта; масштаб FP16 — ещё 2 байта.
-
-- **Сами упакованные веса: ровно 4×.**
-- **Веса вместе с масштабами: 256 / 66 ≈ 3,8788×.**
-- Для нечётной ширины и неполных групп есть дополнительное выравнивание.
-
-Это размер сохраняемых тензоров, а не обещание четырёхкратного уменьшения всей VRAM: вход W, временные данные, Python-метаданные и CUDA allocator считаются отдельно. Для пяти размеров весов Llama ширина кратна 128.
-
-## Второй этап: BF16 × INT4
+## Подключение к модели и checkpoint
 
 ```python
-from llm_int4 import matmul
+import json
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from llm_int4.linear import replace_linears, save_quantized, load_quantized
 
-X = torch.randn((128, 2048), dtype=torch.bfloat16, device="cuda")
-Y = matmul(X, Q)  # [128, 512], BF16
+# Воспроизводимый эксперимент использует заранее скачанный revision в assets/model.
+model = AutoModelForCausalLM.from_pretrained(
+    "assets/model", local_files_only=True, torch_dtype=torch.bfloat16,
+    attn_implementation="sdpa",
+).to("cuda").eval()
+with open("results/kaggle_task3/task3_benchmark.json") as f:
+    tuning = json.load(f)
+replaced = replace_linears(model, tuning=tuning)
+save_quantized(model, "quantized_model", replaced, original_tied_embeddings=True)
+restored = load_quantized("quantized_model", device="cuda")
 ```
 
-Кернель восстанавливает блоки INT4-весов внутри вычисления, округляет их в BF16, накапливает произведение в FP32 и возвращает BF16. Отдельная полная матрица восстановленных весов не выделяется. Поддерживаются M=1, произвольные хвосты M/N/K, размеры групп формата первого этапа и неконтинуальные X.
+Квантизация выполняется один раз. Вход `QuantLinear` — BF16 `[...,K]`;
+упакованные веса и FP16-scales зарегистрированы как buffers. Это инференс,
+без обучения. После замены не вызывай `.bfloat16()` на всей модели: это
+перекрасит и масштабы FP16. Для переноса используй `.to(device="cuda")`.
 
-Кернель требует GPU sm80+ с нативными BF16 Tensor Cores, например L4. На T4 он выдаёт ошибку о неподдерживаемом GPU. Формат BF16 сохраняется согласно заданию.
+Свой checkpoint содержит архитектуру, описание QuantLinear, tuning,
+CPU state_dict и generation config. Стандартный HF `from_pretrained`
+самостоятельно не восстановит произвольные QuantLinear-модули.
+Итоговый checkpoint и tokenizer лежат в `quantized_model/` среди output-файлов
+[приватного финального Kaggle-запуска](https://www.kaggle.com/code/makskhan/llm-int4-project-evaluate/versions/1).
+Большие веса в Git не добавлялись; размеры и SHA256 сохранены в отчёте.
+
+## Окружение и проверки
+
+Фактическое окружение этапов 2–5: **Python 3.12.13, PyTorch 2.10.0+cu128,
+Triton 3.6.0, NVIDIA L4 (sm89)**. Для модели — Transformers **4.57.6**, SDPA.
+Видны четыре карты, но весь проект использует только `cuda:0`.
+Платные ресурсы не использовались.
 
 ```bash
+# На Linux с подходящим NVIDIA GPU и совместимой CUDA-сборкой PyTorch:
+python -m pip install torch==2.10.0 triton==3.6.0
+python -m pip install -e '.[gpu,test,model]'
 python -m pytest -q
-python scripts/run_task2.py --device cpu --output results/task2_cpu_validation.json
-python scripts/run_task2.py --device cuda --large --output results/task2_gpu_validation.json
-python scripts/build_kaggle_task2.py
-kaggle kernels push -p kaggle/task2
-kaggle kernels output makskhan/llm-int4-project-task2-validation -p results/kaggle_task2
-python scripts/write_task2_report.py
+
+# Проверки первых двух этапов на GPU:
+python scripts/run_task1.py --device cuda --large --output results/task1_local.json
+python scripts/run_task2.py --device cuda --large --output results/task2_local.json
+
+# Отдельные matmul и подбор параметров:
+python scripts/run_task3.py --output results/task3_local.json
 ```
 
-`--large` проверяет все пять размеров W при M=1/128/512/2048. Ошибка кернеля относительно деквантизованных весов и ошибка квантизации относительно исходных весов учитываются отдельно.
+Последний GPU-прогон: **76 passed, 0 skipped**.
+Локально на CPU: **52 passed, 24 GPU-теста skipped**; CPU-тесты не заменяют GPU.
+CPU-проверка запускается без Triton: `pip install -e '.[test,model]'`, затем pytest.
+Для необязательных tiny-Llama тестов нужен extra `model`.
 
-Второй этап проверен на настоящей NVIDIA L4 (sm89): 57 тестов без пропусков и 30 случаев умножения, включая все пять форм W при M=1/128/512/2048. Окружение: PyTorch 2.10.0+cu128, Triton 3.6.0, Python 3.12.13. [GPU-результаты](results/kaggle_task2/task2_gpu_validation.json) и [JUnit](results/kaggle_task2/task2_pytest.xml).
+## Как повторить на Kaggle
 
-Доступ к L4×4 получен через notebook, привязанный к `gemma-4-developer-agent`, с выключенным интернетом и образом прежних Gemma-экспериментов. Модель Gemma не загружается, используется одна карта cuda:0. Тестовый инструмент pytest уже есть в образе; установки через интернет не требуются. Такая L4-сессия расходует бесплатную GPU-квоту со ставкой 2×. Ранние standalone-проверки не давали доступа к L4; их результаты сохранены как история.
-
-Мини-отчёт второго этапа: [reports/TASK2_REPORT.md](reports/TASK2_REPORT.md). Сравнение скорости с BF16 matmul относится к этапу 3.
-
-## Локальная проверка на CPU
-
-Python 3.10+, PyTorch 2.5+:
+1. Запустить `kaggle/assets/`: CPU с интернетом готовит публичные веса,
+   полный WikiText-2 test, токены и offline wheels. Версии модели/датасета
+   закреплены по commit, входы хешируются.
+2. Запустить `kaggle/benchmark/`: offline L4, тесты и 15 матричных бенчмарков.
+3. После COMPLETE обоих входных notebook запустить `kaggle/smoke/`:
+   4096 токенов, все Linear, checkpoint, генерация.
+4. Затем `kaggle/evaluate/`: полный протокол BF16 и INT4 последовательно,
+   20 повторов forward и 5 генерации, полный PPL.
 
 ```bash
-python -m pip install -e '.[test]'
-python -m pytest tests/test_reference.py tests/test_gpu.py -q
-python scripts/run_task1.py --device cpu --output results/task1_cpu_validation.json
+kaggle kernels push -p kaggle/assets
+python scripts/build_kaggle_stages.py benchmark
+kaggle kernels push -p kaggle/benchmark
+# Дождаться COMPLETE assets и benchmark:
+python scripts/build_kaggle_stages.py smoke
+kaggle kernels push -p kaggle/smoke
+# Дождаться успешного smoke:
+python scripts/build_kaggle_stages.py evaluate
+kaggle kernels push -p kaggle/evaluate
 ```
 
-CPU-эталон работает без установки Triton. GPU-тесты на CPU явно пропускаются; CPU-результаты не являются проверкой Triton-кернеля.
+`kernels push` запускает вычисления. У GPU-notebook интернет отключён;
+assets и benchmark подключаются через `kernel_sources`. Метаданные настроены
+на аккаунт `makskhan`; в другом аккаунте нужно заменить id и ссылки на inputs.
+L4 получена в сессии с привязкой к `gemma-4-developer-agent`, с pinned image
+прежних экспериментов; квота бесплатных GPU расходуется по ставке 2×.
+Gemma не загружается, отправки решения в соревнование нет.
 
-## Проверка на NVIDIA GPU
+Скрипт `run_task45.py` — обвязка Kaggle с поиском tuning в `/kaggle/input`.
+Ядро проекта переносимо: на другой NVIDIA GPU функции `replace_linears`,
+`save_quantized`, `load_quantized` и `perplexity` принимают обычные модели,
+пути и тензоры, а `tuning` — обычный словарь.
 
-Для L4 и более новых поддерживаемых GPU устанавливается совместимая с окружением пара PyTorch/Triton:
+## Где смотреть код и результаты
 
-```bash
-python -m pip install -e '.[gpu,test]'
-python -m pytest tests/test_reference.py tests/test_gpu.py -q
-python scripts/run_task1.py --device cuda --large --output results/task1_gpu_validation.json
-```
-
-`--device cuda` запрещает тихий переход на CPU. `--large` добавляет все пять уникальных форм весов Llama, включая `[128256, 2048]`. Сами веса модели не загружаются: для этапа 1 используются воспроизводимые синтетические FP16-матрицы.
-
-### Kaggle
-
-Для первого этапа подготовлен **отдельный приватный T4-ноутбук без привязки к соревнованиям**. BF16-умножение здесь ещё не требуется. На T4 запускающий скрипт устанавливает `torch==2.5.1` и `triton==3.1.0` и выполняет проверки в новых Python-процессах. Если системный Python новее 3.12, скрипт через `uv` создаёт отдельное окружение Python 3.12. Требуется интернет для установки Python и зависимостей.
-
-Текущий Triton официально поддерживает NVIDIA CC 8.0+, тогда как Triton 3.1 заявляет CC 7.0+. Основная цель последующих BF16-этапов остаётся L4; проверка этапа 1 на T4 не означает выполнения этапов 2–5 на T4.
-
-```bash
-python scripts/build_kaggle.py
-kaggle kernels push -p kaggle/task1
-kaggle kernels status makskhan/llm-int4-project-task1-validation
-kaggle kernels output makskhan/llm-int4-project-task1-validation -p results/kaggle
-python scripts/write_task1_report.py
-```
-
-Команда `kernels push` создаёт версию и запускает выполнение, расходуя GPU-квоту. Четыре GPU не требуются; код использует устройство `cuda:0`.
-
-В GPU-прогоне сохраняются JUnit XML, JSON с результатами, версии окружения и SHA256 исходников. Публикация notebook и отправка в соревнование не требуются.
-
-## Файлы
-
-| Путь | Назначение |
+| Файл / каталог | Назначение |
 |---|---|
-| `src/llm_int4/format.py` | Общий контракт упакованной матрицы |
-| `src/llm_int4/reference.py` | Независимые от Triton операции PyTorch |
-| `src/llm_int4/kernels.py` | Собственный Triton-кернель |
-| `src/llm_int4/quantize.py` | CUDA API и проверка аргументов |
-| `src/llm_int4/matmul.py` | BF16 × INT4 API и эталон |
-| `src/llm_int4/matmul_kernel.py` | Распаковка и матричное умножение внутри тайлов |
-| `tests/` | Известные байты, округление, края, память, GPU-сравнение |
-| `scripts/run_task1.py` | Проверки первого этапа, JSON-артефакт |
-| `scripts/run_task2.py` | Проверки второго этапа, JSON-артефакт |
-| `scripts/build_kaggle.py` | Воспроизводимая упаковка исходников для Kaggle |
-| `scripts/write_task1_report.py` | Мини-отчёт из фактических результатов |
-| `kaggle/task1/` | Подготовленный standalone запуск и метаданные |
-| `results/` | Фактические результаты запусков |
+| [format.py](src/llm_int4/format.py) | Контракт packed INT4, формы и размер хранения |
+| [reference.py](src/llm_int4/reference.py) | Независимый PyTorch-эталон |
+| [kernels.py](src/llm_int4/kernels.py), [quantize.py](src/llm_int4/quantize.py) | Triton-квантизация и API |
+| [matmul_kernel.py](src/llm_int4/matmul_kernel.py), [matmul.py](src/llm_int4/matmul.py) | Два варианта matmul и launch config |
+| [linear.py](src/llm_int4/linear.py) | QuantLinear, все Linear, память и checkpoint |
+| [evaluation.py](src/llm_int4/evaluation.py) | PPL: causal shift, окна, взвешивание, chunked head |
+| [run_task3.py](scripts/run_task3.py) | Matmul benchmark и шесть конфигураций |
+| [run_task45.py](scripts/run_task45.py) | Настоящая модель, скорость, roundtrip и полный PPL |
+| [tests/](tests/) | Края матриц, память, kernel oracle, интеграция и подсчёт PPL |
+| [results/kaggle_task3/](results/kaggle_task3/) | Все 15 matmul, JUnit, лог, SHA256 |
+| [results/kaggle_smoke/](results/kaggle_smoke/) | Короткая проверка интеграции |
+| [results/kaggle_task45/](results/kaggle_task45/) | Полный эксперимент, PPL по окнам, JUnit, лог |
 
-## Источники
+PPL: весь `wikitext-2-raw-v1/test`, строки соединены `"\n\n"`, BOS включён,
+без chat template. Окно 2048, шаг 1024; каждая целевая позиция учтена один раз.
+Для обеих моделей голова считается кусками по 128 позиций, CE в FP32,
+накопление NLL в FP64. Отдельный speed-forward считает logits всех позиций.
 
-- [Triton precise division](https://triton-lang.org/main/python-api/generated/triton.language.div_rn.html).
-- [Triton libdevice](https://triton-lang.org/main/getting-started/tutorials/07-extern-functions.html).
-- [PyTorch round: ties-to-even](https://docs.pytorch.org/docs/stable/generated/torch.round.html).
-- [Совместимость Triton](https://github.com/triton-lang/triton#compatibility), [Triton 3.1](https://github.com/triton-lang/triton/blob/v3.1.0/README.md#compatibility).
-- [Конфигурация Llama](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct/blob/main/config.json).
+```bash
+# Проверить готовые артефакты и совпадение текущего кода с GPU-архивом:
+python scripts/verify_results.py
+# Пересоздать три отчёта строго из сохранённых JSON:
+python scripts/write_task345_reports.py
+```
+
+В JSON находятся полные версии окружения, seed, SHA256 входов и исходников,
+сырые варианты tuning, статистики времени и результаты по окнам PPL.
+Ограничения и интерпретация отрицательного результата по скорости подробно
+описаны в отчётах этапов 3 и 5.

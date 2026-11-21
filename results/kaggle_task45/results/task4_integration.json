@@ -1,0 +1,3802 @@
+{
+  "passed": true,
+  "original_tied_embeddings": true,
+  "replaced_count": 113,
+  "replaced": [
+    {
+      "name": "model.layers.0.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.0.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.1.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.2.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.3.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.4.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.5.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.6.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.7.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.8.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.9.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.10.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.11.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.12.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.13.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.14.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.self_attn.q_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.self_attn.k_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.self_attn.v_proj",
+      "in_features": 2048,
+      "out_features": 512,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.self_attn.o_proj",
+      "in_features": 2048,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.mlp.gate_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.mlp.up_proj",
+      "in_features": 2048,
+      "out_features": 8192,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "model.layers.15.mlp.down_proj",
+      "in_features": 8192,
+      "out_features": 2048,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "512": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        },
+        "2048": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "paired": false
+        }
+      }
+    },
+    {
+      "name": "lm_head",
+      "in_features": 2048,
+      "out_features": 128256,
+      "group_size": 128,
+      "bias": false,
+      "configs": {
+        "128": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 3,
+          "paired": true
+        },
+        "512": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 3,
+          "paired": true
+        },
+        "2048": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 3,
+          "paired": true
+        }
+      }
+    }
+  ],
+  "conversion_seconds": 1.5430797800000846,
+  "original_storage": {
+    "unique_storage_bytes": 2471628800,
+    "by_dtype": {
+      "torch.bfloat16": 2471628800
+    },
+    "unique_storages": 146
+  },
+  "quantized_storage": {
+    "unique_storage_bytes": 1162653696,
+    "by_dtype": {
+      "torch.bfloat16": 525471744,
+      "torch.int8": 617873408,
+      "torch.float16": 19308544
+    },
+    "unique_storages": 260
+  },
+  "storage_reduction": 2.1258512388541875,
+  "real_q_proj_error": {
+    "max_abs": 0.015625,
+    "relative_frobenius": 2.8908443709951825e-05
+  },
+  "first_block_error": {
+    "max_abs": 0.5,
+    "relative_frobenius": 0.08071592450141907
+  },
+  "final_logits_error": {
+    "max_abs": 6.484375,
+    "relative_frobenius": 0.3318614065647125
+  },
+  "checkpoint_roundtrip_bit_exact": true,
+  "checkpoint_files": {
+    "chat_template.jinja": {
+      "bytes": 3827,
+      "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
+    },
+    "tokenizer.json": {
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    "config.json": {
+      "bytes": 884,
+      "sha256": "45cd49f564fdab9253c4b398f19d30327575009bcf50c2706c90733c5d9df270"
+    },
+    "tokenizer_config.json": {
+      "bytes": 50641,
+      "sha256": "56c78f8ac7a814e3f7275cc03127c5628314da1c313e9b08c08e488cfd8a1f38"
+    },
+    "quantized_state.pt": {
+      "bytes": 1162738631,
+      "sha256": "2f07f29b0d9f21d03bb63d054e64e919d6fbd5687399dc15b4c34fb659e56c37"
+    },
+    "generation_config.json": {
+      "bytes": 234,
+      "sha256": "04aa5d6e10849e509514e1b38b1b1eba5b88577eec2ab7713a82c005ab796b5a"
+    },
+    "quantization.json": {
+      "bytes": 83231,
+      "sha256": "8e56c01fd8ece5e740aeee9013409076bc3e5114f5e670a5b09d05836bed26bd"
+    },
+    "special_tokens_map.json": {
+      "bytes": 454,
+      "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f"
+    }
+  },
+  "generation_roundtrip_bit_exact": true
+}

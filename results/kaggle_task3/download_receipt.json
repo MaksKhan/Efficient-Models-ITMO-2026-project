@@ -1,0 +1,22 @@
+{
+  "notebook": "makskhan/llm-int4-project-benchmark",
+  "requested_version": 1,
+  "observed_version": 1,
+  "files": [
+    {
+      "file": "bundle.json",
+      "bytes": 78,
+      "sha256": "421738708855466a564d24df22857cfd1907138a5a81fae7812ae44e44a3b05c"
+    },
+    {
+      "file": "pytest.xml",
+      "bytes": 6048,
+      "sha256": "4aedead151840a31fe8ab55033c13808b71cab39f05065e753575d7449f9c7b0"
+    },
+    {
+      "file": "task3_benchmark.json",
+      "bytes": 100864,
+      "sha256": "c3afadbdda8a03ad0de3263def2988edc541910c7245b50a2ebf841ef6c8a2b2"
+    }
+  ]
+}

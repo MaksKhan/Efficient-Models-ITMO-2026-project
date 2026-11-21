@@ -1,0 +1,6204 @@
+{
+  "mode": "evaluate",
+  "passed": true,
+  "environment": {
+    "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "cuda_available": true,
+    "triton": "3.6.0",
+    "gpu": "NVIDIA L4",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "device_total_memory_bytes": 23659151360,
+    "visible_gpu_count": 4
+  },
+  "transformers": "4.57.6",
+  "source": {
+    "sha256": "2bdaace073987f8935b7cd0dc46553e8881f66805d8a6c2b8f93c8af2a63a40a",
+    "files": {
+      "src/llm_int4/__init__.py": "6461f306bdbd1740e2886b7203da0000e5374611caec5f9248efb691beb8873d",
+      "src/llm_int4/evaluation.py": "9323f85d39a0c83279b59a3da56c97143ff4cd0c65098cf9d97068424d04410b",
+      "src/llm_int4/experiments.py": "9c87977a77bce7b090b8fd52fbd30f98174e8d73dccb632b84a7f0ae5bfd80d0",
+      "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
+      "src/llm_int4/kernels.py": "8b83791266736072ded2206d724b7a9bf2737ff05ea724a0efe27472f42b1597",
+      "src/llm_int4/linear.py": "642973189f1b3e8ca99c30c1d82176d5535a90cca7e34b78b0e4658d59867b6c",
+      "src/llm_int4/matmul.py": "f6f6dc827b1505277f6beaeca752c8898e1e67305ac91f60488095a8ed77beab",
+      "src/llm_int4/matmul_kernel.py": "6c8881621a828cbb03c1fd8af284af3b76db3e42eecc13825949655fa689fd0b",
+      "src/llm_int4/quantize.py": "be443f694f6096b7423d50af5b38d36437af38ddcb658178a69456d8c5ea3b9f",
+      "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
+      "tests/test_evaluation.py": "baa79de66a20cdd3a3603aa5dab5bfae3fb9cb18e28d1c78db78e5af8de008b1",
+      "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
+      "tests/test_linear.py": "97ec568906ff0a2fe20b185c672e26b3f0d367826f8c128a5188a3d1a4b5f068",
+      "tests/test_matmul.py": "743b7ad3f0316ec0cc7d15ba83698f3c51803d08a645831b05edcbffac4c0052",
+      "tests/test_matmul_gpu.py": "c30a13bfd670c58fc6fa1295ed0a72b6a880749d81275aeefc47fc814f843554",
+      "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
+      "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
+      "scripts/run_task2.py": "c081f36c5d8b3e728dfff088cdfff99509bb8eb8821f3b6f85f32e878ed73a87",
+      "scripts/run_task3.py": "dd16e29ab9b7ae2820cce261756557f3520ac0878df0e5c9ff3bd952d1683cee",
+      "scripts/run_task45.py": "67f79e3046769d8e83e50461566e2419365f623cd2b8541c24607b6c3dd670a4",
+      "pyproject.toml": "e93536b37df518ade72b44203d3202f4b1d2db0b20b55316f4da02e21a534033"
+    }
+  },
+  "assets": {
+    "model_id": "unsloth/Llama-3.2-1B-Instruct",
+    "model_revision": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+    "dataset_id": "Salesforce/wikitext",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "dataset_config": "wikitext-2-raw-v1",
+    "split": "test",
+    "text_rows": 4358,
+    "text_join": "\\n\\n",
+    "add_special_tokens": true,
+    "chat_template": false,
+    "token_count": 289077,
+    "transformers": "4.57.6",
+    "torch": "2.10.0+cu128",
+    "files": {
+      "model/README.md": {
+        "bytes": 5743,
+        "sha256": "691f034445e79cee0fac0558363db74cf664ec68cf22df82db398049610d9133"
+      },
+      "model/chat_template.jinja": {
+        "bytes": 3827,
+        "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
+      },
+      "model/config.json": {
+        "bytes": 894,
+        "sha256": "dfb67fd8afe73a1c75245824ef9d64a6ba8983025447e3bf76aa1ea57ee46152"
+      },
+      "model/generation_config.json": {
+        "bytes": 239,
+        "sha256": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c"
+      },
+      "model/model.safetensors": {
+        "bytes": 2471645608,
+        "sha256": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f"
+      },
+      "model/special_tokens_map.json": {
+        "bytes": 454,
+        "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f"
+      },
+      "model/tokenizer.json": {
+        "bytes": 17209920,
+        "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+      },
+      "model/tokenizer_config.json": {
+        "bytes": 54669,
+        "sha256": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458"
+      },
+      "wheels/certifi-2026.11.20-py3-none-any.whl": {
+        "bytes": 127913,
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+      },
+      "wheels/charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 257601,
+        "sha256": "3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649"
+      },
+      "wheels/filelock-4.2.12-py3-none-any.whl": {
+        "bytes": 222442,
+        "sha256": "21decfec02f116ed4c954433cdb31f28c3b346b784543177b6d7059da2702ee9"
+      },
+      "wheels/fsspec-2026.9.0-py3-none-any.whl": {
+        "bytes": 221738,
+        "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+      },
+      "wheels/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+        "bytes": 4292483,
+        "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"
+      },
+      "wheels/huggingface_hub-0.36.2-py3-none-any.whl": {
+        "bytes": 566395,
+        "sha256": "48f0c8eac16145dfce371e9d2d7772854a4f591bcb56c9cf548accf531d54270"
+      },
+      "wheels/idna-3.20-py3-none-any.whl": {
+        "bytes": 69583,
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+      },
+      "wheels/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 15720599,
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+      },
+      "wheels/packaging-26.3-py3-none-any.whl": {
+        "bytes": 129956,
+        "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+      },
+      "wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 849249,
+        "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+      },
+      "wheels/regex-2026.11.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+        "bytes": 809234,
+        "sha256": "8a966a5afe94ed9fb06deeecd9e3e51c3a5ab7d920e13f8128338e3fcdfed2b0"
+      },
+      "wheels/requests-2.34.2-py3-none-any.whl": {
+        "bytes": 73075,
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+      },
+      "wheels/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "bytes": 516040,
+        "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774"
+      },
+      "wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+        "bytes": 3274982,
+        "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+      },
+      "wheels/tqdm-4.70.1-py3-none-any.whl": {
+        "bytes": 80199,
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+      },
+      "wheels/transformers-4.57.6-py3-none-any.whl": {
+        "bytes": 11993498,
+        "sha256": "4c9e9de11333ddfe5114bc872c9f370509198acf0b87a832a0ab9458e2bd0550"
+      },
+      "wheels/typing_extensions-4.16.0-py3-none-any.whl": {
+        "bytes": 45571,
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      "wheels/urllib3-2.8.0-py3-none-any.whl": {
+        "bytes": 135717,
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+      },
+      "wikitext2_test.parquet": {
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "wikitext2_test.txt": {
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      },
+      "wikitext2_test_tokens.pt": {
+        "bytes": 2314251,
+        "sha256": "577a74a1ffdfbd918c7acf16635ad2d322772085229f029ad82d2f97cd6d0352"
+      }
+    }
+  },
+  "benchmark_sha256": "c3afadbdda8a03ad0de3263def2988edc541910c7245b50a2ebf841ef6c8a2b2",
+  "seed": 20261121,
+  "created_at_utc": "2026-11-21T20:42:00.987735+00:00",
+  "generation_prompt": "The capital of France is",
+  "corpus_tokens": 289077,
+  "attention_backend": "sdpa",
+  "all_linear_including_lm_head": true,
+  "baseline": {
+    "storage": {
+      "unique_storage_bytes": 2471628800,
+      "by_dtype": {
+        "torch.bfloat16": 2471628800
+      },
+      "unique_storages": 146
+    },
+    "speed": {
+      "forward": [
+        {
+          "cuda_ms": {
+            "median": 26.01728057861328,
+            "min": 25.869312286376953,
+            "max": 32.090110778808594,
+            "p20": 25.94304084777832,
+            "p80": 26.34547233581543
+          },
+          "wall_ms": {
+            "median": 26.04854899999509,
+            "min": 25.900436000029003,
+            "max": 32.125274000009085,
+            "p20": 25.973363000048266,
+            "p80": 26.398219000043355
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 128,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            128,
+            128256
+          ],
+          "tokens_per_second": 4913.901346290886,
+          "requested_bytes_before": 2480149680,
+          "peak_requested_bytes": 2513507504,
+          "peak_allocated_bytes": 2515277824,
+          "peak_reserved_bytes": 2617245696
+        },
+        {
+          "cuda_ms": {
+            "median": 38.166526794433594,
+            "min": 35.83283233642578,
+            "max": 39.96467208862305,
+            "p20": 36.56089782714844,
+            "p80": 39.11167907714844
+          },
+          "wall_ms": {
+            "median": 38.204871499999626,
+            "min": 35.86624900003699,
+            "max": 40.00212699997974,
+            "p20": 36.59577899998112,
+            "p80": 39.144578999980695
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 512,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            512,
+            128256
+          ],
+          "tokens_per_second": 13401.432327812045,
+          "requested_bytes_before": 2480152752,
+          "peak_requested_bytes": 2613584048,
+          "peak_allocated_bytes": 2615419904,
+          "peak_reserved_bytes": 2749366272
+        },
+        {
+          "cuda_ms": {
+            "median": 135.2775650024414,
+            "min": 131.88096618652344,
+            "max": 137.74131774902344,
+            "p20": 133.13638305664062,
+            "p80": 135.95135498046875
+          },
+          "wall_ms": {
+            "median": 135.33855349999158,
+            "min": 131.93535800007794,
+            "max": 137.8140379999877,
+            "p20": 133.19725500002733,
+            "p80": 136.00528199992823
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 2048,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            2048,
+            128256
+          ],
+          "tokens_per_second": 15132.421228368807,
+          "requested_bytes_before": 2480165040,
+          "peak_requested_bytes": 3013890224,
+          "peak_allocated_bytes": 3015988224,
+          "peak_reserved_bytes": 3275751424
+        }
+      ],
+      "generation": {
+        "cuda_ms": {
+          "median": 561.3200073242188,
+          "min": 555.5979614257812,
+          "max": 568.5643920898438,
+          "p20": 555.5979614257812,
+          "p80": 562.77587890625
+        },
+        "wall_ms": {
+          "median": 561.3448960000369,
+          "min": 555.6438110000954,
+          "max": 568.5886840000194,
+          "p20": 555.6438110000954,
+          "p80": 562.80115200002
+        },
+        "repeats": 5,
+        "warmup": 1,
+        "prompt_tokens": 6,
+        "new_tokens": 32,
+        "batch_size": 1,
+        "use_cache": true,
+        "do_sample": false,
+        "tokens_per_second": 57.00595164937226,
+        "token_ids": [
+          128000,
+          791,
+          6864,
+          315,
+          9822,
+          374,
+          12366,
+          13,
+          578,
+          469,
+          3168,
+          301,
+          22703,
+          374,
+          7559,
+          304,
+          12366,
+          13,
+          578,
+          469,
+          3168,
+          301,
+          22703,
+          374,
+          832,
+          315,
+          279,
+          1455,
+          11495,
+          61024,
+          304,
+          279,
+          1917,
+          13,
+          1102,
+          574,
+          5918,
+          369
+        ],
+        "text": "<|begin_of_text|>The capital of France is Paris. The Eiffel Tower is located in Paris. The Eiffel Tower is one of the most famous landmarks in the world. It was built for"
+      }
+    },
+    "ppl": {
+      "perplexity": 11.636553870664212,
+      "mean_nll": 2.454151339247821,
+      "total_nll": 709436.2525444031,
+      "predicted_tokens": 289076,
+      "corpus_tokens": 289077,
+      "window": 2048,
+      "stride": 1024,
+      "head_chunk": 128,
+      "windows": [
+        {
+          "window": 0,
+          "begin": 0,
+          "end": 2048,
+          "first_target": 1,
+          "targets": 2047,
+          "nll": 4677.95442199707,
+          "cumulative_tokens": 2047,
+          "cumulative_ppl": 9.828371840124927
+        },
+        {
+          "window": 1,
+          "begin": 1024,
+          "end": 3072,
+          "first_target": 2048,
+          "targets": 1024,
+          "nll": 2740.4346313476562,
+          "cumulative_tokens": 3071,
+          "cumulative_ppl": 11.19678320708934
+        },
+        {
+          "window": 2,
+          "begin": 2048,
+          "end": 4096,
+          "first_target": 3072,
+          "targets": 1024,
+          "nll": 2932.6382751464844,
+          "cumulative_tokens": 4095,
+          "cumulative_ppl": 12.524959348550553
+        },
+        {
+          "window": 3,
+          "begin": 3072,
+          "end": 5120,
+          "first_target": 4096,
+          "targets": 1024,
+          "nll": 3115.8265075683594,
+          "cumulative_tokens": 5119,
+          "cumulative_ppl": 13.884300063089412
+        },
+        {
+          "window": 4,
+          "begin": 4096,
+          "end": 6144,
+          "first_target": 5120,
+          "targets": 1024,
+          "nll": 2876.2190856933594,
+          "cumulative_tokens": 6143,
+          "cumulative_ppl": 14.302557571335347
+        },
+        {
+          "window": 5,
+          "begin": 5120,
+          "end": 7168,
+          "first_target": 6144,
+          "targets": 1024,
+          "nll": 2786.11865234375,
+          "cumulative_tokens": 7167,
+          "cumulative_ppl": 14.426479604810167
+        },
+        {
+          "window": 6,
+          "begin": 6144,
+          "end": 8192,
+          "first_target": 7168,
+          "targets": 1024,
+          "nll": 2285.500701904297,
+          "cumulative_tokens": 8191,
+          "cumulative_ppl": 13.659255097065609
+        },
+        {
+          "window": 7,
+          "begin": 7168,
+          "end": 9216,
+          "first_target": 8192,
+          "targets": 1024,
+          "nll": 2319.3252716064453,
+          "cumulative_tokens": 9215,
+          "cumulative_ppl": 13.139003753831267
+        },
+        {
+          "window": 8,
+          "begin": 8192,
+          "end": 10240,
+          "first_target": 9216,
+          "targets": 1024,
+          "nll": 2508.8705139160156,
+          "cumulative_tokens": 10239,
+          "cumulative_ppl": 12.975102559119557
+        },
+        {
+          "window": 9,
+          "begin": 9216,
+          "end": 11264,
+          "first_target": 10240,
+          "targets": 1024,
+          "nll": 2348.582489013672,
+          "cumulative_tokens": 11263,
+          "cumulative_ppl": 12.661053596904498
+        },
+        {
+          "window": 10,
+          "begin": 10240,
+          "end": 12288,
+          "first_target": 11264,
+          "targets": 1024,
+          "nll": 1844.9324493408203,
+          "cumulative_tokens": 12287,
+          "cumulative_ppl": 11.906951697158844
+        },
+        {
+          "window": 11,
+          "begin": 11264,
+          "end": 13312,
+          "first_target": 12288,
+          "targets": 1024,
+          "nll": 1992.8184814453125,
+          "cumulative_tokens": 13311,
+          "cumulative_ppl": 11.430353072526968
+        },
+        {
+          "window": 12,
+          "begin": 12288,
+          "end": 14336,
+          "first_target": 13312,
+          "targets": 1024,
+          "nll": 2326.9611206054688,
+          "cumulative_tokens": 14335,
+          "cumulative_ppl": 11.297348164362779
+        },
+        {
+          "window": 13,
+          "begin": 13312,
+          "end": 15360,
+          "first_target": 14336,
+          "targets": 1024,
+          "nll": 2419.1481170654297,
+          "cumulative_tokens": 15359,
+          "cumulative_ppl": 11.250656774124382
+        },
+        {
+          "window": 14,
+          "begin": 14336,
+          "end": 16384,
+          "first_target": 15360,
+          "targets": 1024,
+          "nll": 2405.6651153564453,
+          "cumulative_tokens": 16383,
+          "cumulative_ppl": 11.20073862716121
+        },
+        {
+          "window": 15,
+          "begin": 15360,
+          "end": 17408,
+          "first_target": 16384,
+          "targets": 1024,
+          "nll": 2748.794219970703,
+          "cumulative_tokens": 17407,
+          "cumulative_ppl": 11.378985274404839
+        },
+        {
+          "window": 16,
+          "begin": 16384,
+          "end": 18432,
+          "first_target": 17408,
+          "targets": 1024,
+          "nll": 2921.8853454589844,
+          "cumulative_tokens": 18431,
+          "cumulative_ppl": 11.648689880693105
+        },
+        {
+          "window": 17,
+          "begin": 17408,
+          "end": 19456,
+          "first_target": 18432,
+          "targets": 1024,
+          "nll": 2445.2617797851562,
+          "cumulative_tokens": 19455,
+          "cumulative_ppl": 11.607534841420007
+        },
+        {
+          "window": 18,
+          "begin": 18432,
+          "end": 20480,
+          "first_target": 19456,
+          "targets": 1024,
+          "nll": 2472.1934356689453,
+          "cumulative_tokens": 20479,
+          "cumulative_ppl": 11.58584621444266
+        },
+        {
+          "window": 19,
+          "begin": 19456,
+          "end": 21504,
+          "first_target": 20480,
+          "targets": 1024,
+          "nll": 2526.4901428222656,
+          "cumulative_tokens": 21503,
+          "cumulative_ppl": 11.595500772637358
+        },
+        {
+          "window": 20,
+          "begin": 20480,
+          "end": 22528,
+          "first_target": 21504,
+          "targets": 1024,
+          "nll": 2291.991500854492,
+          "cumulative_tokens": 22527,
+          "cumulative_ppl": 11.484114361117003
+        },
+        {
+          "window": 21,
+          "begin": 21504,
+          "end": 23552,
+          "first_target": 22528,
+          "targets": 1024,
+          "nll": 2928.73583984375,
+          "cumulative_tokens": 23551,
+          "cumulative_ppl": 11.695316806900616
+        },
+        {
+          "window": 22,
+          "begin": 22528,
+          "end": 24576,
+          "first_target": 23552,
+          "targets": 1024,
+          "nll": 2537.3660583496094,
+          "cumulative_tokens": 24575,
+          "cumulative_ppl": 11.70443725733884
+        },
+        {
+          "window": 23,
+          "begin": 23552,
+          "end": 25600,
+          "first_target": 24576,
+          "targets": 1024,
+          "nll": 2603.1708984375,
+          "cumulative_tokens": 25599,
+          "cumulative_ppl": 11.742982092274449
+        },
+        {
+          "window": 24,
+          "begin": 24576,
+          "end": 26624,
+          "first_target": 25600,
+          "targets": 1024,
+          "nll": 2590.1660766601562,
+          "cumulative_tokens": 26623,
+          "cumulative_ppl": 11.772922232674667
+        },
+        {
+          "window": 25,
+          "begin": 25600,
+          "end": 27648,
+          "first_target": 26624,
+          "targets": 1024,
+          "nll": 2617.7184143066406,
+          "cumulative_tokens": 27647,
+          "cumulative_ppl": 11.812478733040624
+        },
+        {
+          "window": 26,
+          "begin": 26624,
+          "end": 28672,
+          "first_target": 27648,
+          "targets": 1024,
+          "nll": 2683.7642517089844,
+          "cumulative_tokens": 28671,
+          "cumulative_ppl": 11.87665596396048
+        },
+        {
+          "window": 27,
+          "begin": 27648,
+          "end": 29696,
+          "first_target": 28672,
+          "targets": 1024,
+          "nll": 2543.7381286621094,
+          "cumulative_tokens": 29695,
+          "cumulative_ppl": 11.88056558251431
+        },
+        {
+          "window": 28,
+          "begin": 28672,
+          "end": 30720,
+          "first_target": 29696,
+          "targets": 1024,
+          "nll": 2735.213653564453,
+          "cumulative_tokens": 30719,
+          "cumulative_ppl": 11.958522918343284
+        },
+        {
+          "window": 29,
+          "begin": 29696,
+          "end": 31744,
+          "first_target": 30720,
+          "targets": 1024,
+          "nll": 2934.0344848632812,
+          "cumulative_tokens": 31743,
+          "cumulative_ppl": 12.107511467611905
+        },
+        {
+          "window": 30,
+          "begin": 30720,
+          "end": 32768,
+          "first_target": 31744,
+          "targets": 1024,
+          "nll": 2908.64453125,
+          "cumulative_tokens": 32767,
+          "cumulative_ppl": 12.239385798165564
+        },
+        {
+          "window": 31,
+          "begin": 31744,
+          "end": 33792,
+          "first_target": 32768,
+          "targets": 1024,
+          "nll": 2535.2821350097656,
+          "cumulative_tokens": 33791,
+          "cumulative_ppl": 12.228709372329467
+        },
+        {
+          "window": 32,
+          "begin": 32768,
+          "end": 34816,
+          "first_target": 33792,
+          "targets": 1024,
+          "nll": 2540.4926147460938,
+          "cumulative_tokens": 34815,
+          "cumulative_ppl": 12.220498303513148
+        },
+        {
+          "window": 33,
+          "begin": 33792,
+          "end": 35840,
+          "first_target": 34816,
+          "targets": 1024,
+          "nll": 2762.3763732910156,
+          "cumulative_tokens": 35839,
+          "cumulative_ppl": 12.288606786338969
+        },
+        {
+          "window": 34,
+          "begin": 34816,
+          "end": 36864,
+          "first_target": 35840,
+          "targets": 1024,
+          "nll": 2375.7950286865234,
+          "cumulative_tokens": 36863,
+          "cumulative_ppl": 12.224408253014598
+        },
+        {
+          "window": 35,
+          "begin": 35840,
+          "end": 37888,
+          "first_target": 36864,
+          "targets": 1024,
+          "nll": 2308.490447998047,
+          "cumulative_tokens": 37887,
+          "cumulative_ppl": 12.142399108995246
+        },
+        {
+          "window": 36,
+          "begin": 36864,
+          "end": 38912,
+          "first_target": 37888,
+          "targets": 1024,
+          "nll": 2130.289031982422,
+          "cumulative_tokens": 38911,
+          "cumulative_ppl": 12.01008495653603
+        },
+        {
+          "window": 37,
+          "begin": 37888,
+          "end": 39936,
+          "first_target": 38912,
+          "targets": 1024,
+          "nll": 2398.046844482422,
+          "cumulative_tokens": 39935,
+          "cumulative_ppl": 11.96585011602822
+        },
+        {
+          "window": 38,
+          "begin": 38912,
+          "end": 40960,
+          "first_target": 39936,
+          "targets": 1024,
+          "nll": 2756.415985107422,
+          "cumulative_tokens": 40959,
+          "cumulative_ppl": 12.028764101524347
+        },
+        {
+          "window": 39,
+          "begin": 39936,
+          "end": 41984,
+          "first_target": 40960,
+          "targets": 1024,
+          "nll": 2647.2896118164062,
+          "cumulative_tokens": 41983,
+          "cumulative_ppl": 12.057534085513769
+        },
+        {
+          "window": 40,
+          "begin": 40960,
+          "end": 43008,
+          "first_target": 41984,
+          "targets": 1024,
+          "nll": 2837.8382263183594,
+          "cumulative_tokens": 43007,
+          "cumulative_ppl": 12.138661101122931
+        },
+        {
+          "window": 41,
+          "begin": 41984,
+          "end": 44032,
+          "first_target": 43008,
+          "targets": 1024,
+          "nll": 2562.6465454101562,
+          "cumulative_tokens": 44031,
+          "cumulative_ppl": 12.140408394106835
+        },
+        {
+          "window": 42,
+          "begin": 43008,
+          "end": 45056,
+          "first_target": 44032,
+          "targets": 1024,
+          "nll": 2761.6233520507812,
+          "cumulative_tokens": 45055,
+          "cumulative_ppl": 12.195818243242929
+        },
+        {
+          "window": 43,
+          "begin": 44032,
+          "end": 46080,
+          "first_target": 45056,
+          "targets": 1024,
+          "nll": 2747.9139099121094,
+          "cumulative_tokens": 46079,
+          "cumulative_ppl": 12.24535786228814
+        },
+        {
+          "window": 44,
+          "begin": 45056,
+          "end": 47104,
+          "first_target": 46080,
+          "targets": 1024,
+          "nll": 2642.003204345703,
+          "cumulative_tokens": 47103,
+          "cumulative_ppl": 12.26532232106087
+        },
+        {
+          "window": 45,
+          "begin": 46080,
+          "end": 48128,
+          "first_target": 47104,
+          "targets": 1024,
+          "nll": 2657.7273864746094,
+          "cumulative_tokens": 48127,
+          "cumulative_ppl": 12.288481981168152
+        },
+        {
+          "window": 46,
+          "begin": 47104,
+          "end": 49152,
+          "first_target": 48128,
+          "targets": 1024,
+          "nll": 2668.332794189453,
+          "cumulative_tokens": 49151,
+          "cumulative_ppl": 12.313374264376169
+        },
+        {
+          "window": 47,
+          "begin": 48128,
+          "end": 50176,
+          "first_target": 49152,
+          "targets": 1024,
+          "nll": 2908.532470703125,
+          "cumulative_tokens": 50175,
+          "cumulative_ppl": 12.39650107307871
+        },
+        {
+          "window": 48,
+          "begin": 49152,
+          "end": 51200,
+          "first_target": 50176,
+          "targets": 1024,
+          "nll": 2615.7931518554688,
+          "cumulative_tokens": 51199,
+          "cumulative_ppl": 12.40569573379497
+        },
+        {
+          "window": 49,
+          "begin": 50176,
+          "end": 52224,
+          "first_target": 51200,
+          "targets": 1024,
+          "nll": 2589.130157470703,
+          "cumulative_tokens": 52223,
+          "cumulative_ppl": 12.40819948402327
+        },
+        {
+          "window": 50,
+          "begin": 51200,
+          "end": 53248,
+          "first_target": 52224,
+          "targets": 1024,
+          "nll": 3057.530059814453,
+          "cumulative_tokens": 53247,
+          "cumulative_ppl": 12.520261864953627
+        },
+        {
+          "window": 51,
+          "begin": 52224,
+          "end": 54272,
+          "first_target": 53248,
+          "targets": 1024,
+          "nll": 3059.645965576172,
+          "cumulative_tokens": 54271,
+          "cumulative_ppl": 12.629543182219303
+        },
+        {
+          "window": 52,
+          "begin": 53248,
+          "end": 55296,
+          "first_target": 54272,
+          "targets": 1024,
+          "nll": 2800.743682861328,
+          "cumulative_tokens": 55295,
+          "cumulative_ppl": 12.67618676479472
+        },
+        {
+          "window": 53,
+          "begin": 54272,
+          "end": 56320,
+          "first_target": 55296,
+          "targets": 1024,
+          "nll": 2715.369644165039,
+          "cumulative_tokens": 56319,
+          "cumulative_ppl": 12.702027541513294
+        },
+        {
+          "window": 54,
+          "begin": 55296,
+          "end": 57344,
+          "first_target": 56320,
+          "targets": 1024,
+          "nll": 2458.8763580322266,
+          "cumulative_tokens": 57343,
+          "cumulative_ppl": 12.670195015790224
+        },
+        {
+          "window": 55,
+          "begin": 56320,
+          "end": 58368,
+          "first_target": 57344,
+          "targets": 1024,
+          "nll": 2422.985076904297,
+          "cumulative_tokens": 58367,
+          "cumulative_ppl": 12.631785088763662
+        },
+        {
+          "window": 56,
+          "begin": 57344,
+          "end": 59392,
+          "first_target": 58368,
+          "targets": 1024,
+          "nll": 2453.035171508789,
+          "cumulative_tokens": 59391,
+          "cumulative_ppl": 12.601184369849676
+        },
+        {
+          "window": 57,
+          "begin": 58368,
+          "end": 60416,
+          "first_target": 59392,
+          "targets": 1024,
+          "nll": 2406.9459533691406,
+          "cumulative_tokens": 60415,
+          "cumulative_ppl": 12.562104388716865
+        },
+        {
+          "window": 58,
+          "begin": 59392,
+          "end": 61440,
+          "first_target": 60416,
+          "targets": 1024,
+          "nll": 2108.066146850586,
+          "cumulative_tokens": 61439,
+          "cumulative_ppl": 12.463663114013956
+        },
+        {
+          "window": 59,
+          "begin": 60416,
+          "end": 62464,
+          "first_target": 61440,
+          "targets": 1024,
+          "nll": 2301.0125274658203,
+          "cumulative_tokens": 62463,
+          "cumulative_ppl": 12.40745055259555
+        },
+        {
+          "window": 60,
+          "begin": 61440,
+          "end": 63488,
+          "first_target": 62464,
+          "targets": 1024,
+          "nll": 2118.9742889404297,
+          "cumulative_tokens": 63487,
+          "cumulative_ppl": 12.317922484459858
+        },
+        {
+          "window": 61,
+          "begin": 62464,
+          "end": 64512,
+          "first_target": 63488,
+          "targets": 1024,
+          "nll": 1991.1130981445312,
+          "cumulative_tokens": 64511,
+          "cumulative_ppl": 12.20763264104159
+        },
+        {
+          "window": 62,
+          "begin": 63488,
+          "end": 65536,
+          "first_target": 64512,
+          "targets": 1024,
+          "nll": 2334.0831909179688,
+          "cumulative_tokens": 65535,
+          "cumulative_ppl": 12.165230249954703
+        },
+        {
+          "window": 63,
+          "begin": 64512,
+          "end": 66560,
+          "first_target": 65536,
+          "targets": 1024,
+          "nll": 2452.9143981933594,
+          "cumulative_tokens": 66559,
+          "cumulative_ppl": 12.145938549356945
+        },
+        {
+          "window": 64,
+          "begin": 65536,
+          "end": 67584,
+          "first_target": 66560,
+          "targets": 1024,
+          "nll": 2408.2223205566406,
+          "cumulative_tokens": 67583,
+          "cumulative_ppl": 12.119243665343227
+        },
+        {
+          "window": 65,
+          "begin": 66560,
+          "end": 68608,
+          "first_target": 67584,
+          "targets": 1024,
+          "nll": 2316.392852783203,
+          "cumulative_tokens": 68607,
+          "cumulative_ppl": 12.077225713075737
+        },
+        {
+          "window": 66,
+          "begin": 67584,
+          "end": 69632,
+          "first_target": 68608,
+          "targets": 1024,
+          "nll": 2584.1846313476562,
+          "cumulative_tokens": 69631,
+          "cumulative_ppl": 12.082963182472348
+        },
+        {
+          "window": 67,
+          "begin": 68608,
+          "end": 70656,
+          "first_target": 69632,
+          "targets": 1024,
+          "nll": 2015.5756874084473,
+          "cumulative_tokens": 70655,
+          "cumulative_ppl": 11.991642667978343
+        },
+        {
+          "window": 68,
+          "begin": 69632,
+          "end": 71680,
+          "first_target": 70656,
+          "targets": 1024,
+          "nll": 2574.2716674804688,
+          "cumulative_tokens": 71679,
+          "cumulative_ppl": 11.996736364962471
+        },
+        {
+          "window": 69,
+          "begin": 70656,
+          "end": 72704,
+          "first_target": 71680,
+          "targets": 1024,
+          "nll": 1927.6313018798828,
+          "cumulative_tokens": 72703,
+          "cumulative_ppl": 11.895415658544552
+        },
+        {
+          "window": 70,
+          "begin": 71680,
+          "end": 73728,
+          "first_target": 72704,
+          "targets": 1024,
+          "nll": 1755.3601379394531,
+          "cumulative_tokens": 73727,
+          "cumulative_ppl": 11.770195416941911
+        },
+        {
+          "window": 71,
+          "begin": 72704,
+          "end": 74752,
+          "first_target": 73728,
+          "targets": 1024,
+          "nll": 1833.7304229736328,
+          "cumulative_tokens": 74751,
+          "cumulative_ppl": 11.661890649239657
+        },
+        {
+          "window": 72,
+          "begin": 73728,
+          "end": 75776,
+          "first_target": 74752,
+          "targets": 1024,
+          "nll": 2012.8338470458984,
+          "cumulative_tokens": 75775,
+          "cumulative_ppl": 11.584819489735585
+        },
+        {
+          "window": 73,
+          "begin": 74752,
+          "end": 76800,
+          "first_target": 75776,
+          "targets": 1024,
+          "nll": 2037.9810638427734,
+          "cumulative_tokens": 76799,
+          "cumulative_ppl": 11.5140623420671
+        },
+        {
+          "window": 74,
+          "begin": 75776,
+          "end": 77824,
+          "first_target": 76800,
+          "targets": 1024,
+          "nll": 1746.1406707763672,
+          "cumulative_tokens": 77823,
+          "cumulative_ppl": 11.402741362509396
+        },
+        {
+          "window": 75,
+          "begin": 76800,
+          "end": 78848,
+          "first_target": 77824,
+          "targets": 1024,
+          "nll": 1687.6026611328125,
+          "cumulative_tokens": 78847,
+          "cumulative_ppl": 11.286963831243565
+        },
+        {
+          "window": 76,
+          "begin": 77824,
+          "end": 79872,
+          "first_target": 78848,
+          "targets": 1024,
+          "nll": 2008.530288696289,
+          "cumulative_tokens": 79871,
+          "cumulative_ppl": 11.220279271716198
+        },
+        {
+          "window": 77,
+          "begin": 78848,
+          "end": 80896,
+          "first_target": 79872,
+          "targets": 1024,
+          "nll": 1892.118408203125,
+          "cumulative_tokens": 80895,
+          "cumulative_ppl": 11.139620112221968
+        },
+        {
+          "window": 78,
+          "begin": 79872,
+          "end": 81920,
+          "first_target": 80896,
+          "targets": 1024,
+          "nll": 2330.274932861328,
+          "cumulative_tokens": 81919,
+          "cumulative_ppl": 11.120858614461225
+        },
+        {
+          "window": 79,
+          "begin": 80896,
+          "end": 82944,
+          "first_target": 81920,
+          "targets": 1024,
+          "nll": 2689.6239624023438,
+          "cumulative_tokens": 82943,
+          "cumulative_ppl": 11.150796929389173
+        },
+        {
+          "window": 80,
+          "begin": 81920,
+          "end": 83968,
+          "first_target": 82944,
+          "targets": 1024,
+          "nll": 2819.696258544922,
+          "cumulative_tokens": 83967,
+          "cumulative_ppl": 11.197415059306
+        },
+        {
+          "window": 81,
+          "begin": 82944,
+          "end": 84992,
+          "first_target": 83968,
+          "targets": 1024,
+          "nll": 3178.8827514648438,
+          "cumulative_tokens": 84991,
+          "cumulative_ppl": 11.29071354788604
+        },
+        {
+          "window": 82,
+          "begin": 83968,
+          "end": 86016,
+          "first_target": 84992,
+          "targets": 1024,
+          "nll": 3119.781951904297,
+          "cumulative_tokens": 86015,
+          "cumulative_ppl": 11.374722158612755
+        },
+        {
+          "window": 83,
+          "begin": 84992,
+          "end": 87040,
+          "first_target": 86016,
+          "targets": 1024,
+          "nll": 3214.349365234375,
+          "cumulative_tokens": 87039,
+          "cumulative_ppl": 11.469812339429337
+        },
+        {
+          "window": 84,
+          "begin": 86016,
+          "end": 88064,
+          "first_target": 87040,
+          "targets": 1024,
+          "nll": 3158.442596435547,
+          "cumulative_tokens": 88063,
+          "cumulative_ppl": 11.556119735074764
+        },
+        {
+          "window": 85,
+          "begin": 87040,
+          "end": 89088,
+          "first_target": 88064,
+          "targets": 1024,
+          "nll": 2745.0284118652344,
+          "cumulative_tokens": 89087,
+          "cumulative_ppl": 11.587174197638081
+        },
+        {
+          "window": 86,
+          "begin": 88064,
+          "end": 90112,
+          "first_target": 89088,
+          "targets": 1024,
+          "nll": 3203.7373962402344,
+          "cumulative_tokens": 90111,
+          "cumulative_ppl": 11.676893549334016
+        },
+        {
+          "window": 87,
+          "begin": 89088,
+          "end": 91136,
+          "first_target": 90112,
+          "targets": 1024,
+          "nll": 2848.1616821289062,
+          "cumulative_tokens": 91135,
+          "cumulative_ppl": 11.719453753978144
+        },
+        {
+          "window": 88,
+          "begin": 90112,
+          "end": 92160,
+          "first_target": 91136,
+          "targets": 1024,
+          "nll": 2749.2061767578125,
+          "cumulative_tokens": 92159,
+          "cumulative_ppl": 11.748596351538321
+        },
+        {
+          "window": 89,
+          "begin": 91136,
+          "end": 93184,
+          "first_target": 92160,
+          "targets": 1024,
+          "nll": 2747.69775390625,
+          "cumulative_tokens": 93183,
+          "cumulative_ppl": 11.776977896900247
+        },
+        {
+          "window": 90,
+          "begin": 92160,
+          "end": 94208,
+          "first_target": 93184,
+          "targets": 1024,
+          "nll": 2799.093994140625,
+          "cumulative_tokens": 94207,
+          "cumulative_ppl": 11.811250859779006
+        },
+        {
+          "window": 91,
+          "begin": 93184,
+          "end": 95232,
+          "first_target": 94208,
+          "targets": 1024,
+          "nll": 2685.4680786132812,
+          "cumulative_tokens": 95231,
+          "cumulative_ppl": 11.830758880749377
+        },
+        {
+          "window": 92,
+          "begin": 94208,
+          "end": 96256,
+          "first_target": 95232,
+          "targets": 1024,
+          "nll": 2942.8654174804688,
+          "cumulative_tokens": 96255,
+          "cumulative_ppl": 11.881613437795934
+        },
+        {
+          "window": 93,
+          "begin": 95232,
+          "end": 97280,
+          "first_target": 96256,
+          "targets": 1024,
+          "nll": 2715.0169372558594,
+          "cumulative_tokens": 97279,
+          "cumulative_ppl": 11.903695389822383
+        },
+        {
+          "window": 94,
+          "begin": 96256,
+          "end": 98304,
+          "first_target": 97280,
+          "targets": 1024,
+          "nll": 2331.8959045410156,
+          "cumulative_tokens": 98303,
+          "cumulative_ppl": 11.878970242766187
+        },
+        {
+          "window": 95,
+          "begin": 97280,
+          "end": 99328,
+          "first_target": 98304,
+          "targets": 1024,
+          "nll": 2257.453109741211,
+          "cumulative_tokens": 99327,
+          "cumulative_ppl": 11.845923163243215
+        },
+        {
+          "window": 96,
+          "begin": 98304,
+          "end": 100352,
+          "first_target": 99328,
+          "targets": 1024,
+          "nll": 2684.0001525878906,
+          "cumulative_tokens": 100351,
+          "cumulative_ppl": 11.863961012223276
+        },
+        {
+          "window": 97,
+          "begin": 99328,
+          "end": 101376,
+          "first_target": 100352,
+          "targets": 1024,
+          "nll": 2489.0109100341797,
+          "cumulative_tokens": 101375,
+          "cumulative_ppl": 11.858829338518985
+        },
+        {
+          "window": 98,
+          "begin": 100352,
+          "end": 102400,
+          "first_target": 101376,
+          "targets": 1024,
+          "nll": 2123.8284301757812,
+          "cumulative_tokens": 102399,
+          "cumulative_ppl": 11.811603883433511
+        },
+        {
+          "window": 99,
+          "begin": 101376,
+          "end": 103424,
+          "first_target": 102400,
+          "targets": 1024,
+          "nll": 2126.9029235839844,
+          "cumulative_tokens": 103423,
+          "cumulative_ppl": 11.765845878913535
+        },
+        {
+          "window": 100,
+          "begin": 102400,
+          "end": 104448,
+          "first_target": 103424,
+          "targets": 1024,
+          "nll": 2424.2809143066406,
+          "cumulative_tokens": 104447,
+          "cumulative_ppl": 11.754576827550094
+        },
+        {
+          "window": 101,
+          "begin": 103424,
+          "end": 105472,
+          "first_target": 104448,
+          "targets": 1024,
+          "nll": 2219.8419189453125,
+          "cumulative_tokens": 105471,
+          "cumulative_ppl": 11.720796117564664
+        },
+        {
+          "window": 102,
+          "begin": 104448,
+          "end": 106496,
+          "first_target": 105472,
+          "targets": 1024,
+          "nll": 2246.7494354248047,
+          "cumulative_tokens": 106495,
+          "cumulative_ppl": 11.690712798295431
+        },
+        {
+          "window": 103,
+          "begin": 105472,
+          "end": 107520,
+          "first_target": 106496,
+          "targets": 1024,
+          "nll": 2098.104736328125,
+          "cumulative_tokens": 107519,
+          "cumulative_ppl": 11.645166980083308
+        },
+        {
+          "window": 104,
+          "begin": 106496,
+          "end": 108544,
+          "first_target": 107520,
+          "targets": 1024,
+          "nll": 1967.7547607421875,
+          "cumulative_tokens": 108543,
+          "cumulative_ppl": 11.586730044684064
+        },
+        {
+          "window": 105,
+          "begin": 107520,
+          "end": 109568,
+          "first_target": 108544,
+          "targets": 1024,
+          "nll": 2244.7630004882812,
+          "cumulative_tokens": 109567,
+          "cumulative_ppl": 11.558856772594087
+        },
+        {
+          "window": 106,
+          "begin": 108544,
+          "end": 110592,
+          "first_target": 109568,
+          "targets": 1024,
+          "nll": 2226.772491455078,
+          "cumulative_tokens": 110591,
+          "cumulative_ppl": 11.529689122206113
+        },
+        {
+          "window": 107,
+          "begin": 109568,
+          "end": 111616,
+          "first_target": 110592,
+          "targets": 1024,
+          "nll": 2019.9871520996094,
+          "cumulative_tokens": 111615,
+          "cumulative_ppl": 11.479840226496863
+        },
+        {
+          "window": 108,
+          "begin": 110592,
+          "end": 112640,
+          "first_target": 111616,
+          "targets": 1024,
+          "nll": 1937.279296875,
+          "cumulative_tokens": 112639,
+          "cumulative_ppl": 11.422716887834763
+        },
+        {
+          "window": 109,
+          "begin": 111616,
+          "end": 113664,
+          "first_target": 112640,
+          "targets": 1024,
+          "nll": 1764.67333984375,
+          "cumulative_tokens": 113663,
+          "cumulative_ppl": 11.349651017515532
+        },
+        {
+          "window": 110,
+          "begin": 112640,
+          "end": 114688,
+          "first_target": 113664,
+          "targets": 1024,
+          "nll": 2027.2084655761719,
+          "cumulative_tokens": 114687,
+          "cumulative_ppl": 11.304192182964725
+        },
+        {
+          "window": 111,
+          "begin": 113664,
+          "end": 115712,
+          "first_target": 114688,
+          "targets": 1024,
+          "nll": 2341.1570434570312,
+          "cumulative_tokens": 115711,
+          "cumulative_ppl": 11.290306698273694
+        },
+        {
+          "window": 112,
+          "begin": 114688,
+          "end": 116736,
+          "first_target": 115712,
+          "targets": 1024,
+          "nll": 2389.3624267578125,
+          "cumulative_tokens": 116735,
+          "cumulative_ppl": 11.281339065620426
+        },
+        {
+          "window": 113,
+          "begin": 115712,
+          "end": 117760,
+          "first_target": 116736,
+          "targets": 1024,
+          "nll": 2034.2906341552734,
+          "cumulative_tokens": 117759,
+          "cumulative_ppl": 11.238596112533559
+        },
+        {
+          "window": 114,
+          "begin": 116736,
+          "end": 118784,
+          "first_target": 117760,
+          "targets": 1024,
+          "nll": 2401.717010498047,
+          "cumulative_tokens": 118783,
+          "cumulative_ppl": 11.231435941181617
+        },
+        {
+          "window": 115,
+          "begin": 117760,
+          "end": 119808,
+          "first_target": 118784,
+          "targets": 1024,
+          "nll": 2512.8932189941406,
+          "cumulative_tokens": 119807,
+          "cumulative_ppl": 11.234823253130205
+        },
+        {
+          "window": 116,
+          "begin": 118784,
+          "end": 120832,
+          "first_target": 119808,
+          "targets": 1024,
+          "nll": 2719.208770751953,
+          "cumulative_tokens": 120831,
+          "cumulative_ppl": 11.25735937359666
+        },
+        {
+          "window": 117,
+          "begin": 119808,
+          "end": 121856,
+          "first_target": 120832,
+          "targets": 1024,
+          "nll": 2833.8223876953125,
+          "cumulative_tokens": 121855,
+          "cumulative_ppl": 11.290175054461933
+        },
+        {
+          "window": 118,
+          "begin": 120832,
+          "end": 122880,
+          "first_target": 121856,
+          "targets": 1024,
+          "nll": 2716.4149169921875,
+          "cumulative_tokens": 122879,
+          "cumulative_ppl": 11.31172387930364
+        },
+        {
+          "window": 119,
+          "begin": 121856,
+          "end": 123904,
+          "first_target": 122880,
+          "targets": 1024,
+          "nll": 2671.6858520507812,
+          "cumulative_tokens": 123903,
+          "cumulative_ppl": 11.328866170191368
+        },
+        {
+          "window": 120,
+          "begin": 122880,
+          "end": 124928,
+          "first_target": 123904,
+          "targets": 1024,
+          "nll": 2686.638885498047,
+          "cumulative_tokens": 124927,
+          "cumulative_ppl": 11.347110882054828
+        },
+        {
+          "window": 121,
+          "begin": 123904,
+          "end": 125952,
+          "first_target": 124928,
+          "targets": 1024,
+          "nll": 2871.4705200195312,
+          "cumulative_tokens": 125951,
+          "cumulative_ppl": 11.381777976951039
+        },
+        {
+          "window": 122,
+          "begin": 124928,
+          "end": 126976,
+          "first_target": 125952,
+          "targets": 1024,
+          "nll": 2939.501220703125,
+          "cumulative_tokens": 126975,
+          "cumulative_ppl": 11.42210738421307
+        },
+        {
+          "window": 123,
+          "begin": 125952,
+          "end": 128000,
+          "first_target": 126976,
+          "targets": 1024,
+          "nll": 2007.1034393310547,
+          "cumulative_tokens": 127999,
+          "cumulative_ppl": 11.378740908534235
+        },
+        {
+          "window": 124,
+          "begin": 126976,
+          "end": 129024,
+          "first_target": 128000,
+          "targets": 1024,
+          "nll": 1989.9184265136719,
+          "cumulative_tokens": 129023,
+          "cumulative_ppl": 11.334713739084254
+        },
+        {
+          "window": 125,
+          "begin": 128000,
+          "end": 130048,
+          "first_target": 129024,
+          "targets": 1024,
+          "nll": 2208.496856689453,
+          "cumulative_tokens": 130047,
+          "cumulative_ppl": 11.310540661138079
+        },
+        {
+          "window": 126,
+          "begin": 129024,
+          "end": 131072,
+          "first_target": 130048,
+          "targets": 1024,
+          "nll": 2487.038848876953,
+          "cumulative_tokens": 131071,
+          "cumulative_ppl": 11.310806975022333
+        },
+        {
+          "window": 127,
+          "begin": 130048,
+          "end": 132096,
+          "first_target": 131072,
+          "targets": 1024,
+          "nll": 2444.8048248291016,
+          "cumulative_tokens": 132095,
+          "cumulative_ppl": 11.307453316849653
+        },
+        {
+          "window": 128,
+          "begin": 131072,
+          "end": 133120,
+          "first_target": 132096,
+          "targets": 1024,
+          "nll": 2311.9695739746094,
+          "cumulative_tokens": 133119,
+          "cumulative_ppl": 11.292877794558008
+        },
+        {
+          "window": 129,
+          "begin": 132096,
+          "end": 134144,
+          "first_target": 133120,
+          "targets": 1024,
+          "nll": 2079.5964965820312,
+          "cumulative_tokens": 134143,
+          "cumulative_ppl": 11.259022492246691
+        },
+        {
+          "window": 130,
+          "begin": 133120,
+          "end": 135168,
+          "first_target": 134144,
+          "targets": 1024,
+          "nll": 2134.5589447021484,
+          "cumulative_tokens": 135167,
+          "cumulative_ppl": 11.23034497979538
+        },
+        {
+          "window": 131,
+          "begin": 134144,
+          "end": 136192,
+          "first_target": 135168,
+          "targets": 1024,
+          "nll": 2408.7902069091797,
+          "cumulative_tokens": 136191,
+          "cumulative_ppl": 11.22474928961401
+        },
+        {
+          "window": 132,
+          "begin": 135168,
+          "end": 137216,
+          "first_target": 136192,
+          "targets": 1024,
+          "nll": 2225.1804962158203,
+          "cumulative_tokens": 137215,
+          "cumulative_ppl": 11.20423722924203
+        },
+        {
+          "window": 133,
+          "begin": 136192,
+          "end": 138240,
+          "first_target": 137216,
+          "targets": 1024,
+          "nll": 2448.1134643554688,
+          "cumulative_tokens": 138239,
+          "cumulative_ppl": 11.202116392308156
+        },
+        {
+          "window": 134,
+          "begin": 137216,
+          "end": 139264,
+          "first_target": 138240,
+          "targets": 1024,
+          "nll": 2444.7246704101562,
+          "cumulative_tokens": 139263,
+          "cumulative_ppl": 11.199754601436407
+        },
+        {
+          "window": 135,
+          "begin": 138240,
+          "end": 140288,
+          "first_target": 139264,
+          "targets": 1024,
+          "nll": 1913.7854919433594,
+          "cumulative_tokens": 140287,
+          "cumulative_ppl": 11.155129366345818
+        },
+        {
+          "window": 136,
+          "begin": 139264,
+          "end": 141312,
+          "first_target": 140288,
+          "targets": 1024,
+          "nll": 2726.796844482422,
+          "cumulative_tokens": 141311,
+          "cumulative_ppl": 11.175436412745304
+        },
+        {
+          "window": 137,
+          "begin": 140288,
+          "end": 142336,
+          "first_target": 141312,
+          "targets": 1024,
+          "nll": 2260.949935913086,
+          "cumulative_tokens": 142335,
+          "cumulative_ppl": 11.158905731468526
+        },
+        {
+          "window": 138,
+          "begin": 141312,
+          "end": 143360,
+          "first_target": 142336,
+          "targets": 1024,
+          "nll": 2766.4983825683594,
+          "cumulative_tokens": 143359,
+          "cumulative_ppl": 11.181998454402505
+        },
+        {
+          "window": 139,
+          "begin": 142336,
+          "end": 144384,
+          "first_target": 143360,
+          "targets": 1024,
+          "nll": 2713.847900390625,
+          "cumulative_tokens": 144383,
+          "cumulative_ppl": 11.200725211359453
+        },
+        {
+          "window": 140,
+          "begin": 143360,
+          "end": 145408,
+          "first_target": 144384,
+          "targets": 1024,
+          "nll": 2725.486541748047,
+          "cumulative_tokens": 145407,
+          "cumulative_ppl": 11.220116954463279
+        },
+        {
+          "window": 141,
+          "begin": 144384,
+          "end": 146432,
+          "first_target": 145408,
+          "targets": 1024,
+          "nll": 2883.3550415039062,
+          "cumulative_tokens": 146431,
+          "cumulative_ppl": 11.251394040604799
+        },
+        {
+          "window": 142,
+          "begin": 145408,
+          "end": 147456,
+          "first_target": 146432,
+          "targets": 1024,
+          "nll": 2602.8868103027344,
+          "cumulative_tokens": 147455,
+          "cumulative_ppl": 11.260882842668837
+        },
+        {
+          "window": 143,
+          "begin": 146432,
+          "end": 148480,
+          "first_target": 147456,
+          "targets": 1024,
+          "nll": 2308.2406158447266,
+          "cumulative_tokens": 148479,
+          "cumulative_ppl": 11.247905757175259
+        },
+        {
+          "window": 144,
+          "begin": 147456,
+          "end": 149504,
+          "first_target": 148480,
+          "targets": 1024,
+          "nll": 2387.3318786621094,
+          "cumulative_tokens": 149503,
+          "cumulative_ppl": 11.24106635553185
+        },
+        {
+          "window": 145,
+          "begin": 148480,
+          "end": 150528,
+          "first_target": 149504,
+          "targets": 1024,
+          "nll": 2619.4230041503906,
+          "cumulative_tokens": 150527,
+          "cumulative_ppl": 11.251659165039419
+        },
+        {
+          "window": 146,
+          "begin": 149504,
+          "end": 151552,
+          "first_target": 150528,
+          "targets": 1024,
+          "nll": 2531.8387756347656,
+          "cumulative_tokens": 151551,
+          "cumulative_ppl": 11.255611894088425
+        },
+        {
+          "window": 147,
+          "begin": 150528,
+          "end": 152576,
+          "first_target": 151552,
+          "targets": 1024,
+          "nll": 2305.3226623535156,
+          "cumulative_tokens": 152575,
+          "cumulative_ppl": 11.242809215122493
+        },
+        {
+          "window": 148,
+          "begin": 151552,
+          "end": 153600,
+          "first_target": 152576,
+          "targets": 1024,
+          "nll": 2525.668243408203,
+          "cumulative_tokens": 153599,
+          "cumulative_ppl": 11.246313354344181
+        },
+        {
+          "window": 149,
+          "begin": 152576,
+          "end": 154624,
+          "first_target": 153600,
+          "targets": 1024,
+          "nll": 2374.344024658203,
+          "cumulative_tokens": 154623,
+          "cumulative_ppl": 11.238767771496628
+        },
+        {
+          "window": 150,
+          "begin": 153600,
+          "end": 155648,
+          "first_target": 154624,
+          "targets": 1024,
+          "nll": 2375.1480407714844,
+          "cumulative_tokens": 155647,
+          "cumulative_ppl": 11.231384453545193
+        },
+        {
+          "window": 151,
+          "begin": 154624,
+          "end": 156672,
+          "first_target": 155648,
+          "targets": 1024,
+          "nll": 2712.5357666015625,
+          "cumulative_tokens": 156671,
+          "cumulative_ppl": 11.248299320464003
+        },
+        {
+          "window": 152,
+          "begin": 155648,
+          "end": 157696,
+          "first_target": 156672,
+          "targets": 1024,
+          "nll": 2459.394317626953,
+          "cumulative_tokens": 157695,
+          "cumulative_ppl": 11.246950715655746
+        },
+        {
+          "window": 153,
+          "begin": 156672,
+          "end": 158720,
+          "first_target": 157696,
+          "targets": 1024,
+          "nll": 2634.3258361816406,
+          "cumulative_tokens": 158719,
+          "cumulative_ppl": 11.258020818840967
+        },
+        {
+          "window": 154,
+          "begin": 157696,
+          "end": 159744,
+          "first_target": 158720,
+          "targets": 1024,
+          "nll": 2668.7113037109375,
+          "cumulative_tokens": 159743,
+          "cumulative_ppl": 11.271385644249767
+        },
+        {
+          "window": 155,
+          "begin": 158720,
+          "end": 160768,
+          "first_target": 159744,
+          "targets": 1024,
+          "nll": 2957.1077270507812,
+          "cumulative_tokens": 160767,
+          "cumulative_ppl": 11.304857138588899
+        },
+        {
+          "window": 156,
+          "begin": 159744,
+          "end": 161792,
+          "first_target": 160768,
+          "targets": 1024,
+          "nll": 2496.455520629883,
+          "cumulative_tokens": 161791,
+          "cumulative_ppl": 11.305766747837867
+        },
+        {
+          "window": 157,
+          "begin": 160768,
+          "end": 162816,
+          "first_target": 161792,
+          "targets": 1024,
+          "nll": 1950.2594757080078,
+          "cumulative_tokens": 162815,
+          "cumulative_ppl": 11.268798030693793
+        },
+        {
+          "window": 158,
+          "begin": 161792,
+          "end": 163840,
+          "first_target": 162816,
+          "targets": 1024,
+          "nll": 1793.6607208251953,
+          "cumulative_tokens": 163839,
+          "cumulative_ppl": 11.221679146787327
+        },
+        {
+          "window": 159,
+          "begin": 162816,
+          "end": 164864,
+          "first_target": 163840,
+          "targets": 1024,
+          "nll": 2289.187042236328,
+          "cumulative_tokens": 164863,
+          "cumulative_ppl": 11.208979046679385
+        },
+        {
+          "window": 160,
+          "begin": 163840,
+          "end": 165888,
+          "first_target": 164864,
+          "targets": 1024,
+          "nll": 1999.5105438232422,
+          "cumulative_tokens": 165887,
+          "cumulative_ppl": 11.176915355481395
+        },
+        {
+          "window": 161,
+          "begin": 164864,
+          "end": 166912,
+          "first_target": 165888,
+          "targets": 1024,
+          "nll": 2157.7435760498047,
+          "cumulative_tokens": 166911,
+          "cumulative_ppl": 11.155906006693757
+        },
+        {
+          "window": 162,
+          "begin": 165888,
+          "end": 167936,
+          "first_target": 166912,
+          "targets": 1024,
+          "nll": 2378.506546020508,
+          "cumulative_tokens": 167935,
+          "cumulative_ppl": 11.149839301337527
+        },
+        {
+          "window": 163,
+          "begin": 166912,
+          "end": 168960,
+          "first_target": 167936,
+          "targets": 1024,
+          "nll": 2118.0113983154297,
+          "cumulative_tokens": 168959,
+          "cumulative_ppl": 11.126681407655159
+        },
+        {
+          "window": 164,
+          "begin": 167936,
+          "end": 169984,
+          "first_target": 168960,
+          "targets": 1024,
+          "nll": 2404.386993408203,
+          "cumulative_tokens": 169983,
+          "cumulative_ppl": 11.122572523927959
+        },
+        {
+          "window": 165,
+          "begin": 168960,
+          "end": 171008,
+          "first_target": 169984,
+          "targets": 1024,
+          "nll": 2523.03955078125,
+          "cumulative_tokens": 171007,
+          "cumulative_ppl": 11.12623155477794
+        },
+        {
+          "window": 166,
+          "begin": 169984,
+          "end": 172032,
+          "first_target": 171008,
+          "targets": 1024,
+          "nll": 2124.727096557617,
+          "cumulative_tokens": 172031,
+          "cumulative_ppl": 11.104108492558534
+        },
+        {
+          "window": 167,
+          "begin": 171008,
+          "end": 173056,
+          "first_target": 172032,
+          "targets": 1024,
+          "nll": 2149.3838958740234,
+          "cumulative_tokens": 173055,
+          "cumulative_ppl": 11.083869566915592
+        },
+        {
+          "window": 168,
+          "begin": 172032,
+          "end": 174080,
+          "first_target": 173056,
+          "targets": 1024,
+          "nll": 2387.2974853515625,
+          "cumulative_tokens": 174079,
+          "cumulative_ppl": 11.079036353174361
+        },
+        {
+          "window": 169,
+          "begin": 173056,
+          "end": 175104,
+          "first_target": 174080,
+          "targets": 1024,
+          "nll": 2416.9950561523438,
+          "cumulative_tokens": 175103,
+          "cumulative_ppl": 11.076140099830441
+        },
+        {
+          "window": 170,
+          "begin": 174080,
+          "end": 176128,
+          "first_target": 175104,
+          "targets": 1024,
+          "nll": 2882.9088134765625,
+          "cumulative_tokens": 176127,
+          "cumulative_ppl": 11.102609503913762
+        },
+        {
+          "window": 171,
+          "begin": 175104,
+          "end": 177152,
+          "first_target": 176128,
+          "targets": 1024,
+          "nll": 2665.246307373047,
+          "cumulative_tokens": 177151,
+          "cumulative_ppl": 11.115169645287196
+        },
+        {
+          "window": 172,
+          "begin": 176128,
+          "end": 178176,
+          "first_target": 177152,
+          "targets": 1024,
+          "nll": 2710.7122497558594,
+          "cumulative_tokens": 178175,
+          "cumulative_ppl": 11.13043923734749
+        },
+        {
+          "window": 173,
+          "begin": 177152,
+          "end": 179200,
+          "first_target": 178176,
+          "targets": 1024,
+          "nll": 2686.1329650878906,
+          "cumulative_tokens": 179199,
+          "cumulative_ppl": 11.144026296010992
+        },
+        {
+          "window": 174,
+          "begin": 178176,
+          "end": 180224,
+          "first_target": 179200,
+          "targets": 1024,
+          "nll": 2727.343704223633,
+          "cumulative_tokens": 180223,
+          "cumulative_ppl": 11.160026878289216
+        },
+        {
+          "window": 175,
+          "begin": 179200,
+          "end": 181248,
+          "first_target": 180224,
+          "targets": 1024,
+          "nll": 3259.5657653808594,
+          "cumulative_tokens": 181247,
+          "cumulative_ppl": 11.208734816564286
+        },
+        {
+          "window": 176,
+          "begin": 180224,
+          "end": 182272,
+          "first_target": 181248,
+          "targets": 1024,
+          "nll": 3353.5606079101562,
+          "cumulative_tokens": 182271,
+          "cumulative_ppl": 11.262911127571996
+        },
+        {
+          "window": 177,
+          "begin": 181248,
+          "end": 183296,
+          "first_target": 182272,
+          "targets": 1024,
+          "nll": 3167.724609375,
+          "cumulative_tokens": 183295,
+          "cumulative_ppl": 11.305271784312795
+        },
+        {
+          "window": 178,
+          "begin": 182272,
+          "end": 184320,
+          "first_target": 183296,
+          "targets": 1024,
+          "nll": 3265.956298828125,
+          "cumulative_tokens": 184319,
+          "cumulative_ppl": 11.353367534518862
+        },
+        {
+          "window": 179,
+          "begin": 183296,
+          "end": 185344,
+          "first_target": 184320,
+          "targets": 1024,
+          "nll": 2905.788330078125,
+          "cumulative_tokens": 185343,
+          "cumulative_ppl": 11.378999317198925
+        },
+        {
+          "window": 180,
+          "begin": 184320,
+          "end": 186368,
+          "first_target": 185344,
+          "targets": 1024,
+          "nll": 2859.96875,
+          "cumulative_tokens": 186367,
+          "cumulative_ppl": 11.401602841510758
+        },
+        {
+          "window": 181,
+          "begin": 185344,
+          "end": 187392,
+          "first_target": 186368,
+          "targets": 1024,
+          "nll": 3042.1407470703125,
+          "cumulative_tokens": 187391,
+          "cumulative_ppl": 11.43511473297987
+        },
+        {
+          "window": 182,
+          "begin": 186368,
+          "end": 188416,
+          "first_target": 187392,
+          "targets": 1024,
+          "nll": 3033.6817932128906,
+          "cumulative_tokens": 188415,
+          "cumulative_ppl": 11.467844396445201
+        },
+        {
+          "window": 183,
+          "begin": 187392,
+          "end": 189440,
+          "first_target": 188416,
+          "targets": 1024,
+          "nll": 3046.465087890625,
+          "cumulative_tokens": 189439,
+          "cumulative_ppl": 11.501088452592521
+        },
+        {
+          "window": 184,
+          "begin": 188416,
+          "end": 190464,
+          "first_target": 189440,
+          "targets": 1024,
+          "nll": 3185.1224060058594,
+          "cumulative_tokens": 190463,
+          "cumulative_ppl": 11.542469740509956
+        },
+        {
+          "window": 185,
+          "begin": 189440,
+          "end": 191488,
+          "first_target": 190464,
+          "targets": 1024,
+          "nll": 2802.2398376464844,
+          "cumulative_tokens": 191487,
+          "cumulative_ppl": 11.560416516360071
+        },
+        {
+          "window": 186,
+          "begin": 190464,
+          "end": 192512,
+          "first_target": 191488,
+          "targets": 1024,
+          "nll": 2385.4344482421875,
+          "cumulative_tokens": 192511,
+          "cumulative_ppl": 11.553158996605857
+        },
+        {
+          "window": 187,
+          "begin": 191488,
+          "end": 193536,
+          "first_target": 192512,
+          "targets": 1024,
+          "nll": 3248.802032470703,
+          "cumulative_tokens": 193535,
+          "cumulative_ppl": 11.597604922560121
+        },
+        {
+          "window": 188,
+          "begin": 192512,
+          "end": 194560,
+          "first_target": 193536,
+          "targets": 1024,
+          "nll": 2740.292999267578,
+          "cumulative_tokens": 194559,
+          "cumulative_ppl": 11.611363559973
+        },
+        {
+          "window": 189,
+          "begin": 193536,
+          "end": 195584,
+          "first_target": 194560,
+          "targets": 1024,
+          "nll": 2433.8492431640625,
+          "cumulative_tokens": 195583,
+          "cumulative_ppl": 11.606794158598248
+        },
+        {
+          "window": 190,
+          "begin": 194560,
+          "end": 196608,
+          "first_target": 195584,
+          "targets": 1024,
+          "nll": 2752.6935424804688,
+          "cumulative_tokens": 196607,
+          "cumulative_ppl": 11.62110519590856
+        },
+        {
+          "window": 191,
+          "begin": 195584,
+          "end": 197632,
+          "first_target": 196608,
+          "targets": 1024,
+          "nll": 2715.8174743652344,
+          "cumulative_tokens": 197631,
+          "cumulative_ppl": 11.633114472265145
+        },
+        {
+          "window": 192,
+          "begin": 196608,
+          "end": 198656,
+          "first_target": 197632,
+          "targets": 1024,
+          "nll": 2737.6126098632812,
+          "cumulative_tokens": 198655,
+          "cumulative_ppl": 11.646289845279744
+        },
+        {
+          "window": 193,
+          "begin": 197632,
+          "end": 199680,
+          "first_target": 198656,
+          "targets": 1024,
+          "nll": 2399.015380859375,
+          "cumulative_tokens": 199679,
+          "cumulative_ppl": 11.639590690781706
+        },
+        {
+          "window": 194,
+          "begin": 198656,
+          "end": 200704,
+          "first_target": 199680,
+          "targets": 1024,
+          "nll": 2139.474578857422,
+          "cumulative_tokens": 200703,
+          "cumulative_ppl": 11.617930145969417
+        },
+        {
+          "window": 195,
+          "begin": 199680,
+          "end": 201728,
+          "first_target": 200704,
+          "targets": 1024,
+          "nll": 2602.489959716797,
+          "cumulative_tokens": 201727,
+          "cumulative_ppl": 11.623176792456526
+        },
+        {
+          "window": 196,
+          "begin": 200704,
+          "end": 202752,
+          "first_target": 201728,
+          "targets": 1024,
+          "nll": 2636.3233337402344,
+          "cumulative_tokens": 202751,
+          "cumulative_ppl": 11.630313382374144
+        },
+        {
+          "window": 197,
+          "begin": 201728,
+          "end": 203776,
+          "first_target": 202752,
+          "targets": 1024,
+          "nll": 2877.6195068359375,
+          "cumulative_tokens": 203775,
+          "cumulative_ppl": 11.651170903916425
+        },
+        {
+          "window": 198,
+          "begin": 202752,
+          "end": 204800,
+          "first_target": 203776,
+          "targets": 1024,
+          "nll": 2742.3924560546875,
+          "cumulative_tokens": 204799,
+          "cumulative_ppl": 11.664152410539462
+        },
+        {
+          "window": 199,
+          "begin": 203776,
+          "end": 205824,
+          "first_target": 204800,
+          "targets": 1024,
+          "nll": 2348.9623413085938,
+          "cumulative_tokens": 205823,
+          "cumulative_ppl": 11.65471972450844
+        },
+        {
+          "window": 200,
+          "begin": 204800,
+          "end": 206848,
+          "first_target": 205824,
+          "targets": 1024,
+          "nll": 2738.3397216796875,
+          "cumulative_tokens": 206847,
+          "cumulative_ppl": 11.667330355003417
+        },
+        {
+          "window": 201,
+          "begin": 205824,
+          "end": 207872,
+          "first_target": 206848,
+          "targets": 1024,
+          "nll": 2770.531463623047,
+          "cumulative_tokens": 207871,
+          "cumulative_ppl": 11.681639111846968
+        },
+        {
+          "window": 202,
+          "begin": 206848,
+          "end": 208896,
+          "first_target": 207872,
+          "targets": 1024,
+          "nll": 2541.7554473876953,
+          "cumulative_tokens": 208895,
+          "cumulative_ppl": 11.683022945075791
+        },
+        {
+          "window": 203,
+          "begin": 207872,
+          "end": 209920,
+          "first_target": 208896,
+          "targets": 1024,
+          "nll": 2744.1638793945312,
+          "cumulative_tokens": 209919,
+          "cumulative_ppl": 11.695665216764496
+        },
+        {
+          "window": 204,
+          "begin": 208896,
+          "end": 210944,
+          "first_target": 209920,
+          "targets": 1024,
+          "nll": 2463.168487548828,
+          "cumulative_tokens": 210943,
+          "cumulative_ppl": 11.692612220170265
+        },
+        {
+          "window": 205,
+          "begin": 209920,
+          "end": 211968,
+          "first_target": 210944,
+          "targets": 1024,
+          "nll": 3007.4677734375,
+          "cumulative_tokens": 211967,
+          "cumulative_ppl": 11.719645182164513
+        },
+        {
+          "window": 206,
+          "begin": 210944,
+          "end": 212992,
+          "first_target": 211968,
+          "targets": 1024,
+          "nll": 2886.1148681640625,
+          "cumulative_tokens": 212991,
+          "cumulative_ppl": 11.739789089577803
+        },
+        {
+          "window": 207,
+          "begin": 211968,
+          "end": 214016,
+          "first_target": 212992,
+          "targets": 1024,
+          "nll": 2566.640869140625,
+          "cumulative_tokens": 214015,
+          "cumulative_ppl": 11.742232881454616
+        },
+        {
+          "window": 208,
+          "begin": 212992,
+          "end": 215040,
+          "first_target": 214016,
+          "targets": 1024,
+          "nll": 2537.4388122558594,
+          "cumulative_tokens": 215039,
+          "cumulative_ppl": 11.743059097837316
+        },
+        {
+          "window": 209,
+          "begin": 214016,
+          "end": 216064,
+          "first_target": 215040,
+          "targets": 1024,
+          "nll": 2476.1173400878906,
+          "cumulative_tokens": 216063,
+          "cumulative_ppl": 11.740544948754563
+        },
+        {
+          "window": 210,
+          "begin": 215040,
+          "end": 217088,
+          "first_target": 216064,
+          "targets": 1024,
+          "nll": 2493.6965942382812,
+          "cumulative_tokens": 217087,
+          "cumulative_ppl": 11.739005610639424
+        },
+        {
+          "window": 211,
+          "begin": 216064,
+          "end": 218112,
+          "first_target": 217088,
+          "targets": 1024,
+          "nll": 2336.4140014648438,
+          "cumulative_tokens": 218111,
+          "cumulative_ppl": 11.729019930973912
+        },
+        {
+          "window": 212,
+          "begin": 217088,
+          "end": 219136,
+          "first_target": 218112,
+          "targets": 1024,
+          "nll": 2402.3053588867188,
+          "cumulative_tokens": 219135,
+          "cumulative_ppl": 11.72266028972396
+        },
+        {
+          "window": 213,
+          "begin": 218112,
+          "end": 220160,
+          "first_target": 219136,
+          "targets": 1024,
+          "nll": 2374.384246826172,
+          "cumulative_tokens": 220159,
+          "cumulative_ppl": 11.714877404413361
+        },
+        {
+          "window": 214,
+          "begin": 219136,
+          "end": 221184,
+          "first_target": 220160,
+          "targets": 1024,
+          "nll": 2243.566192626953,
+          "cumulative_tokens": 221183,
+          "cumulative_ppl": 11.700249552799038
+        },
+        {
+          "window": 215,
+          "begin": 220160,
+          "end": 222208,
+          "first_target": 221184,
+          "targets": 1024,
+          "nll": 2495.4066009521484,
+          "cumulative_tokens": 222207,
+          "cumulative_ppl": 11.69902622549399
+        },
+        {
+          "window": 216,
+          "begin": 221184,
+          "end": 223232,
+          "first_target": 222208,
+          "targets": 1024,
+          "nll": 2342.9976501464844,
+          "cumulative_tokens": 223231,
+          "cumulative_ppl": 11.689830396221845
+        },
+        {
+          "window": 217,
+          "begin": 222208,
+          "end": 224256,
+          "first_target": 223232,
+          "targets": 1024,
+          "nll": 2335.768768310547,
+          "cumulative_tokens": 224255,
+          "cumulative_ppl": 11.680349153768574
+        },
+        {
+          "window": 218,
+          "begin": 223232,
+          "end": 225280,
+          "first_target": 224256,
+          "targets": 1024,
+          "nll": 2134.1710205078125,
+          "cumulative_tokens": 225279,
+          "cumulative_ppl": 11.66052224778605
+        },
+        {
+          "window": 219,
+          "begin": 224256,
+          "end": 226304,
+          "first_target": 225280,
+          "targets": 1024,
+          "nll": 2679.6581420898438,
+          "cumulative_tokens": 226303,
+          "cumulative_ppl": 11.669001388886434
+        },
+        {
+          "window": 220,
+          "begin": 225280,
+          "end": 227328,
+          "first_target": 226304,
+          "targets": 1024,
+          "nll": 2952.5366821289062,
+          "cumulative_tokens": 227327,
+          "cumulative_ppl": 11.69143595720759
+        },
+        {
+          "window": 221,
+          "begin": 226304,
+          "end": 228352,
+          "first_target": 227328,
+          "targets": 1024,
+          "nll": 2413.6414489746094,
+          "cumulative_tokens": 228351,
+          "cumulative_ppl": 11.686100777666336
+        },
+        {
+          "window": 222,
+          "begin": 227328,
+          "end": 229376,
+          "first_target": 228352,
+          "targets": 1024,
+          "nll": 2727.7969970703125,
+          "cumulative_tokens": 229375,
+          "cumulative_ppl": 11.696824822465027
+        },
+        {
+          "window": 223,
+          "begin": 228352,
+          "end": 230400,
+          "first_target": 229376,
+          "targets": 1024,
+          "nll": 2649.7767028808594,
+          "cumulative_tokens": 230399,
+          "cumulative_ppl": 11.70349941097061
+        },
+        {
+          "window": 224,
+          "begin": 229376,
+          "end": 231424,
+          "first_target": 230400,
+          "targets": 1024,
+          "nll": 2730.4049072265625,
+          "cumulative_tokens": 231423,
+          "cumulative_ppl": 11.714199228347525
+        },
+        {
+          "window": 225,
+          "begin": 230400,
+          "end": 232448,
+          "first_target": 231424,
+          "targets": 1024,
+          "nll": 2748.1405639648438,
+          "cumulative_tokens": 232447,
+          "cumulative_ppl": 11.725709062064022
+        },
+        {
+          "window": 226,
+          "begin": 231424,
+          "end": 233472,
+          "first_target": 232448,
+          "targets": 1024,
+          "nll": 2605.0724182128906,
+          "cumulative_tokens": 233471,
+          "cumulative_ppl": 11.729938928003946
+        },
+        {
+          "window": 227,
+          "begin": 232448,
+          "end": 234496,
+          "first_target": 233472,
+          "targets": 1024,
+          "nll": 2102.238525390625,
+          "cumulative_tokens": 234495,
+          "cumulative_ppl": 11.70899850032929
+        },
+        {
+          "window": 228,
+          "begin": 233472,
+          "end": 235520,
+          "first_target": 234496,
+          "targets": 1024,
+          "nll": 2529.3092041015625,
+          "cumulative_tokens": 235519,
+          "cumulative_ppl": 11.709490844127872
+        },
+        {
+          "window": 229,
+          "begin": 234496,
+          "end": 236544,
+          "first_target": 235520,
+          "targets": 1024,
+          "nll": 2301.078659057617,
+          "cumulative_tokens": 236543,
+          "cumulative_ppl": 11.698685920833704
+        },
+        {
+          "window": 230,
+          "begin": 235520,
+          "end": 237568,
+          "first_target": 236544,
+          "targets": 1024,
+          "nll": 2453.454879760742,
+          "cumulative_tokens": 237567,
+          "cumulative_ppl": 11.695483099922638
+        },
+        {
+          "window": 231,
+          "begin": 236544,
+          "end": 238592,
+          "first_target": 237568,
+          "targets": 1024,
+          "nll": 2902.595977783203,
+          "cumulative_tokens": 238591,
+          "cumulative_ppl": 11.71433982125657
+        },
+        {
+          "window": 232,
+          "begin": 237568,
+          "end": 239616,
+          "first_target": 238592,
+          "targets": 1024,
+          "nll": 2545.371368408203,
+          "cumulative_tokens": 239615,
+          "cumulative_ppl": 11.715586444215132
+        },
+        {
+          "window": 233,
+          "begin": 238592,
+          "end": 240640,
+          "first_target": 239616,
+          "targets": 1024,
+          "nll": 2457.9913330078125,
+          "cumulative_tokens": 240639,
+          "cumulative_ppl": 11.712568787157593
+        },
+        {
+          "window": 234,
+          "begin": 239616,
+          "end": 241664,
+          "first_target": 240640,
+          "targets": 1024,
+          "nll": 2242.452117919922,
+          "cumulative_tokens": 241663,
+          "cumulative_ppl": 11.69913835557227
+        },
+        {
+          "window": 235,
+          "begin": 240640,
+          "end": 242688,
+          "first_target": 241664,
+          "targets": 1024,
+          "nll": 2168.5018615722656,
+          "cumulative_tokens": 242687,
+          "cumulative_ppl": 11.682276165577075
+        },
+        {
+          "window": 236,
+          "begin": 241664,
+          "end": 243712,
+          "first_target": 242688,
+          "targets": 1024,
+          "nll": 2228.659164428711,
+          "cumulative_tokens": 243711,
+          "cumulative_ppl": 11.668459545404868
+        },
+        {
+          "window": 237,
+          "begin": 242688,
+          "end": 244736,
+          "first_target": 243712,
+          "targets": 1024,
+          "nll": 2232.968292236328,
+          "cumulative_tokens": 244735,
+          "cumulative_ppl": 11.654979893544054
+        },
+        {
+          "window": 238,
+          "begin": 243712,
+          "end": 245760,
+          "first_target": 244736,
+          "targets": 1024,
+          "nll": 2195.9141235351562,
+          "cumulative_tokens": 245759,
+          "cumulative_ppl": 11.639872823200976
+        },
+        {
+          "window": 239,
+          "begin": 244736,
+          "end": 246784,
+          "first_target": 245760,
+          "targets": 1024,
+          "nll": 2565.3750762939453,
+          "cumulative_tokens": 246783,
+          "cumulative_ppl": 11.642327249506124
+        },
+        {
+          "window": 240,
+          "begin": 245760,
+          "end": 247808,
+          "first_target": 246784,
+          "targets": 1024,
+          "nll": 2331.6278533935547,
+          "cumulative_tokens": 247807,
+          "cumulative_ppl": 11.633783005840957
+        },
+        {
+          "window": 241,
+          "begin": 246784,
+          "end": 248832,
+          "first_target": 247808,
+          "targets": 1024,
+          "nll": 2128.3510131835938,
+          "cumulative_tokens": 248831,
+          "cumulative_ppl": 11.6158221194033
+        },
+        {
+          "window": 242,
+          "begin": 247808,
+          "end": 249856,
+          "first_target": 248832,
+          "targets": 1024,
+          "nll": 2757.7572631835938,
+          "cumulative_tokens": 249855,
+          "cumulative_ppl": 11.627289123901283
+        },
+        {
+          "window": 243,
+          "begin": 248832,
+          "end": 250880,
+          "first_target": 249856,
+          "targets": 1024,
+          "nll": 2514.7586975097656,
+          "cumulative_tokens": 250879,
+          "cumulative_ppl": 11.62740607149702
+        },
+        {
+          "window": 244,
+          "begin": 249856,
+          "end": 251904,
+          "first_target": 250880,
+          "targets": 1024,
+          "nll": 2357.707733154297,
+          "cumulative_tokens": 251903,
+          "cumulative_ppl": 11.620275056044706
+        },
+        {
+          "window": 245,
+          "begin": 250880,
+          "end": 252928,
+          "first_target": 251904,
+          "targets": 1024,
+          "nll": 2629.1046752929688,
+          "cumulative_tokens": 252927,
+          "cumulative_ppl": 11.625674048375698
+        },
+        {
+          "window": 246,
+          "begin": 251904,
+          "end": 253952,
+          "first_target": 252928,
+          "targets": 1024,
+          "nll": 2451.79296875,
+          "cumulative_tokens": 253951,
+          "cumulative_ppl": 11.622913883537208
+        },
+        {
+          "window": 247,
+          "begin": 252928,
+          "end": 254976,
+          "first_target": 253952,
+          "targets": 1024,
+          "nll": 2288.863525390625,
+          "cumulative_tokens": 254975,
+          "cumulative_ppl": 11.612753596243321
+        },
+        {
+          "window": 248,
+          "begin": 253952,
+          "end": 256000,
+          "first_target": 254976,
+          "targets": 1024,
+          "nll": 2305.219024658203,
+          "cumulative_tokens": 255999,
+          "cumulative_ppl": 11.6034246735798
+        },
+        {
+          "window": 249,
+          "begin": 254976,
+          "end": 257024,
+          "first_target": 256000,
+          "targets": 1024,
+          "nll": 2390.981643676758,
+          "cumulative_tokens": 257023,
+          "cumulative_ppl": 11.598046844048028
+        },
+        {
+          "window": 250,
+          "begin": 256000,
+          "end": 258048,
+          "first_target": 257024,
+          "targets": 1024,
+          "nll": 2585.094024658203,
+          "cumulative_tokens": 258047,
+          "cumulative_ppl": 11.601437902606481
+        },
+        {
+          "window": 251,
+          "begin": 257024,
+          "end": 259072,
+          "first_target": 258048,
+          "targets": 1024,
+          "nll": 2240.6117553710938,
+          "cumulative_tokens": 259071,
+          "cumulative_ppl": 11.589382680591623
+        },
+        {
+          "window": 252,
+          "begin": 258048,
+          "end": 260096,
+          "first_target": 259072,
+          "targets": 1024,
+          "nll": 2695.330581665039,
+          "cumulative_tokens": 260095,
+          "cumulative_ppl": 11.597693059559672
+        },
+        {
+          "window": 253,
+          "begin": 259072,
+          "end": 261120,
+          "first_target": 260096,
+          "targets": 1024,
+          "nll": 2320.8143310546875,
+          "cumulative_tokens": 261119,
+          "cumulative_ppl": 11.58930997332986
+        },
+        {
+          "window": 254,
+          "begin": 260096,
+          "end": 262144,
+          "first_target": 261120,
+          "targets": 1024,
+          "nll": 2426.4100341796875,
+          "cumulative_tokens": 262143,
+          "cumulative_ppl": 11.585664333657283
+        },
+        {
+          "window": 255,
+          "begin": 261120,
+          "end": 263168,
+          "first_target": 262144,
+          "targets": 1024,
+          "nll": 2562.611618041992,
+          "cumulative_tokens": 263167,
+          "cumulative_ppl": 11.588044016884814
+        },
+        {
+          "window": 256,
+          "begin": 262144,
+          "end": 264192,
+          "first_target": 263168,
+          "targets": 1024,
+          "nll": 2500.217803955078,
+          "cumulative_tokens": 264191,
+          "cumulative_ppl": 11.5876687607363
+        },
+        {
+          "window": 257,
+          "begin": 263168,
+          "end": 265216,
+          "first_target": 264192,
+          "targets": 1024,
+          "nll": 2485.9028930664062,
+          "cumulative_tokens": 265215,
+          "cumulative_ppl": 11.586671009898437
+        },
+        {
+          "window": 258,
+          "begin": 264192,
+          "end": 266240,
+          "first_target": 265216,
+          "targets": 1024,
+          "nll": 2954.3714599609375,
+          "cumulative_tokens": 266239,
+          "cumulative_ppl": 11.606084886472289
+        },
+        {
+          "window": 259,
+          "begin": 265216,
+          "end": 267264,
+          "first_target": 266240,
+          "targets": 1024,
+          "nll": 2823.163299560547,
+          "cumulative_tokens": 267263,
+          "cumulative_ppl": 11.619676272561355
+        },
+        {
+          "window": 260,
+          "begin": 266240,
+          "end": 268288,
+          "first_target": 267264,
+          "targets": 1024,
+          "nll": 2363.718948364258,
+          "cumulative_tokens": 268287,
+          "cumulative_ppl": 11.613274745909136
+        },
+        {
+          "window": 261,
+          "begin": 267264,
+          "end": 269312,
+          "first_target": 268288,
+          "targets": 1024,
+          "nll": 2727.7807006835938,
+          "cumulative_tokens": 269311,
+          "cumulative_ppl": 11.622626546665137
+        },
+        {
+          "window": 262,
+          "begin": 268288,
+          "end": 270336,
+          "first_target": 269312,
+          "targets": 1024,
+          "nll": 2516.016860961914,
+          "cumulative_tokens": 270335,
+          "cumulative_ppl": 11.622806785429947
+        },
+        {
+          "window": 263,
+          "begin": 269312,
+          "end": 271360,
+          "first_target": 270336,
+          "targets": 1024,
+          "nll": 1718.48583984375,
+          "cumulative_tokens": 271359,
+          "cumulative_ppl": 11.588875565162683
+        },
+        {
+          "window": 264,
+          "begin": 270336,
+          "end": 272384,
+          "first_target": 271360,
+          "targets": 1024,
+          "nll": 2264.525848388672,
+          "cumulative_tokens": 272383,
+          "cumulative_ppl": 11.578485288137928
+        },
+        {
+          "window": 265,
+          "begin": 271360,
+          "end": 273408,
+          "first_target": 272384,
+          "targets": 1024,
+          "nll": 1537.5201568603516,
+          "cumulative_tokens": 273407,
+          "cumulative_ppl": 11.537462419918953
+        },
+        {
+          "window": 266,
+          "begin": 272384,
+          "end": 274432,
+          "first_target": 273408,
+          "targets": 1024,
+          "nll": 1789.2872695922852,
+          "cumulative_tokens": 274431,
+          "cumulative_ppl": 11.507441675335148
+        },
+        {
+          "window": 267,
+          "begin": 273408,
+          "end": 275456,
+          "first_target": 274432,
+          "targets": 1024,
+          "nll": 2848.386474609375,
+          "cumulative_tokens": 275455,
+          "cumulative_ppl": 11.521937114284704
+        },
+        {
+          "window": 268,
+          "begin": 274432,
+          "end": 276480,
+          "first_target": 275456,
+          "targets": 1024,
+          "nll": 2797.8312072753906,
+          "cumulative_tokens": 276479,
+          "cumulative_ppl": 11.53423396341459
+        },
+        {
+          "window": 269,
+          "begin": 275456,
+          "end": 277504,
+          "first_target": 276480,
+          "targets": 1024,
+          "nll": 2890.045166015625,
+          "cumulative_tokens": 277503,
+          "cumulative_ppl": 11.55029055140197
+        },
+        {
+          "window": 270,
+          "begin": 276480,
+          "end": 278528,
+          "first_target": 277504,
+          "targets": 1024,
+          "nll": 3105.9202575683594,
+          "cumulative_tokens": 278527,
+          "cumulative_ppl": 11.575219193580828
+        },
+        {
+          "window": 271,
+          "begin": 277504,
+          "end": 279552,
+          "first_target": 278528,
+          "targets": 1024,
+          "nll": 2998.5022583007812,
+          "cumulative_tokens": 279551,
+          "cumulative_ppl": 11.595561947638345
+        },
+        {
+          "window": 272,
+          "begin": 278528,
+          "end": 280576,
+          "first_target": 279552,
+          "targets": 1024,
+          "nll": 2476.2598266601562,
+          "cumulative_tokens": 280575,
+          "cumulative_ppl": 11.59419087201019
+        },
+        {
+          "window": 273,
+          "begin": 279552,
+          "end": 281600,
+          "first_target": 280576,
+          "targets": 1024,
+          "nll": 2291.226272583008,
+          "cumulative_tokens": 281599,
+          "cumulative_ppl": 11.585214993741555
+        },
+        {
+          "window": 274,
+          "begin": 280576,
+          "end": 282624,
+          "first_target": 281600,
+          "targets": 1024,
+          "nll": 2603.450164794922,
+          "cumulative_tokens": 282623,
+          "cumulative_ppl": 11.589106869751152
+        },
+        {
+          "window": 275,
+          "begin": 281600,
+          "end": 283648,
+          "first_target": 282624,
+          "targets": 1024,
+          "nll": 2807.2608337402344,
+          "cumulative_tokens": 283647,
+          "cumulative_ppl": 11.601304903461678
+        },
+        {
+          "window": 276,
+          "begin": 282624,
+          "end": 284672,
+          "first_target": 283648,
+          "targets": 1024,
+          "nll": 2462.013702392578,
+          "cumulative_tokens": 284671,
+          "cumulative_ppl": 11.599351729830396
+        },
+        {
+          "window": 277,
+          "begin": 283648,
+          "end": 285696,
+          "first_target": 284672,
+          "targets": 1024,
+          "nll": 2747.3467712402344,
+          "cumulative_tokens": 285695,
+          "cumulative_ppl": 11.609001389511345
+        },
+        {
+          "window": 278,
+          "begin": 284672,
+          "end": 286720,
+          "first_target": 285696,
+          "targets": 1024,
+          "nll": 2745.7327575683594,
+          "cumulative_tokens": 286719,
+          "cumulative_ppl": 11.618524660879253
+        },
+        {
+          "window": 279,
+          "begin": 285696,
+          "end": 287744,
+          "first_target": 286720,
+          "targets": 1024,
+          "nll": 2996.9169311523438,
+          "cumulative_tokens": 287743,
+          "cumulative_ppl": 11.638142919975119
+        },
+        {
+          "window": 280,
+          "begin": 286720,
+          "end": 288768,
+          "first_target": 287744,
+          "targets": 1024,
+          "nll": 2440.627883911133,
+          "cumulative_tokens": 288767,
+          "cumulative_ppl": 11.635218792757202
+        },
+        {
+          "window": 281,
+          "begin": 287744,
+          "end": 289077,
+          "first_target": 288768,
+          "targets": 309,
+          "nll": 791.4653015136719,
+          "cumulative_tokens": 289076,
+          "cumulative_ppl": 11.636553870664212
+        }
+      ],
+      "elapsed_seconds": 41.573862555999995,
+      "passed": true
+    }
+  },
+  "quantized": {
+    "storage": {
+      "unique_storage_bytes": 1162653696,
+      "by_dtype": {
+        "torch.bfloat16": 525471744,
+        "torch.int8": 617873408,
+        "torch.float16": 19308544
+      },
+      "unique_storages": 260
+    },
+    "speed": {
+      "forward": [
+        {
+          "cuda_ms": {
+            "median": 39.82540702819824,
+            "min": 39.40351867675781,
+            "max": 40.448001861572266,
+            "p20": 39.58272171020508,
+            "p80": 39.91244888305664
+          },
+          "wall_ms": {
+            "median": 39.857014000006075,
+            "min": 39.433439000049475,
+            "max": 40.48215400007393,
+            "p20": 39.61400599996523,
+            "p80": 39.965890999951625
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 128,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            128,
+            128256
+          ],
+          "tokens_per_second": 3211.4799166836856,
+          "requested_bytes_before": 1171174576,
+          "peak_requested_bytes": 1204532400,
+          "peak_allocated_bytes": 1207179264,
+          "peak_reserved_bytes": 1337982976
+        },
+        {
+          "cuda_ms": {
+            "median": 105.7105941772461,
+            "min": 104.40499114990234,
+            "max": 108.74060821533203,
+            "p20": 105.2047348022461,
+            "p80": 106.55436706542969
+          },
+          "wall_ms": {
+            "median": 105.7643999999982,
+            "min": 104.45738700002494,
+            "max": 108.78301799994006,
+            "p20": 105.25764299995899,
+            "p80": 106.62661500009563
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 512,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            512,
+            128256
+          ],
+          "tokens_per_second": 4840.948372042092,
+          "requested_bytes_before": 1171177648,
+          "peak_requested_bytes": 1304608944,
+          "peak_allocated_bytes": 1307321344,
+          "peak_reserved_bytes": 1470103552
+        },
+        {
+          "cuda_ms": {
+            "median": 412.90699768066406,
+            "min": 409.6000061035156,
+            "max": 417.0198974609375,
+            "p20": 411.8466491699219,
+            "p80": 414.58380126953125
+          },
+          "wall_ms": {
+            "median": 412.9982875000451,
+            "min": 409.6970009999268,
+            "max": 417.11187700002483,
+            "p20": 411.9271680000338,
+            "p80": 414.6755890000122
+          },
+          "repeats": 20,
+          "warmup": 3,
+          "m": 2048,
+          "batch_size": 1,
+          "output_shape": [
+            1,
+            2048,
+            128256
+          ],
+          "tokens_per_second": 4958.858334248605,
+          "requested_bytes_before": 1171189936,
+          "peak_requested_bytes": 1704915120,
+          "peak_allocated_bytes": 1707889664,
+          "peak_reserved_bytes": 1996488704
+        }
+      ],
+      "generation": {
+        "cuda_ms": {
+          "median": 915.5726928710938,
+          "min": 909.9324951171875,
+          "max": 917.2184448242188,
+          "p20": 909.9324951171875,
+          "p80": 916.1929321289062
+        },
+        "wall_ms": {
+          "median": 915.6211190000931,
+          "min": 909.9581309999394,
+          "max": 917.2437170000194,
+          "p20": 909.9581309999394,
+          "p80": 916.2183130000585
+        },
+        "repeats": 5,
+        "warmup": 1,
+        "prompt_tokens": 6,
+        "new_tokens": 32,
+        "batch_size": 1,
+        "use_cache": true,
+        "do_sample": false,
+        "tokens_per_second": 34.94895359659866,
+        "token_ids": [
+          128000,
+          791,
+          6864,
+          315,
+          9822,
+          374,
+          12366,
+          13,
+          12366,
+          374,
+          279,
+          7928,
+          3363,
+          304,
+          9822,
+          323,
+          374,
+          3967,
+          369,
+          1202,
+          6366,
+          18112,
+          323,
+          9257,
+          3925,
+          13,
+          578,
+          3363,
+          374,
+          2162,
+          311,
+          1690,
+          11495,
+          13820,
+          11,
+          16483,
+          11,
+          323
+        ],
+        "text": "<|begin_of_text|>The capital of France is Paris. Paris is the largest city in France and is known for its beautiful architecture and rich history. The city is home to many famous artists, writers, and"
+      }
+    },
+    "ppl": {
+      "perplexity": 15.299848441877511,
+      "mean_nll": 2.7278429225896876,
+      "total_nll": 788553.9206905365,
+      "predicted_tokens": 289076,
+      "corpus_tokens": 289077,
+      "window": 2048,
+      "stride": 1024,
+      "head_chunk": 128,
+      "windows": [
+        {
+          "window": 0,
+          "begin": 0,
+          "end": 2048,
+          "first_target": 1,
+          "targets": 2047,
+          "nll": 5205.752578735352,
+          "cumulative_tokens": 2047,
+          "cumulative_ppl": 12.71920595184488
+        },
+        {
+          "window": 1,
+          "begin": 1024,
+          "end": 3072,
+          "first_target": 2048,
+          "targets": 1024,
+          "nll": 2978.562530517578,
+          "cumulative_tokens": 3071,
+          "cumulative_ppl": 14.36841792376931
+        },
+        {
+          "window": 2,
+          "begin": 2048,
+          "end": 4096,
+          "first_target": 3072,
+          "targets": 1024,
+          "nll": 3227.840087890625,
+          "cumulative_tokens": 4095,
+          "cumulative_ppl": 16.229832904360265
+        },
+        {
+          "window": 3,
+          "begin": 3072,
+          "end": 5120,
+          "first_target": 4096,
+          "targets": 1024,
+          "nll": 3438.8692016601562,
+          "cumulative_tokens": 5119,
+          "cumulative_ppl": 18.195191123453633
+        },
+        {
+          "window": 4,
+          "begin": 4096,
+          "end": 6144,
+          "first_target": 5120,
+          "targets": 1024,
+          "nll": 3122.4662170410156,
+          "cumulative_tokens": 6143,
+          "cumulative_ppl": 18.650053859550102
+        },
+        {
+          "window": 5,
+          "begin": 5120,
+          "end": 7168,
+          "first_target": 6144,
+          "targets": 1024,
+          "nll": 3096.3213806152344,
+          "cumulative_tokens": 7167,
+          "cumulative_ppl": 18.91276385442808
+        },
+        {
+          "window": 6,
+          "begin": 6144,
+          "end": 8192,
+          "first_target": 7168,
+          "targets": 1024,
+          "nll": 2553.6410217285156,
+          "cumulative_tokens": 8191,
+          "cumulative_ppl": 17.887002863810224
+        },
+        {
+          "window": 7,
+          "begin": 7168,
+          "end": 9216,
+          "first_target": 8192,
+          "targets": 1024,
+          "nll": 2565.5021209716797,
+          "cumulative_tokens": 9215,
+          "cumulative_ppl": 17.149891999682623
+        },
+        {
+          "window": 8,
+          "begin": 8192,
+          "end": 10240,
+          "first_target": 9216,
+          "targets": 1024,
+          "nll": 2818.8587646484375,
+          "cumulative_tokens": 10239,
+          "cumulative_ppl": 16.997580215038628
+        },
+        {
+          "window": 9,
+          "begin": 9216,
+          "end": 11264,
+          "first_target": 10240,
+          "targets": 1024,
+          "nll": 2714.00732421875,
+          "cumulative_tokens": 11263,
+          "cumulative_ppl": 16.717613482733146
+        },
+        {
+          "window": 10,
+          "begin": 10240,
+          "end": 12288,
+          "first_target": 11264,
+          "targets": 1024,
+          "nll": 2144.70751953125,
+          "cumulative_tokens": 12287,
+          "cumulative_ppl": 15.741325826991455
+        },
+        {
+          "window": 11,
+          "begin": 11264,
+          "end": 13312,
+          "first_target": 12288,
+          "targets": 1024,
+          "nll": 2300.1149291992188,
+          "cumulative_tokens": 13311,
+          "cumulative_ppl": 15.1355961932647
+        },
+        {
+          "window": 12,
+          "begin": 12288,
+          "end": 14336,
+          "first_target": 13312,
+          "targets": 1024,
+          "nll": 2658.820556640625,
+          "cumulative_tokens": 14335,
+          "cumulative_ppl": 15.005823872458153
+        },
+        {
+          "window": 13,
+          "begin": 13312,
+          "end": 15360,
+          "first_target": 14336,
+          "targets": 1024,
+          "nll": 2680.63232421875,
+          "cumulative_tokens": 15359,
+          "cumulative_ppl": 14.915422804890115
+        },
+        {
+          "window": 14,
+          "begin": 14336,
+          "end": 16384,
+          "first_target": 15360,
+          "targets": 1024,
+          "nll": 2792.1246032714844,
+          "cumulative_tokens": 16383,
+          "cumulative_ppl": 14.93808338449851
+        },
+        {
+          "window": 15,
+          "begin": 15360,
+          "end": 17408,
+          "first_target": 16384,
+          "targets": 1024,
+          "nll": 3098.4743041992188,
+          "cumulative_tokens": 17407,
+          "cumulative_ppl": 15.223687679249087
+        },
+        {
+          "window": 16,
+          "begin": 16384,
+          "end": 18432,
+          "first_target": 17408,
+          "targets": 1024,
+          "nll": 3280.6573486328125,
+          "cumulative_tokens": 18431,
+          "cumulative_ppl": 15.635930874127078
+        },
+        {
+          "window": 17,
+          "begin": 17408,
+          "end": 19456,
+          "first_target": 18432,
+          "targets": 1024,
+          "nll": 2804.1956176757812,
+          "cumulative_tokens": 19455,
+          "cumulative_ppl": 15.626799018973985
+        },
+        {
+          "window": 18,
+          "begin": 18432,
+          "end": 20480,
+          "first_target": 19456,
+          "targets": 1024,
+          "nll": 2756.6124877929688,
+          "cumulative_tokens": 20479,
+          "cumulative_ppl": 15.582337166887614
+        },
+        {
+          "window": 19,
+          "begin": 19456,
+          "end": 21504,
+          "first_target": 20480,
+          "targets": 1024,
+          "nll": 2812.030731201172,
+          "cumulative_tokens": 21503,
+          "cumulative_ppl": 15.582326571177095
+        },
+        {
+          "window": 20,
+          "begin": 20480,
+          "end": 22528,
+          "first_target": 21504,
+          "targets": 1024,
+          "nll": 2549.536834716797,
+          "cumulative_tokens": 22527,
+          "cumulative_ppl": 15.401799130536789
+        },
+        {
+          "window": 21,
+          "begin": 21504,
+          "end": 23552,
+          "first_target": 22528,
+          "targets": 1024,
+          "nll": 3206.698760986328,
+          "cumulative_tokens": 23551,
+          "cumulative_ppl": 15.670005835629013
+        },
+        {
+          "window": 22,
+          "begin": 22528,
+          "end": 24576,
+          "first_target": 23552,
+          "targets": 1024,
+          "nll": 2831.2748107910156,
+          "cumulative_tokens": 24575,
+          "cumulative_ppl": 15.678606401948366
+        },
+        {
+          "window": 23,
+          "begin": 23552,
+          "end": 25600,
+          "first_target": 24576,
+          "targets": 1024,
+          "nll": 2876.2006225585938,
+          "cumulative_tokens": 25599,
+          "cumulative_ppl": 15.714076818735851
+        },
+        {
+          "window": 24,
+          "begin": 24576,
+          "end": 26624,
+          "first_target": 25600,
+          "targets": 1024,
+          "nll": 2873.2244873046875,
+          "cumulative_tokens": 26623,
+          "cumulative_ppl": 15.745129642617481
+        },
+        {
+          "window": 25,
+          "begin": 25600,
+          "end": 27648,
+          "first_target": 26624,
+          "targets": 1024,
+          "nll": 2917.58349609375,
+          "cumulative_tokens": 27647,
+          "cumulative_ppl": 15.799266137847638
+        },
+        {
+          "window": 26,
+          "begin": 26624,
+          "end": 28672,
+          "first_target": 27648,
+          "targets": 1024,
+          "nll": 2989.9849548339844,
+          "cumulative_tokens": 28671,
+          "cumulative_ppl": 15.889777308437402
+        },
+        {
+          "window": 27,
+          "begin": 27648,
+          "end": 29696,
+          "first_target": 28672,
+          "targets": 1024,
+          "nll": 2793.015167236328,
+          "cumulative_tokens": 29695,
+          "cumulative_ppl": 15.868902344771364
+        },
+        {
+          "window": 28,
+          "begin": 28672,
+          "end": 30720,
+          "first_target": 29696,
+          "targets": 1024,
+          "nll": 3041.8765258789062,
+          "cumulative_tokens": 30719,
+          "cumulative_ppl": 15.978365160694304
+        },
+        {
+          "window": 29,
+          "begin": 29696,
+          "end": 31744,
+          "first_target": 30720,
+          "targets": 1024,
+          "nll": 3251.7217712402344,
+          "cumulative_tokens": 31743,
+          "cumulative_ppl": 16.188111819590535
+        },
+        {
+          "window": 30,
+          "begin": 30720,
+          "end": 32768,
+          "first_target": 31744,
+          "targets": 1024,
+          "nll": 3169.0718688964844,
+          "cumulative_tokens": 32767,
+          "cumulative_ppl": 16.345966482366894
+        },
+        {
+          "window": 31,
+          "begin": 31744,
+          "end": 33792,
+          "first_target": 32768,
+          "targets": 1024,
+          "nll": 2836.909210205078,
+          "cumulative_tokens": 33791,
+          "cumulative_ppl": 16.334299273813794
+        },
+        {
+          "window": 32,
+          "begin": 32768,
+          "end": 34816,
+          "first_target": 33792,
+          "targets": 1024,
+          "nll": 2872.463104248047,
+          "cumulative_tokens": 34815,
+          "cumulative_ppl": 16.340004276518954
+        },
+        {
+          "window": 33,
+          "begin": 33792,
+          "end": 35840,
+          "first_target": 34816,
+          "targets": 1024,
+          "nll": 3058.1807861328125,
+          "cumulative_tokens": 35839,
+          "cumulative_ppl": 16.430306715054787
+        },
+        {
+          "window": 34,
+          "begin": 34816,
+          "end": 36864,
+          "first_target": 35840,
+          "targets": 1024,
+          "nll": 2697.5225219726562,
+          "cumulative_tokens": 36863,
+          "cumulative_ppl": 16.355249445666132
+        },
+        {
+          "window": 35,
+          "begin": 35840,
+          "end": 37888,
+          "first_target": 36864,
+          "targets": 1024,
+          "nll": 2534.4920349121094,
+          "cumulative_tokens": 37887,
+          "cumulative_ppl": 16.214641931429547
+        },
+        {
+          "window": 36,
+          "begin": 36864,
+          "end": 38912,
+          "first_target": 37888,
+          "targets": 1024,
+          "nll": 2399.02490234375,
+          "cumulative_tokens": 38911,
+          "cumulative_ppl": 16.026656804647978
+        },
+        {
+          "window": 37,
+          "begin": 37888,
+          "end": 39936,
+          "first_target": 38912,
+          "targets": 1024,
+          "nll": 2648.9413452148438,
+          "cumulative_tokens": 39935,
+          "cumulative_ppl": 15.94983085965318
+        },
+        {
+          "window": 38,
+          "begin": 38912,
+          "end": 40960,
+          "first_target": 39936,
+          "targets": 1024,
+          "nll": 3068.497528076172,
+          "cumulative_tokens": 40959,
+          "cumulative_ppl": 16.040658387688815
+        },
+        {
+          "window": 39,
+          "begin": 39936,
+          "end": 41984,
+          "first_target": 40960,
+          "targets": 1024,
+          "nll": 2947.466339111328,
+          "cumulative_tokens": 41983,
+          "cumulative_ppl": 16.08110864476823
+        },
+        {
+          "window": 40,
+          "begin": 40960,
+          "end": 43008,
+          "first_target": 41984,
+          "targets": 1024,
+          "nll": 3092.8604431152344,
+          "cumulative_tokens": 43007,
+          "cumulative_ppl": 16.174315796114
+        },
+        {
+          "window": 41,
+          "begin": 41984,
+          "end": 44032,
+          "first_target": 43008,
+          "targets": 1024,
+          "nll": 2836.0036010742188,
+          "cumulative_tokens": 44031,
+          "cumulative_ppl": 16.16909192656018
+        },
+        {
+          "window": 42,
+          "begin": 43008,
+          "end": 45056,
+          "first_target": 44032,
+          "targets": 1024,
+          "nll": 3032.193878173828,
+          "cumulative_tokens": 45055,
+          "cumulative_ppl": 16.234646541083517
+        },
+        {
+          "window": 43,
+          "begin": 44032,
+          "end": 46080,
+          "first_target": 45056,
+          "targets": 1024,
+          "nll": 3028.8381958007812,
+          "cumulative_tokens": 46079,
+          "cumulative_ppl": 16.29634904424154
+        },
+        {
+          "window": 44,
+          "begin": 45056,
+          "end": 47104,
+          "first_target": 46080,
+          "targets": 1024,
+          "nll": 2906.738739013672,
+          "cumulative_tokens": 47103,
+          "cumulative_ppl": 16.313246471739475
+        },
+        {
+          "window": 45,
+          "begin": 46080,
+          "end": 48128,
+          "first_target": 47104,
+          "targets": 1024,
+          "nll": 2894.5066833496094,
+          "cumulative_tokens": 48127,
+          "cumulative_ppl": 16.325291466325783
+        },
+        {
+          "window": 46,
+          "begin": 47104,
+          "end": 49152,
+          "first_target": 48128,
+          "targets": 1024,
+          "nll": 2910.0310668945312,
+          "cumulative_tokens": 49151,
+          "cumulative_ppl": 16.34200374138707
+        },
+        {
+          "window": 47,
+          "begin": 48128,
+          "end": 50176,
+          "first_target": 49152,
+          "targets": 1024,
+          "nll": 3165.273895263672,
+          "cumulative_tokens": 50175,
+          "cumulative_ppl": 16.441476209939303
+        },
+        {
+          "window": 48,
+          "begin": 49152,
+          "end": 51200,
+          "first_target": 50176,
+          "targets": 1024,
+          "nll": 2868.0604553222656,
+          "cumulative_tokens": 51199,
+          "cumulative_ppl": 16.44181593682916
+        },
+        {
+          "window": 49,
+          "begin": 50176,
+          "end": 52224,
+          "first_target": 51200,
+          "targets": 1024,
+          "nll": 2914.4099731445312,
+          "cumulative_tokens": 52223,
+          "cumulative_ppl": 16.456741731956676
+        },
+        {
+          "window": 50,
+          "begin": 51200,
+          "end": 53248,
+          "first_target": 52224,
+          "targets": 1024,
+          "nll": 3321.495849609375,
+          "cumulative_tokens": 53247,
+          "cumulative_ppl": 16.59751431186453
+        },
+        {
+          "window": 51,
+          "begin": 52224,
+          "end": 54272,
+          "first_target": 53248,
+          "targets": 1024,
+          "nll": 3301.768768310547,
+          "cumulative_tokens": 54271,
+          "cumulative_ppl": 16.72802976393135
+        },
+        {
+          "window": 52,
+          "begin": 53248,
+          "end": 55296,
+          "first_target": 54272,
+          "targets": 1024,
+          "nll": 3116.5140075683594,
+          "cumulative_tokens": 55295,
+          "cumulative_ppl": 16.798307402337464
+        },
+        {
+          "window": 53,
+          "begin": 54272,
+          "end": 56320,
+          "first_target": 55296,
+          "targets": 1024,
+          "nll": 3010.6157836914062,
+          "cumulative_tokens": 56319,
+          "cumulative_ppl": 16.834624366692022
+        },
+        {
+          "window": 54,
+          "begin": 55296,
+          "end": 57344,
+          "first_target": 56320,
+          "targets": 1024,
+          "nll": 2747.336944580078,
+          "cumulative_tokens": 57343,
+          "cumulative_ppl": 16.79244224973387
+        },
+        {
+          "window": 55,
+          "begin": 56320,
+          "end": 58368,
+          "first_target": 57344,
+          "targets": 1024,
+          "nll": 2692.892822265625,
+          "cumulative_tokens": 58367,
+          "cumulative_ppl": 16.7362217775937
+        },
+        {
+          "window": 56,
+          "begin": 57344,
+          "end": 59392,
+          "first_target": 58368,
+          "targets": 1024,
+          "nll": 2728.2674560546875,
+          "cumulative_tokens": 59391,
+          "cumulative_ppl": 16.692057791929543
+        },
+        {
+          "window": 57,
+          "begin": 58368,
+          "end": 60416,
+          "first_target": 59392,
+          "targets": 1024,
+          "nll": 2687.566650390625,
+          "cumulative_tokens": 60415,
+          "cumulative_ppl": 16.63828882380661
+        },
+        {
+          "window": 58,
+          "begin": 59392,
+          "end": 61440,
+          "first_target": 60416,
+          "targets": 1024,
+          "nll": 2380.6351013183594,
+          "cumulative_tokens": 61439,
+          "cumulative_ppl": 16.50382219798371
+        },
+        {
+          "window": 59,
+          "begin": 60416,
+          "end": 62464,
+          "first_target": 61440,
+          "targets": 1024,
+          "nll": 2532.80908203125,
+          "cumulative_tokens": 62463,
+          "cumulative_ppl": 16.414739682261374
+        },
+        {
+          "window": 60,
+          "begin": 61440,
+          "end": 63488,
+          "first_target": 62464,
+          "targets": 1024,
+          "nll": 2425.5860595703125,
+          "cumulative_tokens": 63487,
+          "cumulative_ppl": 16.301433981413822
+        },
+        {
+          "window": 61,
+          "begin": 62464,
+          "end": 64512,
+          "first_target": 63488,
+          "targets": 1024,
+          "nll": 2250.172576904297,
+          "cumulative_tokens": 64511,
+          "cumulative_ppl": 16.148501112538035
+        },
+        {
+          "window": 62,
+          "begin": 63488,
+          "end": 65536,
+          "first_target": 64512,
+          "targets": 1024,
+          "nll": 2626.8463134765625,
+          "cumulative_tokens": 65535,
+          "cumulative_ppl": 16.093953245208848
+        },
+        {
+          "window": 63,
+          "begin": 64512,
+          "end": 66560,
+          "first_target": 65536,
+          "targets": 1024,
+          "nll": 2670.9343872070312,
+          "cumulative_tokens": 66559,
+          "cumulative_ppl": 16.051888748580335
+        },
+        {
+          "window": 64,
+          "begin": 65536,
+          "end": 67584,
+          "first_target": 66560,
+          "targets": 1024,
+          "nll": 2660.4268798828125,
+          "cumulative_tokens": 67583,
+          "cumulative_ppl": 16.008714793560927
+        },
+        {
+          "window": 65,
+          "begin": 66560,
+          "end": 68608,
+          "first_target": 67584,
+          "targets": 1024,
+          "nll": 2602.7503051757812,
+          "cumulative_tokens": 68607,
+          "cumulative_ppl": 15.953523153310304
+        },
+        {
+          "window": 66,
+          "begin": 67584,
+          "end": 69632,
+          "first_target": 68608,
+          "targets": 1024,
+          "nll": 2810.382568359375,
+          "cumulative_tokens": 69631,
+          "cumulative_ppl": 15.947620075129407
+        },
+        {
+          "window": 67,
+          "begin": 68608,
+          "end": 70656,
+          "first_target": 69632,
+          "targets": 1024,
+          "nll": 2174.7575244903564,
+          "cumulative_tokens": 70655,
+          "cumulative_ppl": 15.799117260101193
+        },
+        {
+          "window": 68,
+          "begin": 69632,
+          "end": 71680,
+          "first_target": 70656,
+          "targets": 1024,
+          "nll": 2855.67236328125,
+          "cumulative_tokens": 71679,
+          "cumulative_ppl": 15.805616293759046
+        },
+        {
+          "window": 69,
+          "begin": 70656,
+          "end": 72704,
+          "first_target": 71680,
+          "targets": 1024,
+          "nll": 2155.5199584960938,
+          "cumulative_tokens": 72703,
+          "cumulative_ppl": 15.66039186008874
+        },
+        {
+          "window": 70,
+          "begin": 71680,
+          "end": 73728,
+          "first_target": 72704,
+          "targets": 1024,
+          "nll": 2055.4532165527344,
+          "cumulative_tokens": 73727,
+          "cumulative_ppl": 15.499429817186638
+        },
+        {
+          "window": 71,
+          "begin": 72704,
+          "end": 74752,
+          "first_target": 73728,
+          "targets": 1024,
+          "nll": 2139.499481201172,
+          "cumulative_tokens": 74751,
+          "cumulative_ppl": 15.361727193689813
+        },
+        {
+          "window": 72,
+          "begin": 73728,
+          "end": 75776,
+          "first_target": 74752,
+          "targets": 1024,
+          "nll": 2307.7247619628906,
+          "cumulative_tokens": 75775,
+          "cumulative_ppl": 15.262767377242783
+        },
+        {
+          "window": 73,
+          "begin": 74752,
+          "end": 76800,
+          "first_target": 75776,
+          "targets": 1024,
+          "nll": 2328.9729766845703,
+          "cumulative_tokens": 76799,
+          "cumulative_ppl": 15.17125567876082
+        },
+        {
+          "window": 74,
+          "begin": 75776,
+          "end": 77824,
+          "first_target": 76800,
+          "targets": 1024,
+          "nll": 2031.452377319336,
+          "cumulative_tokens": 77823,
+          "cumulative_ppl": 15.02512781775457
+        },
+        {
+          "window": 75,
+          "begin": 76800,
+          "end": 78848,
+          "first_target": 77824,
+          "targets": 1024,
+          "nll": 2009.18505859375,
+          "cumulative_tokens": 78847,
+          "cumulative_ppl": 14.879945906321542
+        },
+        {
+          "window": 76,
+          "begin": 77824,
+          "end": 79872,
+          "first_target": 78848,
+          "targets": 1024,
+          "nll": 2371.2689208984375,
+          "cumulative_tokens": 79871,
+          "cumulative_ppl": 14.806808756857947
+        },
+        {
+          "window": 77,
+          "begin": 78848,
+          "end": 80896,
+          "first_target": 79872,
+          "targets": 1024,
+          "nll": 2251.617919921875,
+          "cumulative_tokens": 80895,
+          "cumulative_ppl": 14.714089593342852
+        },
+        {
+          "window": 78,
+          "begin": 79872,
+          "end": 81920,
+          "first_target": 80896,
+          "targets": 1024,
+          "nll": 2629.5414123535156,
+          "cumulative_tokens": 81919,
+          "cumulative_ppl": 14.691870555028217
+        },
+        {
+          "window": 79,
+          "begin": 80896,
+          "end": 82944,
+          "first_target": 81920,
+          "targets": 1024,
+          "nll": 2967.3698120117188,
+          "cumulative_tokens": 82943,
+          "cumulative_ppl": 14.730106445419318
+        },
+        {
+          "window": 80,
+          "begin": 81920,
+          "end": 83968,
+          "first_target": 82944,
+          "targets": 1024,
+          "nll": 3166.0234985351562,
+          "cumulative_tokens": 83967,
+          "cumulative_ppl": 14.802484766518187
+        },
+        {
+          "window": 81,
+          "begin": 82944,
+          "end": 84992,
+          "first_target": 83968,
+          "targets": 1024,
+          "nll": 3455.5585021972656,
+          "cumulative_tokens": 84991,
+          "cumulative_ppl": 14.92421704156856
+        },
+        {
+          "window": 82,
+          "begin": 83968,
+          "end": 86016,
+          "first_target": 84992,
+          "targets": 1024,
+          "nll": 3465.099365234375,
+          "cumulative_tokens": 86015,
+          "cumulative_ppl": 15.04568524967117
+        },
+        {
+          "window": 83,
+          "begin": 84992,
+          "end": 87040,
+          "first_target": 86016,
+          "targets": 1024,
+          "nll": 3487.6212768554688,
+          "cumulative_tokens": 87039,
+          "cumulative_ppl": 15.169173914301037
+        },
+        {
+          "window": 84,
+          "begin": 86016,
+          "end": 88064,
+          "first_target": 87040,
+          "targets": 1024,
+          "nll": 3420.5851135253906,
+          "cumulative_tokens": 88063,
+          "cumulative_ppl": 15.279133758311263
+        },
+        {
+          "window": 85,
+          "begin": 87040,
+          "end": 89088,
+          "first_target": 88064,
+          "targets": 1024,
+          "nll": 3045.6038208007812,
+          "cumulative_tokens": 89087,
+          "cumulative_ppl": 15.322703916786548
+        },
+        {
+          "window": 86,
+          "begin": 88064,
+          "end": 90112,
+          "first_target": 89088,
+          "targets": 1024,
+          "nll": 3541.5658569335938,
+          "cumulative_tokens": 90111,
+          "cumulative_ppl": 15.450206695473405
+        },
+        {
+          "window": 87,
+          "begin": 89088,
+          "end": 91136,
+          "first_target": 90112,
+          "targets": 1024,
+          "nll": 3154.1588745117188,
+          "cumulative_tokens": 91135,
+          "cumulative_ppl": 15.509798483970533
+        },
+        {
+          "window": 88,
+          "begin": 90112,
+          "end": 92160,
+          "first_target": 91136,
+          "targets": 1024,
+          "nll": 3049.62939453125,
+          "cumulative_tokens": 92159,
+          "cumulative_ppl": 15.55064022633513
+        },
+        {
+          "window": 89,
+          "begin": 91136,
+          "end": 93184,
+          "first_target": 92160,
+          "targets": 1024,
+          "nll": 3105.4747619628906,
+          "cumulative_tokens": 93183,
+          "cumulative_ppl": 15.600034797813946
+        },
+        {
+          "window": 90,
+          "begin": 92160,
+          "end": 94208,
+          "first_target": 93184,
+          "targets": 1024,
+          "nll": 3091.1307678222656,
+          "cumulative_tokens": 94207,
+          "cumulative_ppl": 15.646124909238445
+        },
+        {
+          "window": 91,
+          "begin": 93184,
+          "end": 95232,
+          "first_target": 94208,
+          "targets": 1024,
+          "nll": 3025.6270446777344,
+          "cumulative_tokens": 95231,
+          "cumulative_ppl": 15.680566197499534
+        },
+        {
+          "window": 92,
+          "begin": 94208,
+          "end": 96256,
+          "first_target": 95232,
+          "targets": 1024,
+          "nll": 3231.4450073242188,
+          "cumulative_tokens": 96255,
+          "cumulative_ppl": 15.74798536591161
+        },
+        {
+          "window": 93,
+          "begin": 95232,
+          "end": 97280,
+          "first_target": 96256,
+          "targets": 1024,
+          "nll": 3016.6188354492188,
+          "cumulative_tokens": 97279,
+          "cumulative_ppl": 15.779381025917633
+        },
+        {
+          "window": 94,
+          "begin": 96256,
+          "end": 98304,
+          "first_target": 97280,
+          "targets": 1024,
+          "nll": 2563.6568145751953,
+          "cumulative_tokens": 98303,
+          "cumulative_ppl": 15.737500437383927
+        },
+        {
+          "window": 95,
+          "begin": 97280,
+          "end": 99328,
+          "first_target": 98304,
+          "targets": 1024,
+          "nll": 2560.229934692383,
+          "cumulative_tokens": 99327,
+          "cumulative_ppl": 15.696049580644432
+        },
+        {
+          "window": 96,
+          "begin": 98304,
+          "end": 100352,
+          "first_target": 99328,
+          "targets": 1024,
+          "nll": 2952.766632080078,
+          "cumulative_tokens": 100351,
+          "cumulative_ppl": 15.716909288724718
+        },
+        {
+          "window": 97,
+          "begin": 99328,
+          "end": 101376,
+          "first_target": 100352,
+          "targets": 1024,
+          "nll": 2722.4251098632812,
+          "cumulative_tokens": 101375,
+          "cumulative_ppl": 15.701657030378508
+        },
+        {
+          "window": 98,
+          "begin": 100352,
+          "end": 102400,
+          "first_target": 101376,
+          "targets": 1024,
+          "nll": 2354.9783477783203,
+          "cumulative_tokens": 102399,
+          "cumulative_ppl": 15.63053509094637
+        },
+        {
+          "window": 99,
+          "begin": 101376,
+          "end": 103424,
+          "first_target": 102400,
+          "targets": 1024,
+          "nll": 2395.1153564453125,
+          "cumulative_tokens": 103423,
+          "cumulative_ppl": 15.567174405391007
+        },
+        {
+          "window": 100,
+          "begin": 102400,
+          "end": 104448,
+          "first_target": 103424,
+          "targets": 1024,
+          "nll": 2697.083038330078,
+          "cumulative_tokens": 104447,
+          "cumulative_ppl": 15.55019783600526
+        },
+        {
+          "window": 101,
+          "begin": 103424,
+          "end": 105472,
+          "first_target": 104448,
+          "targets": 1024,
+          "nll": 2442.1481323242188,
+          "cumulative_tokens": 105471,
+          "cumulative_ppl": 15.496067900506166
+        },
+        {
+          "window": 102,
+          "begin": 104448,
+          "end": 106496,
+          "first_target": 105472,
+          "targets": 1024,
+          "nll": 2502.006622314453,
+          "cumulative_tokens": 106495,
+          "cumulative_ppl": 15.45184466444449
+        },
+        {
+          "window": 103,
+          "begin": 105472,
+          "end": 107520,
+          "first_target": 106496,
+          "targets": 1024,
+          "nll": 2337.079132080078,
+          "cumulative_tokens": 107519,
+          "cumulative_ppl": 15.38496870960038
+        },
+        {
+          "window": 104,
+          "begin": 106496,
+          "end": 108544,
+          "first_target": 107520,
+          "targets": 1024,
+          "nll": 2253.438201904297,
+          "cumulative_tokens": 108543,
+          "cumulative_ppl": 15.307835446149056
+        },
+        {
+          "window": 105,
+          "begin": 107520,
+          "end": 109568,
+          "first_target": 108544,
+          "targets": 1024,
+          "nll": 2489.264892578125,
+          "cumulative_tokens": 109567,
+          "cumulative_ppl": 15.265340931898725
+        },
+        {
+          "window": 106,
+          "begin": 108544,
+          "end": 110592,
+          "first_target": 109568,
+          "targets": 1024,
+          "nll": 2473.6228637695312,
+          "cumulative_tokens": 110591,
+          "cumulative_ppl": 15.2215949703957
+        },
+        {
+          "window": 107,
+          "begin": 109568,
+          "end": 111616,
+          "first_target": 110592,
+          "targets": 1024,
+          "nll": 2310.871322631836,
+          "cumulative_tokens": 111615,
+          "cumulative_ppl": 15.156656812597683
+        },
+        {
+          "window": 108,
+          "begin": 110592,
+          "end": 112640,
+          "first_target": 111616,
+          "targets": 1024,
+          "nll": 2218.9850158691406,
+          "cumulative_tokens": 112639,
+          "cumulative_ppl": 15.080861522833006
+        },
+        {
+          "window": 109,
+          "begin": 111616,
+          "end": 113664,
+          "first_target": 112640,
+          "targets": 1024,
+          "nll": 1960.8990325927734,
+          "cumulative_tokens": 113663,
+          "cumulative_ppl": 14.972764638731965
+        },
+        {
+          "window": 110,
+          "begin": 112640,
+          "end": 114688,
+          "first_target": 113664,
+          "targets": 1024,
+          "nll": 2286.5001373291016,
+          "cumulative_tokens": 114687,
+          "cumulative_ppl": 14.909621290650147
+        },
+        {
+          "window": 111,
+          "begin": 113664,
+          "end": 115712,
+          "first_target": 114688,
+          "targets": 1024,
+          "nll": 2614.3018188476562,
+          "cumulative_tokens": 115711,
+          "cumulative_ppl": 14.889977438059079
+        },
+        {
+          "window": 112,
+          "begin": 114688,
+          "end": 116736,
+          "first_target": 115712,
+          "targets": 1024,
+          "nll": 2639.038116455078,
+          "cumulative_tokens": 116735,
+          "cumulative_ppl": 14.873854877025838
+        },
+        {
+          "window": 113,
+          "begin": 115712,
+          "end": 117760,
+          "first_target": 116736,
+          "targets": 1024,
+          "nll": 2300.6805572509766,
+          "cumulative_tokens": 117759,
+          "cumulative_ppl": 14.815399334057926
+        },
+        {
+          "window": 114,
+          "begin": 116736,
+          "end": 118784,
+          "first_target": 117760,
+          "targets": 1024,
+          "nll": 2705.781280517578,
+          "cumulative_tokens": 118783,
+          "cumulative_ppl": 14.808593087543613
+        },
+        {
+          "window": 115,
+          "begin": 117760,
+          "end": 119808,
+          "first_target": 118784,
+          "targets": 1024,
+          "nll": 2787.22802734375,
+          "cumulative_tokens": 119807,
+          "cumulative_ppl": 14.811972232882468
+        },
+        {
+          "window": 116,
+          "begin": 118784,
+          "end": 120832,
+          "first_target": 119808,
+          "targets": 1024,
+          "nll": 3025.704071044922,
+          "cumulative_tokens": 120831,
+          "cumulative_ppl": 14.844563683324346
+        },
+        {
+          "window": 117,
+          "begin": 119808,
+          "end": 121856,
+          "first_target": 120832,
+          "targets": 1024,
+          "nll": 3128.5552978515625,
+          "cumulative_tokens": 121855,
+          "cumulative_ppl": 14.889239188418665
+        },
+        {
+          "window": 118,
+          "begin": 120832,
+          "end": 122880,
+          "first_target": 121856,
+          "targets": 1024,
+          "nll": 2989.972930908203,
+          "cumulative_tokens": 122879,
+          "cumulative_ppl": 14.916468989651548
+        },
+        {
+          "window": 119,
+          "begin": 121856,
+          "end": 123904,
+          "first_target": 122880,
+          "targets": 1024,
+          "nll": 2897.567901611328,
+          "cumulative_tokens": 123903,
+          "cumulative_ppl": 14.932156942075707
+        },
+        {
+          "window": 120,
+          "begin": 122880,
+          "end": 124928,
+          "first_target": 123904,
+          "targets": 1024,
+          "nll": 2950.0738220214844,
+          "cumulative_tokens": 124927,
+          "cumulative_ppl": 14.953887499504521
+        },
+        {
+          "window": 121,
+          "begin": 123904,
+          "end": 125952,
+          "first_target": 124928,
+          "targets": 1024,
+          "nll": 3156.6868591308594,
+          "cumulative_tokens": 125951,
+          "cumulative_ppl": 14.999881562258226
+        },
+        {
+          "window": 122,
+          "begin": 124928,
+          "end": 126976,
+          "first_target": 125952,
+          "targets": 1024,
+          "nll": 3258.036407470703,
+          "cumulative_tokens": 126975,
+          "cumulative_ppl": 15.057285543326222
+        },
+        {
+          "window": 123,
+          "begin": 125952,
+          "end": 128000,
+          "first_target": 126976,
+          "targets": 1024,
+          "nll": 2271.2645874023438,
+          "cumulative_tokens": 127999,
+          "cumulative_ppl": 14.997916498233678
+        },
+        {
+          "window": 124,
+          "begin": 126976,
+          "end": 129024,
+          "first_target": 128000,
+          "targets": 1024,
+          "nll": 2274.6370697021484,
+          "cumulative_tokens": 129023,
+          "cumulative_ppl": 14.94010888055533
+        },
+        {
+          "window": 125,
+          "begin": 128000,
+          "end": 130048,
+          "first_target": 129024,
+          "targets": 1024,
+          "nll": 2450.5457153320312,
+          "cumulative_tokens": 130047,
+          "cumulative_ppl": 14.903574965026598
+        },
+        {
+          "window": 126,
+          "begin": 129024,
+          "end": 131072,
+          "first_target": 130048,
+          "targets": 1024,
+          "nll": 2806.0204467773438,
+          "cumulative_tokens": 131071,
+          "cumulative_ppl": 14.908076235843316
+        },
+        {
+          "window": 127,
+          "begin": 130048,
+          "end": 132096,
+          "first_target": 131072,
+          "targets": 1024,
+          "nll": 2789.8709411621094,
+          "cumulative_tokens": 132095,
+          "cumulative_ppl": 14.910686003560205
+        },
+        {
+          "window": 128,
+          "begin": 131072,
+          "end": 133120,
+          "first_target": 132096,
+          "targets": 1024,
+          "nll": 2632.9795837402344,
+          "cumulative_tokens": 133119,
+          "cumulative_ppl": 14.895689959063887
+        },
+        {
+          "window": 129,
+          "begin": 132096,
+          "end": 134144,
+          "first_target": 133120,
+          "targets": 1024,
+          "nll": 2377.5899963378906,
+          "cumulative_tokens": 134143,
+          "cumulative_ppl": 14.852633321658763
+        },
+        {
+          "window": 130,
+          "begin": 133120,
+          "end": 135168,
+          "first_target": 134144,
+          "targets": 1024,
+          "nll": 2511.7139587402344,
+          "cumulative_tokens": 135167,
+          "cumulative_ppl": 14.825054064951228
+        },
+        {
+          "window": 131,
+          "begin": 134144,
+          "end": 136192,
+          "first_target": 135168,
+          "targets": 1024,
+          "nll": 2646.8255310058594,
+          "cumulative_tokens": 136191,
+          "cumulative_ppl": 14.812627536973267
+        },
+        {
+          "window": 132,
+          "begin": 135168,
+          "end": 137216,
+          "first_target": 136192,
+          "targets": 1024,
+          "nll": 2464.256362915039,
+          "cumulative_tokens": 137215,
+          "cumulative_ppl": 14.78071733480996
+        },
+        {
+          "window": 133,
+          "begin": 136192,
+          "end": 138240,
+          "first_target": 137216,
+          "targets": 1024,
+          "nll": 2768.9042358398438,
+          "cumulative_tokens": 138239,
+          "cumulative_ppl": 14.781887211555247
+        },
+        {
+          "window": 134,
+          "begin": 137216,
+          "end": 139264,
+          "first_target": 138240,
+          "targets": 1024,
+          "nll": 2836.7173767089844,
+          "cumulative_tokens": 139263,
+          "cumulative_ppl": 14.790240225189741
+        },
+        {
+          "window": 135,
+          "begin": 138240,
+          "end": 140288,
+          "first_target": 139264,
+          "targets": 1024,
+          "nll": 2262.5872802734375,
+          "cumulative_tokens": 140287,
+          "cumulative_ppl": 14.738036325479094
+        },
+        {
+          "window": 136,
+          "begin": 139264,
+          "end": 141312,
+          "first_target": 140288,
+          "targets": 1024,
+          "nll": 3001.159698486328,
+          "cumulative_tokens": 141311,
+          "cumulative_ppl": 14.763731724247082
+        },
+        {
+          "window": 137,
+          "begin": 140288,
+          "end": 142336,
+          "first_target": 141312,
+          "targets": 1024,
+          "nll": 2568.6936645507812,
+          "cumulative_tokens": 142335,
+          "cumulative_ppl": 14.744234710001983
+        },
+        {
+          "window": 138,
+          "begin": 141312,
+          "end": 143360,
+          "first_target": 142336,
+          "targets": 1024,
+          "nll": 3083.768829345703,
+          "cumulative_tokens": 143359,
+          "cumulative_ppl": 14.778042246109893
+        },
+        {
+          "window": 139,
+          "begin": 142336,
+          "end": 144384,
+          "first_target": 143360,
+          "targets": 1024,
+          "nll": 2992.634063720703,
+          "cumulative_tokens": 144383,
+          "cumulative_ppl": 14.802100058399324
+        },
+        {
+          "window": 140,
+          "begin": 143360,
+          "end": 145408,
+          "first_target": 144384,
+          "targets": 1024,
+          "nll": 3085.3734436035156,
+          "cumulative_tokens": 145407,
+          "cumulative_ppl": 14.835316191897515
+        },
+        {
+          "window": 141,
+          "begin": 144384,
+          "end": 146432,
+          "first_target": 145408,
+          "targets": 1024,
+          "nll": 3137.0313720703125,
+          "cumulative_tokens": 146431,
+          "cumulative_ppl": 14.873386849233976
+        },
+        {
+          "window": 142,
+          "begin": 145408,
+          "end": 147456,
+          "first_target": 146432,
+          "targets": 1024,
+          "nll": 2895.4798431396484,
+          "cumulative_tokens": 147455,
+          "cumulative_ppl": 14.886618105669111
+        },
+        {
+          "window": 143,
+          "begin": 146432,
+          "end": 148480,
+          "first_target": 147456,
+          "targets": 1024,
+          "nll": 2599.589111328125,
+          "cumulative_tokens": 148479,
+          "cumulative_ppl": 14.870015696885782
+        },
+        {
+          "window": 144,
+          "begin": 147456,
+          "end": 149504,
+          "first_target": 148480,
+          "targets": 1024,
+          "nll": 2703.7586669921875,
+          "cumulative_tokens": 149503,
+          "cumulative_ppl": 14.86401208239254
+        },
+        {
+          "window": 145,
+          "begin": 148480,
+          "end": 150528,
+          "first_target": 149504,
+          "targets": 1024,
+          "nll": 2864.0365600585938,
+          "cumulative_tokens": 150527,
+          "cumulative_ppl": 14.873921526100752
+        },
+        {
+          "window": 146,
+          "begin": 149504,
+          "end": 151552,
+          "first_target": 150528,
+          "targets": 1024,
+          "nll": 2773.4631958007812,
+          "cumulative_tokens": 151551,
+          "cumulative_ppl": 14.874811049806882
+        },
+        {
+          "window": 147,
+          "begin": 150528,
+          "end": 152576,
+          "first_target": 151552,
+          "targets": 1024,
+          "nll": 2539.0255432128906,
+          "cumulative_tokens": 152575,
+          "cumulative_ppl": 14.852849140339472
+        },
+        {
+          "window": 148,
+          "begin": 151552,
+          "end": 153600,
+          "first_target": 152576,
+          "targets": 1024,
+          "nll": 2828.368896484375,
+          "cumulative_tokens": 153599,
+          "cumulative_ppl": 14.859176584348258
+        },
+        {
+          "window": 149,
+          "begin": 152576,
+          "end": 154624,
+          "first_target": 153600,
+          "targets": 1024,
+          "nll": 2673.3054809570312,
+          "cumulative_tokens": 154623,
+          "cumulative_ppl": 14.850522571129027
+        },
+        {
+          "window": 150,
+          "begin": 153600,
+          "end": 155648,
+          "first_target": 154624,
+          "targets": 1024,
+          "nll": 2683.3108520507812,
+          "cumulative_tokens": 155647,
+          "cumulative_ppl": 14.842941478356709
+        },
+        {
+          "window": 151,
+          "begin": 154624,
+          "end": 156672,
+          "first_target": 155648,
+          "targets": 1024,
+          "nll": 2972.4459228515625,
+          "cumulative_tokens": 156671,
+          "cumulative_ppl": 14.862867287380386
+        },
+        {
+          "window": 152,
+          "begin": 155648,
+          "end": 157696,
+          "first_target": 156672,
+          "targets": 1024,
+          "nll": 2661.345428466797,
+          "cumulative_tokens": 157695,
+          "cumulative_ppl": 14.853229193824175
+        },
+        {
+          "window": 153,
+          "begin": 156672,
+          "end": 158720,
+          "first_target": 157696,
+          "targets": 1024,
+          "nll": 2893.346893310547,
+          "cumulative_tokens": 158719,
+          "cumulative_ppl": 14.865434704186802
+        },
+        {
+          "window": 154,
+          "begin": 157696,
+          "end": 159744,
+          "first_target": 158720,
+          "targets": 1024,
+          "nll": 2964.2484130859375,
+          "cumulative_tokens": 159743,
+          "cumulative_ppl": 14.884098373264921
+        },
+        {
+          "window": 155,
+          "begin": 158720,
+          "end": 160768,
+          "first_target": 159744,
+          "targets": 1024,
+          "nll": 3188.210693359375,
+          "cumulative_tokens": 160767,
+          "cumulative_ppl": 14.923322272977476
+        },
+        {
+          "window": 156,
+          "begin": 159744,
+          "end": 161792,
+          "first_target": 160768,
+          "targets": 1024,
+          "nll": 2738.9706420898438,
+          "cumulative_tokens": 161791,
+          "cumulative_ppl": 14.920663759492815
+        },
+        {
+          "window": 157,
+          "begin": 160768,
+          "end": 162816,
+          "first_target": 161792,
+          "targets": 1024,
+          "nll": 2139.685516357422,
+          "cumulative_tokens": 162815,
+          "cumulative_ppl": 14.863230160843965
+        },
+        {
+          "window": 158,
+          "begin": 161792,
+          "end": 163840,
+          "first_target": 162816,
+          "targets": 1024,
+          "nll": 1965.1379089355469,
+          "cumulative_tokens": 163839,
+          "cumulative_ppl": 14.790965331483152
+        },
+        {
+          "window": 159,
+          "begin": 162816,
+          "end": 164864,
+          "first_target": 163840,
+          "targets": 1024,
+          "nll": 2520.8680877685547,
+          "cumulative_tokens": 164863,
+          "cumulative_ppl": 14.769645643224289
+        },
+        {
+          "window": 160,
+          "begin": 163840,
+          "end": 165888,
+          "first_target": 164864,
+          "targets": 1024,
+          "nll": 2155.34130859375,
+          "cumulative_tokens": 165887,
+          "cumulative_ppl": 14.716156986097733
+        },
+        {
+          "window": 161,
+          "begin": 164864,
+          "end": 166912,
+          "first_target": 165888,
+          "targets": 1024,
+          "nll": 2360.560531616211,
+          "cumulative_tokens": 166911,
+          "cumulative_ppl": 14.681554866339273
+        },
+        {
+          "window": 162,
+          "begin": 165888,
+          "end": 167936,
+          "first_target": 166912,
+          "targets": 1024,
+          "nll": 2651.0667724609375,
+          "cumulative_tokens": 167935,
+          "cumulative_ppl": 14.672814771158555
+        },
+        {
+          "window": 163,
+          "begin": 166912,
+          "end": 168960,
+          "first_target": 167936,
+          "targets": 1024,
+          "nll": 2349.2090911865234,
+          "cumulative_tokens": 168959,
+          "cumulative_ppl": 14.638010468572649
+        },
+        {
+          "window": 164,
+          "begin": 167936,
+          "end": 169984,
+          "first_target": 168960,
+          "targets": 1024,
+          "nll": 2673.5340270996094,
+          "cumulative_tokens": 169983,
+          "cumulative_ppl": 14.631596813853083
+        },
+        {
+          "window": 165,
+          "begin": 168960,
+          "end": 171008,
+          "first_target": 169984,
+          "targets": 1024,
+          "nll": 2802.65869140625,
+          "cumulative_tokens": 171007,
+          "cumulative_ppl": 14.636310203193213
+        },
+        {
+          "window": 166,
+          "begin": 169984,
+          "end": 172032,
+          "first_target": 171008,
+          "targets": 1024,
+          "nll": 2427.306686401367,
+          "cumulative_tokens": 172031,
+          "cumulative_ppl": 14.609058873478082
+        },
+        {
+          "window": 167,
+          "begin": 171008,
+          "end": 173056,
+          "first_target": 172032,
+          "targets": 1024,
+          "nll": 2497.9152221679688,
+          "cumulative_tokens": 173055,
+          "cumulative_ppl": 14.588130808940344
+        },
+        {
+          "window": 168,
+          "begin": 172032,
+          "end": 174080,
+          "first_target": 173056,
+          "targets": 1024,
+          "nll": 2785.0760192871094,
+          "cumulative_tokens": 174079,
+          "cumulative_ppl": 14.5915287620647
+        },
+        {
+          "window": 169,
+          "begin": 173056,
+          "end": 175104,
+          "first_target": 174080,
+          "targets": 1024,
+          "nll": 2757.5486450195312,
+          "cumulative_tokens": 175103,
+          "cumulative_ppl": 14.592593515868618
+        },
+        {
+          "window": 170,
+          "begin": 174080,
+          "end": 176128,
+          "first_target": 175104,
+          "targets": 1024,
+          "nll": 3144.0641174316406,
+          "cumulative_tokens": 176127,
+          "cumulative_ppl": 14.625707283320194
+        },
+        {
+          "window": 171,
+          "begin": 175104,
+          "end": 177152,
+          "first_target": 176128,
+          "targets": 1024,
+          "nll": 2956.2120056152344,
+          "cumulative_tokens": 177151,
+          "cumulative_ppl": 14.64297632792286
+        },
+        {
+          "window": 172,
+          "begin": 176128,
+          "end": 178176,
+          "first_target": 177152,
+          "targets": 1024,
+          "nll": 2936.274658203125,
+          "cumulative_tokens": 178175,
+          "cumulative_ppl": 14.65842658255186
+        },
+        {
+          "window": 173,
+          "begin": 177152,
+          "end": 179200,
+          "first_target": 178176,
+          "targets": 1024,
+          "nll": 3046.4974365234375,
+          "cumulative_tokens": 179199,
+          "cumulative_ppl": 14.682744657756569
+        },
+        {
+          "window": 174,
+          "begin": 178176,
+          "end": 180224,
+          "first_target": 179200,
+          "targets": 1024,
+          "nll": 3002.0514221191406,
+          "cumulative_tokens": 180223,
+          "cumulative_ppl": 14.703199544849618
+        },
+        {
+          "window": 175,
+          "begin": 179200,
+          "end": 181248,
+          "first_target": 180224,
+          "targets": 1024,
+          "nll": 3521.679656982422,
+          "cumulative_tokens": 181247,
+          "cumulative_ppl": 14.765723457495376
+        },
+        {
+          "window": 176,
+          "begin": 180224,
+          "end": 182272,
+          "first_target": 181248,
+          "targets": 1024,
+          "nll": 3610.3364868164062,
+          "cumulative_tokens": 182271,
+          "cumulative_ppl": 14.835020275545798
+        },
+        {
+          "window": 177,
+          "begin": 181248,
+          "end": 183296,
+          "first_target": 182272,
+          "targets": 1024,
+          "nll": 3387.9048461914062,
+          "cumulative_tokens": 183295,
+          "cumulative_ppl": 14.885787478750402
+        },
+        {
+          "window": 178,
+          "begin": 182272,
+          "end": 184320,
+          "first_target": 183296,
+          "targets": 1024,
+          "nll": 3558.8856201171875,
+          "cumulative_tokens": 184319,
+          "cumulative_ppl": 14.950023179216704
+        },
+        {
+          "window": 179,
+          "begin": 183296,
+          "end": 185344,
+          "first_target": 184320,
+          "targets": 1024,
+          "nll": 3225.12744140625,
+          "cumulative_tokens": 185343,
+          "cumulative_ppl": 14.98680974499293
+        },
+        {
+          "window": 180,
+          "begin": 184320,
+          "end": 186368,
+          "first_target": 185344,
+          "targets": 1024,
+          "nll": 3194.224395751953,
+          "cumulative_tokens": 186367,
+          "cumulative_ppl": 15.020790164249119
+        },
+        {
+          "window": 181,
+          "begin": 185344,
+          "end": 187392,
+          "first_target": 186368,
+          "targets": 1024,
+          "nll": 3327.4840698242188,
+          "cumulative_tokens": 187391,
+          "cumulative_ppl": 15.065184518800796
+        },
+        {
+          "window": 182,
+          "begin": 186368,
+          "end": 188416,
+          "first_target": 187392,
+          "targets": 1024,
+          "nll": 3343.9612426757812,
+          "cumulative_tokens": 188415,
+          "cumulative_ppl": 15.110546781350104
+        },
+        {
+          "window": 183,
+          "begin": 187392,
+          "end": 189440,
+          "first_target": 188416,
+          "targets": 1024,
+          "nll": 3353.3953247070312,
+          "cumulative_tokens": 189439,
+          "cumulative_ppl": 15.156307785712508
+        },
+        {
+          "window": 184,
+          "begin": 188416,
+          "end": 190464,
+          "first_target": 189440,
+          "targets": 1024,
+          "nll": 3507.4990234375,
+          "cumulative_tokens": 190463,
+          "cumulative_ppl": 15.214017778365056
+        },
+        {
+          "window": 185,
+          "begin": 189440,
+          "end": 191488,
+          "first_target": 190464,
+          "targets": 1024,
+          "nll": 3060.1502075195312,
+          "cumulative_tokens": 191487,
+          "cumulative_ppl": 15.235691788590017
+        },
+        {
+          "window": 186,
+          "begin": 190464,
+          "end": 192512,
+          "first_target": 191488,
+          "targets": 1024,
+          "nll": 2604.9612884521484,
+          "cumulative_tokens": 192511,
+          "cumulative_ppl": 15.221132921658802
+        },
+        {
+          "window": 187,
+          "begin": 191488,
+          "end": 193536,
+          "first_target": 192512,
+          "targets": 1024,
+          "nll": 3478.0834350585938,
+          "cumulative_tokens": 193535,
+          "cumulative_ppl": 15.275501145910656
+        },
+        {
+          "window": 188,
+          "begin": 192512,
+          "end": 194560,
+          "first_target": 193536,
+          "targets": 1024,
+          "nll": 3007.298583984375,
+          "cumulative_tokens": 194559,
+          "cumulative_ppl": 15.292439466948796
+        },
+        {
+          "window": 189,
+          "begin": 193536,
+          "end": 195584,
+          "first_target": 194560,
+          "targets": 1024,
+          "nll": 2674.8292846679688,
+          "cumulative_tokens": 195583,
+          "cumulative_ppl": 15.283217051247359
+        },
+        {
+          "window": 190,
+          "begin": 194560,
+          "end": 196608,
+          "first_target": 195584,
+          "targets": 1024,
+          "nll": 2978.582000732422,
+          "cumulative_tokens": 196607,
+          "cumulative_ppl": 15.297712499110565
+        },
+        {
+          "window": 191,
+          "begin": 195584,
+          "end": 197632,
+          "first_target": 196608,
+          "targets": 1024,
+          "nll": 2997.8861694335938,
+          "cumulative_tokens": 197631,
+          "cumulative_ppl": 15.313566992649083
+        },
+        {
+          "window": 192,
+          "begin": 196608,
+          "end": 198656,
+          "first_target": 197632,
+          "targets": 1024,
+          "nll": 3058.36962890625,
+          "cumulative_tokens": 198655,
+          "cumulative_ppl": 15.333942150575798
+        },
+        {
+          "window": 193,
+          "begin": 197632,
+          "end": 199680,
+          "first_target": 198656,
+          "targets": 1024,
+          "nll": 2718.438446044922,
+          "cumulative_tokens": 199679,
+          "cumulative_ppl": 15.328018562932044
+        },
+        {
+          "window": 194,
+          "begin": 198656,
+          "end": 200704,
+          "first_target": 199680,
+          "targets": 1024,
+          "nll": 2400.610809326172,
+          "cumulative_tokens": 200703,
+          "cumulative_ppl": 15.297913136551198
+        },
+        {
+          "window": 195,
+          "begin": 199680,
+          "end": 201728,
+          "first_target": 200704,
+          "targets": 1024,
+          "nll": 2841.7763671875,
+          "cumulative_tokens": 201727,
+          "cumulative_ppl": 15.301598750352737
+        },
+        {
+          "window": 196,
+          "begin": 200704,
+          "end": 202752,
+          "first_target": 201728,
+          "targets": 1024,
+          "nll": 2900.0679626464844,
+          "cumulative_tokens": 202751,
+          "cumulative_ppl": 15.309648953057742
+        },
+        {
+          "window": 197,
+          "begin": 201728,
+          "end": 203776,
+          "first_target": 202752,
+          "targets": 1024,
+          "nll": 3114.232177734375,
+          "cumulative_tokens": 203775,
+          "cumulative_ppl": 15.33372945538624
+        },
+        {
+          "window": 198,
+          "begin": 202752,
+          "end": 204800,
+          "first_target": 203776,
+          "targets": 1024,
+          "nll": 2995.0368041992188,
+          "cumulative_tokens": 204799,
+          "cumulative_ppl": 15.348670758215285
+        },
+        {
+          "window": 199,
+          "begin": 203776,
+          "end": 205824,
+          "first_target": 204800,
+          "targets": 1024,
+          "nll": 2707.7796936035156,
+          "cumulative_tokens": 205823,
+          "cumulative_ppl": 15.342050633133212
+        },
+        {
+          "window": 200,
+          "begin": 204800,
+          "end": 206848,
+          "first_target": 205824,
+          "targets": 1024,
+          "nll": 2997.2994689941406,
+          "cumulative_tokens": 206847,
+          "cumulative_ppl": 15.356978699604506
+        },
+        {
+          "window": 201,
+          "begin": 205824,
+          "end": 207872,
+          "first_target": 206848,
+          "targets": 1024,
+          "nll": 3047.1724548339844,
+          "cumulative_tokens": 207871,
+          "cumulative_ppl": 15.375462483109231
+        },
+        {
+          "window": 202,
+          "begin": 206848,
+          "end": 208896,
+          "first_target": 207872,
+          "targets": 1024,
+          "nll": 2813.589813232422,
+          "cumulative_tokens": 208895,
+          "cumulative_ppl": 15.376583536867379
+        },
+        {
+          "window": 203,
+          "begin": 207872,
+          "end": 209920,
+          "first_target": 208896,
+          "targets": 1024,
+          "nll": 3008.361114501953,
+          "cumulative_tokens": 209919,
+          "cumulative_ppl": 15.391968398768874
+        },
+        {
+          "window": 204,
+          "begin": 208896,
+          "end": 210944,
+          "first_target": 209920,
+          "targets": 1024,
+          "nll": 2778.0936584472656,
+          "cumulative_tokens": 210943,
+          "cumulative_ppl": 15.390409566343507
+        },
+        {
+          "window": 205,
+          "begin": 209920,
+          "end": 211968,
+          "first_target": 210944,
+          "targets": 1024,
+          "nll": 3293.7674865722656,
+          "cumulative_tokens": 211967,
+          "cumulative_ppl": 15.426349597578387
+        },
+        {
+          "window": 206,
+          "begin": 210944,
+          "end": 212992,
+          "first_target": 211968,
+          "targets": 1024,
+          "nll": 3206.6507263183594,
+          "cumulative_tokens": 212991,
+          "cumulative_ppl": 15.45570384510535
+        },
+        {
+          "window": 207,
+          "begin": 211968,
+          "end": 214016,
+          "first_target": 212992,
+          "targets": 1024,
+          "nll": 2837.958740234375,
+          "cumulative_tokens": 214015,
+          "cumulative_ppl": 15.4581788876519
+        },
+        {
+          "window": 208,
+          "begin": 212992,
+          "end": 215040,
+          "first_target": 214016,
+          "targets": 1024,
+          "nll": 2720.6827697753906,
+          "cumulative_tokens": 215039,
+          "cumulative_ppl": 15.452201272712136
+        },
+        {
+          "window": 209,
+          "begin": 214016,
+          "end": 216064,
+          "first_target": 215040,
+          "targets": 1024,
+          "nll": 2669.459197998047,
+          "cumulative_tokens": 216063,
+          "cumulative_ppl": 15.442621072081485
+        },
+        {
+          "window": 210,
+          "begin": 215040,
+          "end": 217088,
+          "first_target": 216064,
+          "targets": 1024,
+          "nll": 2734.7763061523438,
+          "cumulative_tokens": 217087,
+          "cumulative_ppl": 15.437781325879369
+        },
+        {
+          "window": 211,
+          "begin": 216064,
+          "end": 218112,
+          "first_target": 217088,
+          "targets": 1024,
+          "nll": 2658.2771606445312,
+          "cumulative_tokens": 218111,
+          "cumulative_ppl": 15.427576580045299
+        },
+        {
+          "window": 212,
+          "begin": 217088,
+          "end": 219136,
+          "first_target": 218112,
+          "targets": 1024,
+          "nll": 2700.754623413086,
+          "cumulative_tokens": 219135,
+          "cumulative_ppl": 15.42046269375791
+        },
+        {
+          "window": 213,
+          "begin": 218112,
+          "end": 220160,
+          "first_target": 219136,
+          "targets": 1024,
+          "nll": 2656.461639404297,
+          "cumulative_tokens": 220159,
+          "cumulative_ppl": 15.410317560827869
+        },
+        {
+          "window": 214,
+          "begin": 219136,
+          "end": 221184,
+          "first_target": 220160,
+          "targets": 1024,
+          "nll": 2486.9322357177734,
+          "cumulative_tokens": 221183,
+          "cumulative_ppl": 15.388473672923695
+        },
+        {
+          "window": 215,
+          "begin": 220160,
+          "end": 222208,
+          "first_target": 221184,
+          "targets": 1024,
+          "nll": 2671.5020751953125,
+          "cumulative_tokens": 222207,
+          "cumulative_ppl": 15.379630992028444
+        },
+        {
+          "window": 216,
+          "begin": 221184,
+          "end": 223232,
+          "first_target": 222208,
+          "targets": 1024,
+          "nll": 2669.1532592773438,
+          "cumulative_tokens": 223231,
+          "cumulative_ppl": 15.370712718509784
+        },
+        {
+          "window": 217,
+          "begin": 222208,
+          "end": 224256,
+          "first_target": 223232,
+          "targets": 1024,
+          "nll": 2660.2777099609375,
+          "cumulative_tokens": 224255,
+          "cumulative_ppl": 15.361273012184283
+        },
+        {
+          "window": 218,
+          "begin": 223232,
+          "end": 225280,
+          "first_target": 224256,
+          "targets": 1024,
+          "nll": 2424.714859008789,
+          "cumulative_tokens": 225279,
+          "cumulative_ppl": 15.335880499067889
+        },
+        {
+          "window": 219,
+          "begin": 224256,
+          "end": 226304,
+          "first_target": 225280,
+          "targets": 1024,
+          "nll": 2969.66796875,
+          "cumulative_tokens": 226303,
+          "cumulative_ppl": 15.347672973421847
+        },
+        {
+          "window": 220,
+          "begin": 225280,
+          "end": 227328,
+          "first_target": 226304,
+          "targets": 1024,
+          "nll": 3216.484100341797,
+          "cumulative_tokens": 227327,
+          "cumulative_ppl": 15.37605336357871
+        },
+        {
+          "window": 221,
+          "begin": 226304,
+          "end": 228352,
+          "first_target": 227328,
+          "targets": 1024,
+          "nll": 2661.599090576172,
+          "cumulative_tokens": 228351,
+          "cumulative_ppl": 15.366844690905452
+        },
+        {
+          "window": 222,
+          "begin": 227328,
+          "end": 229376,
+          "first_target": 228352,
+          "targets": 1024,
+          "nll": 3052.06396484375,
+          "cumulative_tokens": 229375,
+          "cumulative_ppl": 15.383889385324446
+        },
+        {
+          "window": 223,
+          "begin": 228352,
+          "end": 230400,
+          "first_target": 229376,
+          "targets": 1024,
+          "nll": 2948.0457763671875,
+          "cumulative_tokens": 230399,
+          "cumulative_ppl": 15.393849797822199
+        },
+        {
+          "window": 224,
+          "begin": 229376,
+          "end": 231424,
+          "first_target": 230400,
+          "targets": 1024,
+          "nll": 3044.7611083984375,
+          "cumulative_tokens": 231423,
+          "cumulative_ppl": 15.41016723536388
+        },
+        {
+          "window": 225,
+          "begin": 230400,
+          "end": 232448,
+          "first_target": 231424,
+          "targets": 1024,
+          "nll": 3041.0403442382812,
+          "cumulative_tokens": 232447,
+          "cumulative_ppl": 15.426111048043023
+        },
+        {
+          "window": 226,
+          "begin": 231424,
+          "end": 233472,
+          "first_target": 232448,
+          "targets": 1024,
+          "nll": 2920.1166076660156,
+          "cumulative_tokens": 233471,
+          "cumulative_ppl": 15.433935373996642
+        },
+        {
+          "window": 227,
+          "begin": 232448,
+          "end": 234496,
+          "first_target": 233472,
+          "targets": 1024,
+          "nll": 2349.1543579101562,
+          "cumulative_tokens": 234495,
+          "cumulative_ppl": 15.404142667923727
+        },
+        {
+          "window": 228,
+          "begin": 233472,
+          "end": 235520,
+          "first_target": 234496,
+          "targets": 1024,
+          "nll": 2802.2774047851562,
+          "cumulative_tokens": 235519,
+          "cumulative_ppl": 15.404274109943518
+        },
+        {
+          "window": 229,
+          "begin": 234496,
+          "end": 236544,
+          "first_target": 235520,
+          "targets": 1024,
+          "nll": 2539.692840576172,
+          "cumulative_tokens": 236543,
+          "cumulative_ppl": 15.38731359217874
+        },
+        {
+          "window": 230,
+          "begin": 235520,
+          "end": 237568,
+          "first_target": 236544,
+          "targets": 1024,
+          "nll": 2682.365921020508,
+          "cumulative_tokens": 237567,
+          "cumulative_ppl": 15.37975140001832
+        },
+        {
+          "window": 231,
+          "begin": 236544,
+          "end": 238592,
+          "first_target": 237568,
+          "targets": 1024,
+          "nll": 3173.642333984375,
+          "cumulative_tokens": 238591,
+          "cumulative_ppl": 15.40394300746295
+        },
+        {
+          "window": 232,
+          "begin": 237568,
+          "end": 239616,
+          "first_target": 238592,
+          "targets": 1024,
+          "nll": 2842.4208068847656,
+          "cumulative_tokens": 239615,
+          "cumulative_ppl": 15.406653959792989
+        },
+        {
+          "window": 233,
+          "begin": 238592,
+          "end": 240640,
+          "first_target": 239616,
+          "targets": 1024,
+          "nll": 2749.0167846679688,
+          "cumulative_tokens": 240639,
+          "cumulative_ppl": 15.40336233590282
+        },
+        {
+          "window": 234,
+          "begin": 239616,
+          "end": 241664,
+          "first_target": 240640,
+          "targets": 1024,
+          "nll": 2496.17529296875,
+          "cumulative_tokens": 241663,
+          "cumulative_ppl": 15.383995273077163
+        },
+        {
+          "window": 235,
+          "begin": 240640,
+          "end": 242688,
+          "first_target": 241664,
+          "targets": 1024,
+          "nll": 2404.6287231445312,
+          "cumulative_tokens": 242687,
+          "cumulative_ppl": 15.359020855382466
+        },
+        {
+          "window": 236,
+          "begin": 241664,
+          "end": 243712,
+          "first_target": 242688,
+          "targets": 1024,
+          "nll": 2511.5818786621094,
+          "cumulative_tokens": 243711,
+          "cumulative_ppl": 15.341027311183487
+        },
+        {
+          "window": 237,
+          "begin": 242688,
+          "end": 244736,
+          "first_target": 243712,
+          "targets": 1024,
+          "nll": 2470.5592346191406,
+          "cumulative_tokens": 244735,
+          "cumulative_ppl": 15.320636886738068
+        },
+        {
+          "window": 238,
+          "begin": 243712,
+          "end": 245760,
+          "first_target": 244736,
+          "targets": 1024,
+          "nll": 2451.632568359375,
+          "cumulative_tokens": 245759,
+          "cumulative_ppl": 15.299264857827572
+        },
+        {
+          "window": 239,
+          "begin": 244736,
+          "end": 246784,
+          "first_target": 245760,
+          "targets": 1024,
+          "nll": 2794.618209838867,
+          "cumulative_tokens": 246783,
+          "cumulative_ppl": 15.299348310284596
+        },
+        {
+          "window": 240,
+          "begin": 245760,
+          "end": 247808,
+          "first_target": 246784,
+          "targets": 1024,
+          "nll": 2633.9812622070312,
+          "cumulative_tokens": 247807,
+          "cumulative_ppl": 15.289516674338426
+        },
+        {
+          "window": 241,
+          "begin": 246784,
+          "end": 248832,
+          "first_target": 247808,
+          "targets": 1024,
+          "nll": 2407.3368072509766,
+          "cumulative_tokens": 248831,
+          "cumulative_ppl": 15.265861153813814
+        },
+        {
+          "window": 242,
+          "begin": 247808,
+          "end": 249856,
+          "first_target": 248832,
+          "targets": 1024,
+          "nll": 3018.7205505371094,
+          "cumulative_tokens": 249855,
+          "cumulative_ppl": 15.279778894380673
+        },
+        {
+          "window": 243,
+          "begin": 248832,
+          "end": 250880,
+          "first_target": 249856,
+          "targets": 1024,
+          "nll": 2755.561004638672,
+          "cumulative_tokens": 250879,
+          "cumulative_ppl": 15.277561746573939
+        },
+        {
+          "window": 244,
+          "begin": 249856,
+          "end": 251904,
+          "first_target": 250880,
+          "targets": 1024,
+          "nll": 2627.859893798828,
+          "cumulative_tokens": 251903,
+          "cumulative_ppl": 15.26762112710949
+        },
+        {
+          "window": 245,
+          "begin": 250880,
+          "end": 252928,
+          "first_target": 251904,
+          "targets": 1024,
+          "nll": 2912.5379638671875,
+          "cumulative_tokens": 252927,
+          "cumulative_ppl": 15.274950200551022
+        },
+        {
+          "window": 246,
+          "begin": 251904,
+          "end": 253952,
+          "first_target": 252928,
+          "targets": 1024,
+          "nll": 2761.9404907226562,
+          "cumulative_tokens": 253951,
+          "cumulative_ppl": 15.273163699514328
+        },
+        {
+          "window": 247,
+          "begin": 252928,
+          "end": 254976,
+          "first_target": 253952,
+          "targets": 1024,
+          "nll": 2553.1488342285156,
+          "cumulative_tokens": 254975,
+          "cumulative_ppl": 15.258891571858301
+        },
+        {
+          "window": 248,
+          "begin": 253952,
+          "end": 256000,
+          "first_target": 254976,
+          "targets": 1024,
+          "nll": 2504.649871826172,
+          "cumulative_tokens": 255999,
+          "cumulative_ppl": 15.241858957935028
+        },
+        {
+          "window": 249,
+          "begin": 254976,
+          "end": 257024,
+          "first_target": 256000,
+          "targets": 1024,
+          "nll": 2632.8154296875,
+          "cumulative_tokens": 257023,
+          "cumulative_ppl": 15.232574739959189
+        },
+        {
+          "window": 250,
+          "begin": 256000,
+          "end": 258048,
+          "first_target": 257024,
+          "targets": 1024,
+          "nll": 2942.0771484375,
+          "cumulative_tokens": 258047,
+          "cumulative_ppl": 15.241625491640837
+        },
+        {
+          "window": 251,
+          "begin": 257024,
+          "end": 259072,
+          "first_target": 258048,
+          "targets": 1024,
+          "nll": 2530.685760498047,
+          "cumulative_tokens": 259071,
+          "cumulative_ppl": 15.22641204509694
+        },
+        {
+          "window": 252,
+          "begin": 258048,
+          "end": 260096,
+          "first_target": 259072,
+          "targets": 1024,
+          "nll": 3000.9431762695312,
+          "cumulative_tokens": 260095,
+          "cumulative_ppl": 15.238860695436516
+        },
+        {
+          "window": 253,
+          "begin": 259072,
+          "end": 261120,
+          "first_target": 260096,
+          "targets": 1024,
+          "nll": 2532.9449310302734,
+          "cumulative_tokens": 261119,
+          "cumulative_ppl": 15.223911795014239
+        },
+        {
+          "window": 254,
+          "begin": 260096,
+          "end": 262144,
+          "first_target": 261120,
+          "targets": 1024,
+          "nll": 2656.425537109375,
+          "cumulative_tokens": 262143,
+          "cumulative_ppl": 15.216260000228786
+        },
+        {
+          "window": 255,
+          "begin": 261120,
+          "end": 263168,
+          "first_target": 262144,
+          "targets": 1024,
+          "nll": 2690.9185180664062,
+          "cumulative_tokens": 263167,
+          "cumulative_ppl": 15.210665066718331
+        },
+        {
+          "window": 256,
+          "begin": 262144,
+          "end": 264192,
+          "first_target": 263168,
+          "targets": 1024,
+          "nll": 2806.395751953125,
+          "cumulative_tokens": 264191,
+          "cumulative_ppl": 15.211763109495049
+        },
+        {
+          "window": 257,
+          "begin": 263168,
+          "end": 265216,
+          "first_target": 264192,
+          "targets": 1024,
+          "nll": 2759.7542114257812,
+          "cumulative_tokens": 265215,
+          "cumulative_ppl": 15.210177606802322
+        },
+        {
+          "window": 258,
+          "begin": 264192,
+          "end": 266240,
+          "first_target": 265216,
+          "targets": 1024,
+          "nll": 3280.9151916503906,
+          "cumulative_tokens": 266239,
+          "cumulative_ppl": 15.238404357566658
+        },
+        {
+          "window": 259,
+          "begin": 265216,
+          "end": 267264,
+          "first_target": 266240,
+          "targets": 1024,
+          "nll": 3074.4224548339844,
+          "cumulative_tokens": 267263,
+          "cumulative_ppl": 15.254675970556187
+        },
+        {
+          "window": 260,
+          "begin": 266240,
+          "end": 268288,
+          "first_target": 267264,
+          "targets": 1024,
+          "nll": 2639.1525268554688,
+          "cumulative_tokens": 268287,
+          "cumulative_ppl": 15.246085161462346
+        },
+        {
+          "window": 261,
+          "begin": 267264,
+          "end": 269312,
+          "first_target": 268288,
+          "targets": 1024,
+          "nll": 3006.187530517578,
+          "cumulative_tokens": 269311,
+          "cumulative_ppl": 15.258345392264765
+        },
+        {
+          "window": 262,
+          "begin": 268288,
+          "end": 270336,
+          "first_target": 269312,
+          "targets": 1024,
+          "nll": 2857.0635986328125,
+          "cumulative_tokens": 270335,
+          "cumulative_ppl": 15.262101188614322
+        },
+        {
+          "window": 263,
+          "begin": 269312,
+          "end": 271360,
+          "first_target": 270336,
+          "targets": 1024,
+          "nll": 1957.0867614746094,
+          "cumulative_tokens": 271359,
+          "cumulative_ppl": 15.215283467554617
+        },
+        {
+          "window": 264,
+          "begin": 270336,
+          "end": 272384,
+          "first_target": 271360,
+          "targets": 1024,
+          "nll": 2520.6666564941406,
+          "cumulative_tokens": 272383,
+          "cumulative_ppl": 15.200377917166012
+        },
+        {
+          "window": 265,
+          "begin": 271360,
+          "end": 273408,
+          "first_target": 272384,
+          "targets": 1024,
+          "nll": 1804.3218307495117,
+          "cumulative_tokens": 273407,
+          "cumulative_ppl": 15.14586324025958
+        },
+        {
+          "window": 266,
+          "begin": 272384,
+          "end": 274432,
+          "first_target": 273408,
+          "targets": 1024,
+          "nll": 2035.7538108825684,
+          "cumulative_tokens": 274431,
+          "cumulative_ppl": 15.104681366844213
+        },
+        {
+          "window": 267,
+          "begin": 273408,
+          "end": 275456,
+          "first_target": 274432,
+          "targets": 1024,
+          "nll": 3094.16162109375,
+          "cumulative_tokens": 275455,
+          "cumulative_ppl": 15.12190931941762
+        },
+        {
+          "window": 268,
+          "begin": 274432,
+          "end": 276480,
+          "first_target": 275456,
+          "targets": 1024,
+          "nll": 3126.0944213867188,
+          "cumulative_tokens": 276479,
+          "cumulative_ppl": 15.140777719048307
+        },
+        {
+          "window": 269,
+          "begin": 275456,
+          "end": 277504,
+          "first_target": 276480,
+          "targets": 1024,
+          "nll": 3241.565673828125,
+          "cumulative_tokens": 277503,
+          "cumulative_ppl": 15.16583946725539
+        },
+        {
+          "window": 270,
+          "begin": 276480,
+          "end": 278528,
+          "first_target": 277504,
+          "targets": 1024,
+          "nll": 3356.651641845703,
+          "cumulative_tokens": 278527,
+          "cumulative_ppl": 15.197036006482508
+        },
+        {
+          "window": 271,
+          "begin": 277504,
+          "end": 279552,
+          "first_target": 278528,
+          "targets": 1024,
+          "nll": 3304.9957580566406,
+          "cumulative_tokens": 279551,
+          "cumulative_ppl": 15.225253860288596
+        },
+        {
+          "window": 272,
+          "begin": 278528,
+          "end": 280576,
+          "first_target": 279552,
+          "targets": 1024,
+          "nll": 2824.8383178710938,
+          "cumulative_tokens": 280575,
+          "cumulative_ppl": 15.227236373502642
+        },
+        {
+          "window": 273,
+          "begin": 279552,
+          "end": 281600,
+          "first_target": 280576,
+          "targets": 1024,
+          "nll": 2597.6172485351562,
+          "cumulative_tokens": 281599,
+          "cumulative_ppl": 15.216921297760923
+        },
+        {
+          "window": 274,
+          "begin": 280576,
+          "end": 282624,
+          "first_target": 281600,
+          "targets": 1024,
+          "nll": 2894.004425048828,
+          "cumulative_tokens": 282623,
+          "cumulative_ppl": 15.222643522936643
+        },
+        {
+          "window": 275,
+          "begin": 281600,
+          "end": 283648,
+          "first_target": 282624,
+          "targets": 1024,
+          "nll": 3116.4295349121094,
+          "cumulative_tokens": 283647,
+          "cumulative_ppl": 15.240272714299504
+        },
+        {
+          "window": 276,
+          "begin": 282624,
+          "end": 284672,
+          "first_target": 283648,
+          "targets": 1024,
+          "nll": 2699.6673278808594,
+          "cumulative_tokens": 284671,
+          "cumulative_ppl": 15.235473996827412
+        },
+        {
+          "window": 277,
+          "begin": 283648,
+          "end": 285696,
+          "first_target": 284672,
+          "targets": 1024,
+          "nll": 3166.444122314453,
+          "cumulative_tokens": 285695,
+          "cumulative_ppl": 15.255615891719804
+        },
+        {
+          "window": 278,
+          "begin": 284672,
+          "end": 286720,
+          "first_target": 285696,
+          "targets": 1024,
+          "nll": 3093.8710327148438,
+          "cumulative_tokens": 286719,
+          "cumulative_ppl": 15.271774243527414
+        },
+        {
+          "window": 279,
+          "begin": 285696,
+          "end": 287744,
+          "first_target": 286720,
+          "targets": 1024,
+          "nll": 3265.430877685547,
+          "cumulative_tokens": 287743,
+          "cumulative_ppl": 15.296952242630338
+        },
+        {
+          "window": 280,
+          "begin": 286720,
+          "end": 288768,
+          "first_target": 287744,
+          "targets": 1024,
+          "nll": 2810.3714904785156,
+          "cumulative_tokens": 288767,
+          "cumulative_ppl": 15.297866282269554
+        },
+        {
+          "window": 281,
+          "begin": 287744,
+          "end": 289077,
+          "first_target": 288768,
+          "targets": 309,
+          "nll": 880.3168640136719,
+          "cumulative_tokens": 289076,
+          "cumulative_ppl": 15.299848441877511
+        }
+      ],
+      "elapsed_seconds": 111.31779996600005,
+      "passed": true
+    }
+  },
+  "comparison": {
+    "ppl_absolute_change": 3.6632945712132994,
+    "ppl_relative_change": 0.3148092306304253,
+    "storage_reduction": 2.1258512388541875,
+    "forward_speedup": {
+      "128": 0.653549937283087,
+      "512": 0.36122619236718856,
+      "2048": 0.3276976142424726
+    },
+    "generation_speedup": 0.6130755225622747
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "notebook": "makskhan/llm-int4-project-evaluate",
+  "requested_version": 1,
+  "observed_version": 1,
+  "files": [
+    {
+      "file": "bundle.json",
+      "bytes": 78,
+      "sha256": "f5abfc9a799b221a1f216c19418763d9f60eac456c09d2ceef6b67631f290a50"
+    },
+    {
+      "file": "pytest.xml",
+      "bytes": 7918,
+      "sha256": "9f90fb8924dcace44c8dc0b7f71b08fa88d3b1fce89eace81718d54b38f51712"
+    },
+    {
+      "file": "results/baseline_ppl.json",
+      "bytes": 67807,
+      "sha256": "5428769905910e99b169d3148509802bb64a922c95d77c8564e9bcdaec07b032"
+    },
+    {
+      "file": "results/quantized_ppl.json",
+      "bytes": 67807,
+      "sha256": "7da442e1a4315e83e6a1b1c8da46cfead3d60ec40eb380b25d83e441dfa41785"
+    },
+    {
+      "file": "results/task4_integration.json",
+      "bytes": 85080,
+      "sha256": "5a249d2ebfbd44896862a1a3dc5df4e74cbfbaecda78b2200db42f582567f643"
+    },
+    {
+      "file": "results/task5_evaluation.json",
+      "bytes": 176292,
+      "sha256": "e5484d0b3ceece63f5c1f8c062c0bc5bde5bfd788e2c108bb195bc535662ab6c"
+    }
+  ]
+}

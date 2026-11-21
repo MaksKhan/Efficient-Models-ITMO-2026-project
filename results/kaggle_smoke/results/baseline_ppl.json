@@ -1,0 +1,44 @@
+{
+  "perplexity": 12.524959348550553,
+  "mean_nll": 2.527723401340955,
+  "total_nll": 10351.027328491211,
+  "predicted_tokens": 4095,
+  "corpus_tokens": 4096,
+  "window": 2048,
+  "stride": 1024,
+  "head_chunk": 128,
+  "windows": [
+    {
+      "window": 0,
+      "begin": 0,
+      "end": 2048,
+      "first_target": 1,
+      "targets": 2047,
+      "nll": 4677.95442199707,
+      "cumulative_tokens": 2047,
+      "cumulative_ppl": 9.828371840124927
+    },
+    {
+      "window": 1,
+      "begin": 1024,
+      "end": 3072,
+      "first_target": 2048,
+      "targets": 1024,
+      "nll": 2740.4346313476562,
+      "cumulative_tokens": 3071,
+      "cumulative_ppl": 11.19678320708934
+    },
+    {
+      "window": 2,
+      "begin": 2048,
+      "end": 4096,
+      "first_target": 3072,
+      "targets": 1024,
+      "nll": 2932.6382751464844,
+      "cumulative_tokens": 4095,
+      "cumulative_ppl": 12.524959348550553
+    }
+  ],
+  "elapsed_seconds": 0.5198429729999816,
+  "passed": true
+}

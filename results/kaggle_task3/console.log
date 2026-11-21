@@ -1,0 +1,26 @@
+GPU NVIDIA L4 CC (8, 9)
+.........................................................                [100%]
+---------------- generated xml file: /kaggle/working/pytest.xml ----------------
+57 passed in 15.23s
+BENCH q_o_proj 128 speedup 0.304 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH q_o_proj 512 speedup 0.329 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH q_o_proj 2048 speedup 0.253 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH k_v_proj 128 speedup 0.463 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH k_v_proj 512 speedup 0.3 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH k_v_proj 2048 speedup 0.328 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH gate_up_proj 128 speedup 0.337 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH gate_up_proj 512 speedup 0.274 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH gate_up_proj 2048 speedup 0.208 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH down_proj 128 speedup 0.251 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH down_proj 512 speedup 0.316 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH down_proj 2048 speedup 0.269 config {'block_m': 32, 'block_n': 64, 'block_k': 64, 'num_warps': 4, 'num_stages': 2, 'paired': False}
+BENCH lm_head 128 speedup 0.496 config {'block_m': 64, 'block_n': 128, 'block_k': 64, 'num_warps': 4, 'num_stages': 3, 'paired': True}
+BENCH lm_head 512 speedup 0.315 config {'block_m': 64, 'block_n': 128, 'block_k': 64, 'num_warps': 4, 'num_stages': 3, 'paired': True}
+BENCH lm_head 2048 speedup 0.25 config {'block_m': 64, 'block_n': 128, 'block_k': 64, 'num_warps': 4, 'num_stages': 3, 'paired': True}
+STAGE_COMPLETE
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 304266 bytes to __results__.html

@@ -1,5 +1,7 @@
 """Inference-only BF16 activations @ packed INT4 weights.T."""
 
+from dataclasses import dataclass
+
 import torch
 
 from .format import PackedInt4
@@ -30,8 +32,26 @@ def matmul_backend(device: torch.device) -> str:
     return "tensorcore"
 
 
+@dataclass(frozen=True)
+class MatmulConfig:
+    """Explicit, serializable launch parameters; benchmark choices are auditable."""
+    block_m: int = 32
+    block_n: int = 64
+    block_k: int = 64
+    num_warps: int = 4
+    num_stages: int = 2
+    paired: bool = True
+
+    def __post_init__(self):
+        for value, minimum in [(self.block_m, 16), (self.block_n, 16), (self.block_k, 32)]:
+            if value < minimum or value & (value - 1):
+                raise ValueError('tile dimensions must be supported powers of two')
+        if self.num_warps not in (4, 8) or self.num_stages not in (2, 3, 4):
+            raise ValueError('unsupported launch configuration')
+
+
 @torch.no_grad()
-def matmul(x: torch.Tensor, weight: PackedInt4) -> torch.Tensor:
+def matmul(x: torch.Tensor, weight: PackedInt4, *, config: MatmulConfig | None = None) -> torch.Tensor:
     """Return BF16 [M, N]; decode weights in tiles, accumulate in FP32.
 
     Uses BF16 Tensor Cores on NVIDIA sm80+; no full dequantized matrix.
@@ -39,19 +59,19 @@ def matmul(x: torch.Tensor, weight: PackedInt4) -> torch.Tensor:
     """
     m, n, k = validate_matmul(x, weight)
     matmul_backend(x.device)
-    from .matmul_kernel import int4_matmul_kernel
+    from .matmul_kernel import int4_matmul_kernel, int4_matmul_paired_kernel
 
     output = torch.empty((m, n), dtype=torch.bfloat16, device=x.device)
-    block_m = 16 if m <= 16 else 32
-    block_n = 64
-    block_k = 64
-    grid = ((m + block_m - 1) // block_m, (n + block_n - 1) // block_n)
+    config = config or MatmulConfig(block_m=16 if m <= 16 else 32)
+    grid = ((m + config.block_m - 1) // config.block_m,
+            (n + config.block_n - 1) // config.block_n)
+    kernel = int4_matmul_paired_kernel if config.paired else int4_matmul_kernel
     with torch.cuda.device(x.device):
-        int4_matmul_kernel[grid](
+        kernel[grid](
             x, weight.packed, weight.scales, output,
             m, n, k, x.stride(0), x.stride(1), weight.group_size,
-            block_m, block_n, block_k,
-            num_warps=4, num_stages=2,
+            config.block_m, config.block_n, config.block_k,
+            num_warps=config.num_warps, num_stages=config.num_stages,
         )
     return output
 
