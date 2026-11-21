@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-11-21T19:57:20.519621+00:00",
+  "notebook": "makskhan/llm-int4-project-task2-validation",
+  "version": 6,
+  "requested_shape": "NvidiaL4X1",
+  "reported_enable_gpu": false,
+  "ui_accelerator_options": [
+    "None",
+    "GPU T4 x2",
+    "TPU v5e-8"
+  ],
+  "l4_offered_in_project_ui": false,
+  "native_bf16_execution_verified": false,
+  "session_id": 372334274,
+  "before": {},
+  "reason": "L4 is absent from the standalone notebook accelerator menu; cancel availability probe",
+  "cancel_response": {},
+  "after": {
+    "status": "CANCEL_ACKNOWLEDGED"
+  },
+  "last_checked_at_utc": "2026-11-21T19:58:08.699586+00:00"
+}

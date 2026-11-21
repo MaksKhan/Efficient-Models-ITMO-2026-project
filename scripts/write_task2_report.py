@@ -65,8 +65,20 @@ def main():
         '- [Triton tiled matmul](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html).',
         '- [Контракт tl.dot](https://triton-lang.org/main/python-api/generated/triton.language.dot.html).',
     ]
+    resource_path = ROOT / 'results/resource_checks/20261121_l4.json'
+    if resource_path.is_file():
+        resource = json.loads(resource_path.read_text())
+        lines += [
+            '', '## Повторная проверка доступа к L4', '',
+            f"Дата UTC: `{resource['checked_at_utc']}`. В меню ускорителей standalone notebook доступны "
+            f"`{', '.join(resource['ui_accelerator_options'])}`; L4 не предлагается. "
+            f"Статус запроса версии {resource['version']} с `{resource['requested_shape']}`: "
+            f"`{resource['after'].get('status', 'QUEUED')}`. "
+            "Нативное выполнение второго этапа по-прежнему не подтверждено. "
+            "[Результат проверки](../results/resource_checks/20261121_l4.json).", '',
+        ]
     path = ROOT/'reports/TASK2_REPORT.md'
-    path.write_text('\n'.join(lines)+'\n')
+    path.write_text('\n'.join(lines).rstrip()+'\n')
     print(path)
 
 

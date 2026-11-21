@@ -46,3 +46,7 @@ python scripts/run_task2.py --device cuda --large --output results/task2_gpu_val
 
 - [Triton tiled matmul](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html).
 - [Контракт tl.dot](https://triton-lang.org/main/python-api/generated/triton.language.dot.html).
+
+## Повторная проверка доступа к L4
+
+Дата UTC: `2026-11-21T19:57:20.519621+00:00`. В меню ускорителей standalone notebook доступны `None, GPU T4 x2, TPU v5e-8`; L4 не предлагается. Статус запроса версии 6 с `NvidiaL4X1`: `CANCEL_ACKNOWLEDGED`. Нативное выполнение второго этапа по-прежнему не подтверждено. [Результат проверки](../results/resource_checks/20261121_l4.json).
