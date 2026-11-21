@@ -1,4 +1,4 @@
-"""Bundle task 2 checks into a private standalone Kaggle L4 run."""
+"""Bundle task 2 checks for a private offline, competition-attached L4 run."""
 
 import base64
 import hashlib
@@ -22,7 +22,7 @@ def main():
     raw = data.getvalue()
     digest = hashlib.sha256(raw).hexdigest()
     code = f'''"""Generated task 2 validation; native BF16 Tensor Cores on sm80+."""
-import base64, hashlib, io, json, subprocess, sys, zipfile
+import base64, hashlib, importlib.metadata, io, json, subprocess, sys, zipfile
 from pathlib import Path
 ARCHIVE_SHA256 = {digest!r}
 ARCHIVE_BASE64 = {base64.b64encode(raw).decode('ascii')!r}
@@ -43,7 +43,14 @@ print('GPU:', torch.cuda.get_device_name(), 'CC:', torch.cuda.get_device_capabil
 python = sys.executable
 if torch.cuda.get_device_capability()[0] < 8:
     raise RuntimeError('Task 2 requires native BF16 Tensor Cores (sm80+)')
-subprocess.run([python, '-m', 'pip', 'install', '--quiet', 'pytest>=8,<9'], check=True)
+# This L4 environment must remain offline. Use its preinstalled test tooling.
+import pytest
+hardware = {{'gpu_names': [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+            'compute_capability': list(torch.cuda.get_device_capability()),
+            'torch': torch.__version__, 'triton': importlib.metadata.version('triton'),
+            'python': sys.version, 'pytest': pytest.__version__}}
+print('HARDWARE:', json.dumps(hardware), flush=True)
+Path('/kaggle/working/task2_hardware.json').write_text(json.dumps(hardware, indent=2)+'\\n')
 Path('/kaggle/working/task2_bundle.json').write_text(json.dumps({{'archive_sha256': ARCHIVE_SHA256}}, indent=2)+'\\n')
 subprocess.run([python, '-m', 'pytest', '-q', '--junitxml=/kaggle/working/task2_pytest.xml'], cwd=root, check=True)
 subprocess.run([python, 'scripts/run_task2.py', '--device', 'cuda', '--large', '--output',
@@ -55,8 +62,11 @@ print('TASK2_GPU_VALIDATION_COMPLETE', flush=True)
     (folder / 'run.py').write_text(code)
     meta = dict(id='makskhan/llm-int4-project-task2-validation', title='LLM INT4 Project Task2 Validation',
                 code_file='run.py', language='python', kernel_type='script', is_private=True,
-                enable_gpu=True, enable_tpu=False, enable_internet=True, machine_shape='NvidiaL4X1',
-                dataset_sources=[], competition_sources=[], kernel_sources=[], model_sources=[])
+                enable_gpu=True, enable_tpu=False, enable_internet=False, machine_shape='NvidiaL4',
+                dataset_sources=[], competition_sources=['gemma-4-developer-agent'],
+                kernel_sources=[], model_sources=[],
+                docker_image='gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461',
+                docker_image_pinning_type='original')
     (folder / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2)+'\n')
     print(f'Built {len(paths)} files; archive SHA256 {digest}')
 

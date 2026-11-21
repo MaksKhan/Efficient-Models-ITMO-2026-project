@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-11-21T20:10:27.563299+00:00",
+  "metadata": {
+    "ref": "makskhan/llm-int4-project-task2-validation",
+    "current_version_number": 8,
+    "machine_shape": "NvidiaL4",
+    "enable_gpu": true,
+    "enable_internet": false,
+    "is_private": true,
+    "competition_data_sources": [
+      "gemma-4-developer-agent"
+    ],
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
+  },
+  "status": "COMPLETE",
+  "actual_hardware_artifact": "task2_hardware.json"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at_utc": "2026-11-21T00:09:48.972779+00:00",
+  "created_at_utc": "2026-11-21T20:07:47.611215+00:00",
   "seed": 20261121,
   "environment": {
     "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 08:22:19) [Clang 14.0.6 ]",
@@ -12,7 +12,7 @@
     "triton": null
   },
   "source": {
-    "sha256": "057eeb20908ba4e70a163e49efd4b06ee546086fb3a6f2a15e011041eb054c79",
+    "sha256": "abd780e05a1ad28eb5d5caad5d45353345cc4ee055a0775609cb6bd59525a8e3",
     "files": {
       "src/llm_int4/__init__.py": "6461f306bdbd1740e2886b7203da0000e5374611caec5f9248efb691beb8873d",
       "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
@@ -23,10 +23,10 @@
       "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
       "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
       "tests/test_matmul.py": "743b7ad3f0316ec0cc7d15ba83698f3c51803d08a645831b05edcbffac4c0052",
-      "tests/test_matmul_gpu.py": "5979c9cbefefd74706227b75bb931b59a096824fe578a77b2f220dde945653a3",
+      "tests/test_matmul_gpu.py": "c30a13bfd670c58fc6fa1295ed0a72b6a880749d81275aeefc47fc814f843554",
       "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
       "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
-      "scripts/run_task2.py": "55043548f535375baf9710ea95b39ae81073ec895f197e74dd07b28180ec540d",
+      "scripts/run_task2.py": "c081f36c5d8b3e728dfff088cdfff99509bb8eb8821f3b6f85f32e878ed73a87",
       "pyproject.toml": "c372a38ee10317a4e20c1bb69a0b62a07fa3be0c135baa6d70b45bbd89bfeae8"
     }
   },
@@ -65,6 +65,7 @@
       "quantization_relative_frobenius_error": 0.0,
       "output_bytes": 2,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -92,6 +93,7 @@
       "quantization_relative_frobenius_error": 0.11053822480560899,
       "output_bytes": 34,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -119,6 +121,7 @@
       "quantization_relative_frobenius_error": 0.0900404592205715,
       "output_bytes": 42,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -146,6 +149,7 @@
       "quantization_relative_frobenius_error": 0.1171102540299153,
       "output_bytes": 2210,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -173,6 +177,7 @@
       "quantization_relative_frobenius_error": 0.11271912867559224,
       "output_bytes": 4158,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -200,6 +205,7 @@
       "quantization_relative_frobenius_error": 0.11656578643046339,
       "output_bytes": 8710,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -227,6 +233,7 @@
       "quantization_relative_frobenius_error": 0.1094253581782749,
       "output_bytes": 130,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -254,6 +261,7 @@
       "quantization_relative_frobenius_error": 0.029859315705005347,
       "output_bytes": 72,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -281,6 +289,7 @@
       "quantization_relative_frobenius_error": 0.18338439212019306,
       "output_bytes": 72,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     },
     {
@@ -308,6 +317,7 @@
       "quantization_relative_frobenius_error": 0.143048856607607,
       "output_bytes": 72,
       "kernel_peak_extra_allocated_bytes": null,
+      "kernel_peak_extra_requested_bytes": null,
       "passed": true
     }
   ],

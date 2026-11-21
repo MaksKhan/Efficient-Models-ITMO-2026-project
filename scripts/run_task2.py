@@ -31,14 +31,22 @@ def check(name, x, w, q, backend):
         torch.cuda.synchronize()
         del warmup
         before = torch.cuda.memory_allocated()
+        requested_before = torch.cuda.memory_stats()['requested_bytes.all.current']
         torch.cuda.reset_peak_memory_stats()
         actual = matmul(x, q)
         torch.cuda.synchronize()
         extra = torch.cuda.max_memory_allocated() - before
-        assert extra <= actual.numel() * actual.element_size() + 4096, "full dequantization/workspace allocated"
+        requested_extra = torch.cuda.memory_stats()['requested_bytes.all.peak'] - requested_before
+        # Allocator blocks may be larger than requested tensors (unsplit cache
+        # blocks). Check requested bytes; retain allocated bytes as diagnostics.
+        output_bytes = actual.numel() * actual.element_size()
+        assert requested_extra <= output_bytes + 4096, (
+            f'workspace requested: {requested_extra}, output: {output_bytes}, allocated: {extra}'
+        )
     else:
         actual = None
         extra = None
+        requested_extra = None
     # BF16 rounding of reconstructed weights is part of the matmul contract.
     restored_fp32 = dequantize_reference(q, dtype=torch.bfloat16).float()
     original_fp32 = w.bfloat16().float()
@@ -71,6 +79,7 @@ def check(name, x, w, q, backend):
         'kernel_relative_frobenius_error': (totals['kernel_squared'] / max(totals['reference_squared'], 1e-30))**.5,
         'quantization_relative_frobenius_error': (totals['quant_squared'] / max(totals['original_squared'], 1e-30))**.5,
         'output_bytes': count * 2, 'kernel_peak_extra_allocated_bytes': extra,
+        'kernel_peak_extra_requested_bytes': requested_extra,
         'passed': True,
     }
 

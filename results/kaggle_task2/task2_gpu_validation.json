@@ -1,0 +1,893 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-21T20:08:07.905063+00:00",
+  "seed": 20261121,
+  "environment": {
+    "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "cuda_runtime": "12.8",
+    "device": "cuda",
+    "cuda_available": true,
+    "triton": "3.6.0",
+    "gpu": "NVIDIA L4",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "device_total_memory_bytes": 23659151360,
+    "visible_gpu_count": 4
+  },
+  "source": {
+    "sha256": "abd780e05a1ad28eb5d5caad5d45353345cc4ee055a0775609cb6bd59525a8e3",
+    "files": {
+      "src/llm_int4/__init__.py": "6461f306bdbd1740e2886b7203da0000e5374611caec5f9248efb691beb8873d",
+      "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
+      "src/llm_int4/kernels.py": "8b83791266736072ded2206d724b7a9bf2737ff05ea724a0efe27472f42b1597",
+      "src/llm_int4/matmul.py": "a4d74429641faa5007d0a00e0d0c7380138791b3eb37e4689d438d071246c3f0",
+      "src/llm_int4/matmul_kernel.py": "6621851648c005324ae125f02bd591f4a7d93661fc9b065ff05d73d8575d26b8",
+      "src/llm_int4/quantize.py": "be443f694f6096b7423d50af5b38d36437af38ddcb658178a69456d8c5ea3b9f",
+      "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
+      "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
+      "tests/test_matmul.py": "743b7ad3f0316ec0cc7d15ba83698f3c51803d08a645831b05edcbffac4c0052",
+      "tests/test_matmul_gpu.py": "c30a13bfd670c58fc6fa1295ed0a72b6a880749d81275aeefc47fc814f843554",
+      "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
+      "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
+      "scripts/run_task2.py": "c081f36c5d8b3e728dfff088cdfff99509bb8eb8821f3b6f85f32e878ed73a87",
+      "pyproject.toml": "c372a38ee10317a4e20c1bb69a0b62a07fa3be0c135baa6d70b45bbd89bfeae8"
+    }
+  },
+  "backend": "tensorcore",
+  "native_bf16_tensorcore_executed": true,
+  "contract": "BF16 X @ BF16(dequantize(INT4 W)).T, FP32 accumulator, BF16 output",
+  "scope": "task 2 correctness; synthetic weights; no speedup benchmark or model inference",
+  "tolerance": {
+    "atol": 0.002,
+    "rtol": 0.01
+  },
+  "tf32_enabled": false,
+  "cases": [
+    {
+      "name": "small_0_m1",
+      "x_shape": [
+        1,
+        1
+      ],
+      "w_shape": [
+        1,
+        1
+      ],
+      "x_stride": [
+        1,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.0,
+      "output_bytes": 2,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 2,
+      "passed": true
+    },
+    {
+      "name": "small_1_m1",
+      "x_shape": [
+        1,
+        129
+      ],
+      "w_shape": [
+        17,
+        129
+      ],
+      "x_stride": [
+        129,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.1000696643109853,
+      "output_bytes": 34,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 34,
+      "passed": true
+    },
+    {
+      "name": "small_2_m3",
+      "x_shape": [
+        3,
+        33
+      ],
+      "w_shape": [
+        7,
+        33
+      ],
+      "x_stride": [
+        33,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.12332593645373843,
+      "output_bytes": 42,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 42,
+      "passed": true
+    },
+    {
+      "name": "small_3_m17",
+      "x_shape": [
+        17,
+        127
+      ],
+      "w_shape": [
+        65,
+        127
+      ],
+      "x_stride": [
+        127,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11412996450293864,
+      "output_bytes": 2210,
+      "kernel_peak_extra_allocated_bytes": 2560,
+      "kernel_peak_extra_requested_bytes": 2210,
+      "passed": true
+    },
+    {
+      "name": "small_4_m33",
+      "x_shape": [
+        33,
+        128
+      ],
+      "w_shape": [
+        63,
+        128
+      ],
+      "x_stride": [
+        128,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11731493612947476,
+      "output_bytes": 4158,
+      "kernel_peak_extra_allocated_bytes": 4608,
+      "kernel_peak_extra_requested_bytes": 4158,
+      "passed": true
+    },
+    {
+      "name": "small_5_m65",
+      "x_shape": [
+        65,
+        257
+      ],
+      "w_shape": [
+        67,
+        257
+      ],
+      "x_stride": [
+        257,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.12080799549396072,
+      "output_bytes": 8710,
+      "kernel_peak_extra_allocated_bytes": 9216,
+      "kernel_peak_extra_requested_bytes": 8710,
+      "passed": true
+    },
+    {
+      "name": "small_6_m5",
+      "x_shape": [
+        5,
+        1153
+      ],
+      "w_shape": [
+        13,
+        1153
+      ],
+      "x_stride": [
+        1153,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11034304468519636,
+      "output_bytes": 130,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 130,
+      "passed": true
+    },
+    {
+      "name": "small_7_m4",
+      "x_shape": [
+        4,
+        67
+      ],
+      "w_shape": [
+        9,
+        67
+      ],
+      "x_stride": [
+        67,
+        1
+      ],
+      "group_size": 2,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.05803962285524578,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 72,
+      "passed": true
+    },
+    {
+      "name": "small_8_m4",
+      "x_shape": [
+        4,
+        513
+      ],
+      "w_shape": [
+        9,
+        513
+      ],
+      "x_stride": [
+        513,
+        1
+      ],
+      "group_size": 256,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.09873510720304617,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 72,
+      "passed": true
+    },
+    {
+      "name": "small_9_m4",
+      "x_shape": [
+        4,
+        1153
+      ],
+      "w_shape": [
+        9,
+        1153
+      ],
+      "x_stride": [
+        1153,
+        1
+      ],
+      "group_size": 1024,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.1439363661598218,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": 512,
+      "kernel_peak_extra_requested_bytes": 72,
+      "passed": true
+    },
+    {
+      "name": "llama_q_o_proj_m1",
+      "x_shape": [
+        1,
+        2048
+      ],
+      "w_shape": [
+        2048,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11268912247151598,
+      "output_bytes": 4096,
+      "kernel_peak_extra_allocated_bytes": 4096,
+      "kernel_peak_extra_requested_bytes": 4096,
+      "passed": true
+    },
+    {
+      "name": "llama_q_o_proj_m128",
+      "x_shape": [
+        128,
+        2048
+      ],
+      "w_shape": [
+        2048,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 7.921058795545832e-07,
+      "kernel_rmse": 7.40372467710976e-05,
+      "kernel_relative_frobenius_error": 8.11920443964421e-05,
+      "quantization_relative_frobenius_error": 0.11725739815811335,
+      "output_bytes": 524288,
+      "kernel_peak_extra_allocated_bytes": 524288,
+      "kernel_peak_extra_requested_bytes": 524288,
+      "passed": true
+    },
+    {
+      "name": "llama_q_o_proj_m512",
+      "x_shape": [
+        512,
+        2048
+      ],
+      "w_shape": [
+        2048,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 8.737658561130957e-07,
+      "kernel_rmse": 7.239514624161992e-05,
+      "kernel_relative_frobenius_error": 7.946879661287775e-05,
+      "quantization_relative_frobenius_error": 0.11716010337975179,
+      "output_bytes": 2097152,
+      "kernel_peak_extra_allocated_bytes": 2097152,
+      "kernel_peak_extra_requested_bytes": 2097152,
+      "passed": true
+    },
+    {
+      "name": "llama_q_o_proj_m2048",
+      "x_shape": [
+        2048,
+        2048
+      ],
+      "w_shape": [
+        2048,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.190352425747506e-07,
+      "kernel_rmse": 7.646178942368294e-05,
+      "kernel_relative_frobenius_error": 8.387970272286204e-05,
+      "quantization_relative_frobenius_error": 0.11729268527523526,
+      "output_bytes": 8388608,
+      "kernel_peak_extra_allocated_bytes": 8388608,
+      "kernel_peak_extra_requested_bytes": 8388608,
+      "passed": true
+    },
+    {
+      "name": "llama_k_v_proj_m1",
+      "x_shape": [
+        1,
+        2048
+      ],
+      "w_shape": [
+        512,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11104017173922873,
+      "output_bytes": 1024,
+      "kernel_peak_extra_allocated_bytes": 1024,
+      "kernel_peak_extra_requested_bytes": 1024,
+      "passed": true
+    },
+    {
+      "name": "llama_k_v_proj_m128",
+      "x_shape": [
+        128,
+        2048
+      ],
+      "w_shape": [
+        512,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0078125,
+      "kernel_mae": 5.38647327630315e-07,
+      "kernel_rmse": 5.248478046034294e-05,
+      "kernel_relative_frobenius_error": 5.758475172718503e-05,
+      "quantization_relative_frobenius_error": 0.11751305700684553,
+      "output_bytes": 131072,
+      "kernel_peak_extra_allocated_bytes": 131072,
+      "kernel_peak_extra_requested_bytes": 131072,
+      "passed": true
+    },
+    {
+      "name": "llama_k_v_proj_m512",
+      "x_shape": [
+        512,
+        2048
+      ],
+      "w_shape": [
+        512,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 8.177966037692386e-07,
+      "kernel_rmse": 7.200727231705612e-05,
+      "kernel_relative_frobenius_error": 7.904062056693646e-05,
+      "quantization_relative_frobenius_error": 0.11743996202104352,
+      "output_bytes": 524288,
+      "kernel_peak_extra_allocated_bytes": 524288,
+      "kernel_peak_extra_requested_bytes": 524288,
+      "passed": true
+    },
+    {
+      "name": "llama_k_v_proj_m2048",
+      "x_shape": [
+        2048,
+        2048
+      ],
+      "w_shape": [
+        512,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.07664556848431e-07,
+      "kernel_rmse": 7.895204543842021e-05,
+      "kernel_relative_frobenius_error": 8.660146149454884e-05,
+      "quantization_relative_frobenius_error": 0.11733747807022223,
+      "output_bytes": 2097152,
+      "kernel_peak_extra_allocated_bytes": 2097152,
+      "kernel_peak_extra_requested_bytes": 2097152,
+      "passed": true
+    },
+    {
+      "name": "llama_gate_up_proj_m1",
+      "x_shape": [
+        1,
+        2048
+      ],
+      "w_shape": [
+        8192,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.00390625,
+      "kernel_mae": 6.558839231729507e-07,
+      "kernel_rmse": 4.481255120615022e-05,
+      "kernel_relative_frobenius_error": 4.9437372568055435e-05,
+      "quantization_relative_frobenius_error": 0.1176936481111047,
+      "output_bytes": 16384,
+      "kernel_peak_extra_allocated_bytes": 16384,
+      "kernel_peak_extra_requested_bytes": 16384,
+      "passed": true
+    },
+    {
+      "name": "llama_gate_up_proj_m128",
+      "x_shape": [
+        128,
+        2048
+      ],
+      "w_shape": [
+        8192,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.98710220301291e-07,
+      "kernel_rmse": 8.100334272321737e-05,
+      "kernel_relative_frobenius_error": 8.87919142410296e-05,
+      "quantization_relative_frobenius_error": 0.1171839442153717,
+      "output_bytes": 2097152,
+      "kernel_peak_extra_allocated_bytes": 2097152,
+      "kernel_peak_extra_requested_bytes": 2097152,
+      "passed": true
+    },
+    {
+      "name": "llama_gate_up_proj_m512",
+      "x_shape": [
+        512,
+        2048
+      ],
+      "w_shape": [
+        8192,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 8.889879836715409e-07,
+      "kernel_rmse": 7.664602306532696e-05,
+      "kernel_relative_frobenius_error": 8.413342672234935e-05,
+      "quantization_relative_frobenius_error": 0.11721052481342073,
+      "output_bytes": 8388608,
+      "kernel_peak_extra_allocated_bytes": 8388608,
+      "kernel_peak_extra_requested_bytes": 8388608,
+      "passed": true
+    },
+    {
+      "name": "llama_gate_up_proj_m2048",
+      "x_shape": [
+        2048,
+        2048
+      ],
+      "w_shape": [
+        8192,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.126773328205218e-07,
+      "kernel_rmse": 7.68489066605095e-05,
+      "kernel_relative_frobenius_error": 8.434061524625526e-05,
+      "quantization_relative_frobenius_error": 0.11716707952832242,
+      "output_bytes": 33554432,
+      "kernel_peak_extra_allocated_bytes": 33554432,
+      "kernel_peak_extra_requested_bytes": 33554432,
+      "passed": true
+    },
+    {
+      "name": "llama_down_proj_m1",
+      "x_shape": [
+        1,
+        8192
+      ],
+      "w_shape": [
+        2048,
+        8192
+      ],
+      "x_stride": [
+        8192,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 1.539289951324463e-05,
+      "kernel_rmse": 0.0004002712098211286,
+      "kernel_relative_frobenius_error": 0.00021712417942978027,
+      "quantization_relative_frobenius_error": 0.1158197970004155,
+      "output_bytes": 4096,
+      "kernel_peak_extra_allocated_bytes": 4096,
+      "kernel_peak_extra_requested_bytes": 4096,
+      "passed": true
+    },
+    {
+      "name": "llama_down_proj_m128",
+      "x_shape": [
+        128,
+        8192
+      ],
+      "w_shape": [
+        2048,
+        8192
+      ],
+      "x_stride": [
+        8192,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.03125,
+      "kernel_mae": 9.716144177218666e-06,
+      "kernel_rmse": 0.0003563509636066935,
+      "kernel_relative_frobenius_error": 0.00019492687681538088,
+      "quantization_relative_frobenius_error": 0.11704334735982304,
+      "output_bytes": 524288,
+      "kernel_peak_extra_allocated_bytes": 524288,
+      "kernel_peak_extra_requested_bytes": 524288,
+      "passed": true
+    },
+    {
+      "name": "llama_down_proj_m512",
+      "x_shape": [
+        512,
+        8192
+      ],
+      "w_shape": [
+        2048,
+        8192
+      ],
+      "x_stride": [
+        8192,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.03125,
+      "kernel_mae": 1.0290248496858112e-05,
+      "kernel_rmse": 0.0003571603023232368,
+      "kernel_relative_frobenius_error": 0.00019579248633069937,
+      "quantization_relative_frobenius_error": 0.11721643818820061,
+      "output_bytes": 2097152,
+      "kernel_peak_extra_allocated_bytes": 2097152,
+      "kernel_peak_extra_requested_bytes": 2097152,
+      "passed": true
+    },
+    {
+      "name": "llama_down_proj_m2048",
+      "x_shape": [
+        2048,
+        8192
+      ],
+      "w_shape": [
+        2048,
+        8192
+      ],
+      "x_stride": [
+        8192,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.03125,
+      "kernel_mae": 1.0611530370852051e-05,
+      "kernel_rmse": 0.0003743056042978986,
+      "kernel_relative_frobenius_error": 0.0002053596552995683,
+      "quantization_relative_frobenius_error": 0.11730487319079629,
+      "output_bytes": 8388608,
+      "kernel_peak_extra_allocated_bytes": 8388608,
+      "kernel_peak_extra_requested_bytes": 8388608,
+      "passed": true
+    },
+    {
+      "name": "llama_lm_head_m1",
+      "x_shape": [
+        1,
+        2048
+      ],
+      "w_shape": [
+        128256,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0078125,
+      "kernel_mae": 9.705103885479078e-07,
+      "kernel_rmse": 7.287580925192637e-05,
+      "kernel_relative_frobenius_error": 7.939421796608232e-05,
+      "quantization_relative_frobenius_error": 0.11719165225796162,
+      "output_bytes": 256512,
+      "kernel_peak_extra_allocated_bytes": 256512,
+      "kernel_peak_extra_requested_bytes": 256512,
+      "passed": true
+    },
+    {
+      "name": "llama_lm_head_m128",
+      "x_shape": [
+        128,
+        2048
+      ],
+      "w_shape": [
+        128256,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.831245463460446e-07,
+      "kernel_rmse": 8.002131533379208e-05,
+      "kernel_relative_frobenius_error": 8.79294691792736e-05,
+      "quantization_relative_frobenius_error": 0.11729695852906437,
+      "output_bytes": 32833536,
+      "kernel_peak_extra_allocated_bytes": 33554432,
+      "kernel_peak_extra_requested_bytes": 32833536,
+      "passed": true
+    },
+    {
+      "name": "llama_lm_head_m512",
+      "x_shape": [
+        512,
+        2048
+      ],
+      "w_shape": [
+        128256,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.015625,
+      "kernel_mae": 9.488677766899989e-07,
+      "kernel_rmse": 7.900988053118204e-05,
+      "kernel_relative_frobenius_error": 8.669108012693256e-05,
+      "quantization_relative_frobenius_error": 0.11729154866781864,
+      "output_bytes": 131334144,
+      "kernel_peak_extra_allocated_bytes": 131334144,
+      "kernel_peak_extra_requested_bytes": 131334144,
+      "passed": true
+    },
+    {
+      "name": "llama_lm_head_m2048",
+      "x_shape": [
+        2048,
+        2048
+      ],
+      "w_shape": [
+        128256,
+        2048
+      ],
+      "x_stride": [
+        2048,
+        1
+      ],
+      "group_size": 128,
+      "backend": "tensorcore",
+      "triton_executed": true,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.03125,
+      "kernel_mae": 9.215972624475624e-07,
+      "kernel_rmse": 7.724793872114972e-05,
+      "kernel_relative_frobenius_error": 8.472643479298558e-05,
+      "quantization_relative_frobenius_error": 0.1173032108351033,
+      "output_bytes": 525336576,
+      "kernel_peak_extra_allocated_bytes": 526385152,
+      "kernel_peak_extra_requested_bytes": 525336576,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "case_count": 30
+}

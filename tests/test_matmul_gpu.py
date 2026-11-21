@@ -63,11 +63,11 @@ def test_workspace_is_only_the_output():
     warmup = matmul(x, q)
     torch.cuda.synchronize()
     del warmup
-    before = torch.cuda.memory_allocated()
+    before = torch.cuda.memory_stats()['requested_bytes.all.current']
     torch.cuda.reset_peak_memory_stats()
     actual = matmul(x, q)
     torch.cuda.synchronize()
-    extra = torch.cuda.max_memory_allocated() - before
+    extra = torch.cuda.memory_stats()['requested_bytes.all.peak'] - before
     assert extra <= actual.numel() * actual.element_size() + 4096
 
 

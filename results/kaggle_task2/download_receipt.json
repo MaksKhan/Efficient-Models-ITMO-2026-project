@@ -1,0 +1,27 @@
+{
+  "notebook": "makskhan/llm-int4-project-task2-validation",
+  "requested_version": 8,
+  "observed_version": 8,
+  "files": [
+    {
+      "file": "task2_bundle.json",
+      "bytes": 91,
+      "sha256": "8e07e30db5a6b964ab51ccac4c3d94f3761f681238e6b7dcc78428cbc544ac67"
+    },
+    {
+      "file": "task2_gpu_validation.json",
+      "bytes": 23831,
+      "sha256": "6211e5f3ff8551508c70af5c9176277a84af7254792b760f3398f2f36381ab1c"
+    },
+    {
+      "file": "task2_hardware.json",
+      "bytes": 271,
+      "sha256": "a99fe435d8cf877ec9b1a98ab3adb5e1cb3c21ac05179abae9bccf1b43df7fcc"
+    },
+    {
+      "file": "task2_pytest.xml",
+      "bytes": 6048,
+      "sha256": "d5b9002448ff41d9b643aa38f582712ddd38dea01eea2cb085e38232e5031f20"
+    }
+  ]
+}

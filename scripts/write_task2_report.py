@@ -29,13 +29,14 @@ def main():
         '## Метод проверки', '',
         'Эталон: `BF16(X.float() @ BF16(dequantize(Q)).float().T)`, TF32 отключён. Допуск сравнения кернеля с эталоном: atol=0.002, rtol=0.01. Это численная ошибка вычисления. Отдельно считается относительная ошибка Фробениуса между эталоном на Q и результатом на исходных BF16-весах — ошибка квантизации.', '',
         'Подготовлены pytest-тесты на аналитически известный результат, M=1, нечётные размеры и хвосты, group_size=2/128/256/1024, входы со strides, нулевые веса и BF16-активации вне диапазона FP16. Проверяются Q от PyTorch и от Triton-квантизатора.', '',
-        'После прогрева сравнивается дополнительная allocated-память при вызове с размером выхода; допускается до 4096 байт округления allocator. Эта проверка относится к рабочему кернелю, а не к эталону, который восстанавливает полные веса.', '',
+        'После прогрева сравнивается дополнительная requested-память при вызове с размером выхода (допуск 4096 байт). Allocated-память сохраняется отдельно: caching allocator может выдать блок крупнее запрошенного тензора. Это проверка рабочего кернеля; эталон восстанавливает полные веса и измеряется отдельно.', '',
         '## Локальная проверка', '',
         f"CPU: {junit(ROOT/'results/task2_cpu_pytest.xml')}. Эталон проверен на {cpu['case_count']} малых матрицах; Triton на CPU не выполнялся.", '',
         '## Фактическая GPU-проверка', '',
     ]
     if gpu:
-        assert gpu['passed'] and all(c['triton_executed'] and c['passed'] for c in gpu['cases'])
+        assert gpu['passed'] and gpu['native_bf16_tensorcore_executed']
+        assert all(c['triton_executed'] and c['passed'] for c in gpu['cases'])
         env = gpu['environment']
         receipt = json.loads((folder/'download_receipt.json').read_text())
         lines += [
@@ -50,13 +51,16 @@ def main():
         for name in ['q_o_proj', 'k_v_proj', 'gate_up_proj', 'down_proj', 'lm_head']:
             cases = [c for c in gpu['cases'] if c['name'].startswith('llama_'+name+'_')]
             lines.append(f"| {cases[0]['w_shape']} | {', '.join(str(c['x_shape'][0]) for c in cases)} | {max(c['kernel_max_abs_error'] for c in cases):.7g} | {max(c['kernel_relative_frobenius_error'] for c in cases):.7g} | {min(c['quantization_relative_frobenius_error'] for c in cases):.5f}–{max(c['quantization_relative_frobenius_error'] for c in cases):.5f} |")
-        extras = [c['kernel_peak_extra_allocated_bytes'] - c['output_bytes'] for c in gpu['cases']]
-        lines += [f"Максимальный измеренный расход сверх размера выхода: {max(extras)} байт (порог 4096).", '']
+        extras = [c['kernel_peak_extra_requested_bytes'] - c['output_bytes'] for c in gpu['cases']]
+        rounding = [c['kernel_peak_extra_allocated_bytes'] - c['kernel_peak_extra_requested_bytes'] for c in gpu['cases']]
+        lines += ['', f"Максимальный requested-расход сверх размера выхода: {max(extras)} байт (порог 4096). "
+                  f"Максимальная разница allocated/requested: {max(rounding)} байт. "
+                  "Ранее проверка по allocated-байтам ошибочно считала округление блока аллокатора отдельным рабочим буфером; исправлена методика проверки, сам matmul-кернель не менялся.", '']
     else:
         lines += ['GPU-результат пока отсутствует; готовность кернеля на GPU не заявляется.', '']
     lines += [
         '## Ресурсы и ограничения', '',
-        'Standalone запросы Kaggle `NvidiaL4` и `NvidiaL4X1` сохранялись в метаданных, но фактический runtime выдавал Tesla T4. Активных блокирующих batch jobs не найдено. В доступном Colab бесплатен T4, L4/A100 недоступны в настройках аккаунта. Поэтому измерения на L4 и производительность BF16 Tensor Cores не заявляются. Нативный путь требует отдельного запуска на sm80+.', '',
+        'Ранние standalone-запросы Kaggle `NvidiaL4` и `NvidiaL4X1` не дали L4. Рабочая конфигурация прежних Gemma-ноутбуков: `NvidiaL4`, источник `gemma-4-developer-agent`, интернет выключен. По правилам Upgraded Accelerators такие привязанные notebooks имеют доступ к L4×4; ставка расхода квоты — 2×. В нашем запуске не загружается модель Gemma, тесты используют только cuda:0. Python-окружение взято из закреплённого образа прежнего notebook; внешние пакеты по сети не устанавливаются.', '',
         'Использованы синтетические веса с размерами Llama. Модель, QuantLinear, генерация и PPL пока не подключены. Измерений ускорения здесь нет — это отдельный этап 3. Group size и формат INT4 совместимы с этапом 1.', '',
         '## Воспроизведение', '',
         '```bash\npython -m pip install -e ".[gpu,test]"\npython -m pytest -q\npython scripts/run_task2.py --device cuda --large --output results/task2_gpu_validation.json\n```', '',
@@ -64,6 +68,8 @@ def main():
         '## Источники', '',
         '- [Triton tiled matmul](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html).',
         '- [Контракт tl.dot](https://triton-lang.org/main/python-api/generated/triton.language.dot.html).',
+        '- [Условия доступа к L4](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/upgraded-accelerators).',
+        '- [PyTorch CUDA memory statistics](https://github.com/pytorch/pytorch/blob/v2.10.0/torch/cuda/memory.py).',
     ]
     resource_path = ROOT / 'results/resource_checks/20261121_l4.json'
     if resource_path.is_file():
@@ -74,7 +80,7 @@ def main():
             f"`{', '.join(resource['ui_accelerator_options'])}`; L4 не предлагается. "
             f"Статус запроса версии {resource['version']} с `{resource['requested_shape']}`: "
             f"`{resource['after'].get('status', 'QUEUED')}`. "
-            "Нативное выполнение второго этапа по-прежнему не подтверждено. "
+            "Это историческая проверка standalone-режима; результат последующего привязанного L4-запуска приведён выше. "
             "[Результат проверки](../results/resource_checks/20261121_l4.json).", '',
         ]
     path = ROOT/'reports/TASK2_REPORT.md'

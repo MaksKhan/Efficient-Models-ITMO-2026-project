@@ -1,0 +1,44 @@
+[{"stream_name":"stdout","time":7.844036075,"data":"GPU: NVIDIA L4 CC: (8, 9)\n"}
+,{"stream_name":"stdout","time":7.973631594,"data":"HARDWARE: {\"gpu_names\": [\"NVIDIA L4\", \"NVIDIA L4\", \"NVIDIA L4\", \"NVIDIA L4\"], \"compute_capability\": [8, 9], \"torch\": \"2.10.0+cu128\", \"triton\": \"3.6.0\", \"python\": \"3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]\", \"pytest\": \"8.4.2\"}\n"}
+,{"stream_name":"stdout","time":23.948577434,"data":".........................................................                [100%]\n"}
+,{"stream_name":"stdout","time":23.948611562,"data":"------------- generated xml file: /kaggle/working/task2_pytest.xml -------------\n"}
+,{"stream_name":"stdout","time":23.948614773,"data":"57 passed in 14.22s\n"}
+,{"stream_name":"stdout","time":29.903404029,"data":"PASS small_0_m1 X=[1, 1] W=[1, 1] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.921727888,"data":"PASS small_1_m1 X=[1, 129] W=[17, 129] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.932067579,"data":"PASS small_2_m3 X=[3, 33] W=[7, 33] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.954954098,"data":"PASS small_3_m17 X=[17, 127] W=[65, 127] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.960973296,"data":"PASS small_4_m33 X=[33, 128] W=[63, 128] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.967490336,"data":"PASS small_5_m65 X=[65, 257] W=[67, 257] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.973312065000002,"data":"PASS small_6_m5 X=[5, 1153] W=[13, 1153] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.978746755,"data":"PASS small_7_m4 X=[4, 67] W=[9, 67] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.985394772,"data":"PASS small_8_m4 X=[4, 513] W=[9, 513] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":29.99106331,"data":"PASS small_9_m4 X=[4, 1153] W=[9, 1153] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":30.519753707,"data":"PASS llama_q_o_proj_m1 X=[1, 2048] W=[2048, 2048] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":30.873900048,"data":"PASS llama_q_o_proj_m128 X=[128, 2048] W=[2048, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":31.233037183,"data":"PASS llama_q_o_proj_m512 X=[512, 2048] W=[2048, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":31.610947558,"data":"PASS llama_q_o_proj_m2048 X=[2048, 2048] W=[2048, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":31.949017403,"data":"PASS llama_k_v_proj_m1 X=[1, 2048] W=[512, 2048] backend=tensorcore max_abs=0\n"}
+,{"stream_name":"stdout","time":32.315905325,"data":"PASS llama_k_v_proj_m128 X=[128, 2048] W=[512, 2048] backend=tensorcore max_abs=0.0078125\n"}
+,{"stream_name":"stdout","time":32.685921829,"data":"PASS llama_k_v_proj_m512 X=[512, 2048] W=[512, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":33.065308678,"data":"PASS llama_k_v_proj_m2048 X=[2048, 2048] W=[512, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":33.392508647,"data":"PASS llama_gate_up_proj_m1 X=[1, 2048] W=[8192, 2048] backend=tensorcore max_abs=0.00390625\n"}
+,{"stream_name":"stdout","time":33.750337833,"data":"PASS llama_gate_up_proj_m128 X=[128, 2048] W=[8192, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":34.17687108,"data":"PASS llama_gate_up_proj_m512 X=[512, 2048] W=[8192, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":34.64969677,"data":"PASS llama_gate_up_proj_m2048 X=[2048, 2048] W=[8192, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":34.659921568,"data":"PASS llama_down_proj_m1 X=[1, 8192] W=[2048, 8192] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":35.046117545,"data":"PASS llama_down_proj_m128 X=[128, 8192] W=[2048, 8192] backend=tensorcore max_abs=0.03125\n"}
+,{"stream_name":"stdout","time":35.426164317,"data":"PASS llama_down_proj_m512 X=[512, 8192] W=[2048, 8192] backend=tensorcore max_abs=0.03125\n"}
+,{"stream_name":"stdout","time":35.841768029,"data":"PASS llama_down_proj_m2048 X=[2048, 8192] W=[2048, 8192] backend=tensorcore max_abs=0.03125\n"}
+,{"stream_name":"stdout","time":36.265621182,"data":"PASS llama_lm_head_m1 X=[1, 2048] W=[128256, 2048] backend=tensorcore max_abs=0.0078125\n"}
+,{"stream_name":"stdout","time":36.765322181,"data":"PASS llama_lm_head_m128 X=[128, 2048] W=[128256, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":37.37812217,"data":"PASS llama_lm_head_m512 X=[512, 2048] W=[128256, 2048] backend=tensorcore max_abs=0.015625\n"}
+,{"stream_name":"stdout","time":38.481917239,"data":"PASS llama_lm_head_m2048 X=[2048, 2048] W=[128256, 2048] backend=tensorcore max_abs=0.03125\n"}
+,{"stream_name":"stdout","time":38.483099646,"data":"Report: /kaggle/working/task2_gpu_validation.json\n"}
+,{"stream_name":"stdout","time":38.995959604,"data":"TASK2_GPU_VALIDATION_COMPLETE\n"}
+,{"stream_name":"stderr","time":41.55769675,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41.557725488,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41.797399047,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41.797422138,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":42.458266743,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":43.663820027,"data":"[NbConvertApp] Writing 305015 bytes to __results__.html\n"}
+]
