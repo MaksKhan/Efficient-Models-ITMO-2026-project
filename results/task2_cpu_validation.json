@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-21T00:09:48.972779+00:00",
+  "seed": 20261121,
+  "environment": {
+    "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 08:22:19) [Clang 14.0.6 ]",
+    "platform": "macOS-14.6-arm64-arm-64bit",
+    "torch": "2.9.0",
+    "cuda_runtime": null,
+    "device": "cpu",
+    "cuda_available": false,
+    "triton": null
+  },
+  "source": {
+    "sha256": "057eeb20908ba4e70a163e49efd4b06ee546086fb3a6f2a15e011041eb054c79",
+    "files": {
+      "src/llm_int4/__init__.py": "6461f306bdbd1740e2886b7203da0000e5374611caec5f9248efb691beb8873d",
+      "src/llm_int4/format.py": "7d9f15abf304257a9b726c99c1c181eb661a1c34b72aca5c8468f6fda71ebf0b",
+      "src/llm_int4/kernels.py": "8b83791266736072ded2206d724b7a9bf2737ff05ea724a0efe27472f42b1597",
+      "src/llm_int4/matmul.py": "a4d74429641faa5007d0a00e0d0c7380138791b3eb37e4689d438d071246c3f0",
+      "src/llm_int4/matmul_kernel.py": "6621851648c005324ae125f02bd591f4a7d93661fc9b065ff05d73d8575d26b8",
+      "src/llm_int4/quantize.py": "be443f694f6096b7423d50af5b38d36437af38ddcb658178a69456d8c5ea3b9f",
+      "src/llm_int4/reference.py": "fd8da8f3129a65b0aa3ed2035fa8ce3b0626105f5e9a186d994d47763dc049e3",
+      "tests/test_gpu.py": "a972cc17b27e84e84c025d32146010713102fcb073953d5743d3035339e7c4e7",
+      "tests/test_matmul.py": "743b7ad3f0316ec0cc7d15ba83698f3c51803d08a645831b05edcbffac4c0052",
+      "tests/test_matmul_gpu.py": "5979c9cbefefd74706227b75bb931b59a096824fe578a77b2f220dde945653a3",
+      "tests/test_reference.py": "98d23f6180cfd122d057c1d9fee5aef948b42054a9cc75ed102c39d575aaec1e",
+      "scripts/run_task1.py": "f9c129fed15151159690dc9aaa6222f57d766811f1ecc5ddce40fb7d693d333e",
+      "scripts/run_task2.py": "55043548f535375baf9710ea95b39ae81073ec895f197e74dd07b28180ec540d",
+      "pyproject.toml": "c372a38ee10317a4e20c1bb69a0b62a07fa3be0c135baa6d70b45bbd89bfeae8"
+    }
+  },
+  "backend": "pytorch_reference_only",
+  "native_bf16_tensorcore_executed": false,
+  "contract": "BF16 X @ BF16(dequantize(INT4 W)).T, FP32 accumulator, BF16 output",
+  "scope": "task 2 correctness; synthetic weights; no speedup benchmark or model inference",
+  "tolerance": {
+    "atol": 0.002,
+    "rtol": 0.01
+  },
+  "tf32_enabled": false,
+  "cases": [
+    {
+      "name": "small_0_m1",
+      "x_shape": [
+        1,
+        1
+      ],
+      "w_shape": [
+        1,
+        1
+      ],
+      "x_stride": [
+        1,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.0,
+      "output_bytes": 2,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_1_m1",
+      "x_shape": [
+        1,
+        129
+      ],
+      "w_shape": [
+        17,
+        129
+      ],
+      "x_stride": [
+        129,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11053822480560899,
+      "output_bytes": 34,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_2_m3",
+      "x_shape": [
+        3,
+        33
+      ],
+      "w_shape": [
+        7,
+        33
+      ],
+      "x_stride": [
+        33,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.0900404592205715,
+      "output_bytes": 42,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_3_m17",
+      "x_shape": [
+        17,
+        127
+      ],
+      "w_shape": [
+        65,
+        127
+      ],
+      "x_stride": [
+        127,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.1171102540299153,
+      "output_bytes": 2210,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_4_m33",
+      "x_shape": [
+        33,
+        128
+      ],
+      "w_shape": [
+        63,
+        128
+      ],
+      "x_stride": [
+        128,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11271912867559224,
+      "output_bytes": 4158,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_5_m65",
+      "x_shape": [
+        65,
+        257
+      ],
+      "w_shape": [
+        67,
+        257
+      ],
+      "x_stride": [
+        257,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.11656578643046339,
+      "output_bytes": 8710,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_6_m5",
+      "x_shape": [
+        5,
+        1153
+      ],
+      "w_shape": [
+        13,
+        1153
+      ],
+      "x_stride": [
+        1153,
+        1
+      ],
+      "group_size": 128,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.1094253581782749,
+      "output_bytes": 130,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_7_m4",
+      "x_shape": [
+        4,
+        67
+      ],
+      "w_shape": [
+        9,
+        67
+      ],
+      "x_stride": [
+        67,
+        1
+      ],
+      "group_size": 2,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.029859315705005347,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_8_m4",
+      "x_shape": [
+        4,
+        513
+      ],
+      "w_shape": [
+        9,
+        513
+      ],
+      "x_stride": [
+        513,
+        1
+      ],
+      "group_size": 256,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.18338439212019306,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    },
+    {
+      "name": "small_9_m4",
+      "x_shape": [
+        4,
+        1153
+      ],
+      "w_shape": [
+        9,
+        1153
+      ],
+      "x_stride": [
+        1153,
+        1
+      ],
+      "group_size": 1024,
+      "backend": "pytorch_reference_only",
+      "triton_executed": false,
+      "output_dtype": "bfloat16",
+      "kernel_max_abs_error": 0.0,
+      "kernel_mae": 0.0,
+      "kernel_rmse": 0.0,
+      "kernel_relative_frobenius_error": 0.0,
+      "quantization_relative_frobenius_error": 0.143048856607607,
+      "output_bytes": 72,
+      "kernel_peak_extra_allocated_bytes": null,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "case_count": 10
+}

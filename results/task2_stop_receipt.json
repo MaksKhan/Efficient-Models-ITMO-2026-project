@@ -1,0 +1,15 @@
+{
+  "notebook": "makskhan/llm-int4-project-task2-validation",
+  "version": 5,
+  "session_id": 371989022,
+  "before": {
+    "status": "RUNNING"
+  },
+  "reason": "Stop T4 compatibility validation while waiting for a native BF16 GPU",
+  "created_utc": "2026-11-21T00:08:46.156518+00:00",
+  "cancel_response": {},
+  "after": {
+    "status": "CANCEL_ACKNOWLEDGED"
+  },
+  "last_checked_utc": "2026-11-21T00:10:04.459445+00:00"
+}

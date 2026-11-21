@@ -7,7 +7,7 @@
 | Этап | Что требуется | Статус |
 |---|---|---|
 | 1 | FP16 → INT4, упаковка в INT8/INT32 | Готово: Kaggle T4, 37 тестов и 23 проверочные матрицы прошли |
-| 2 | Умножение BF16-активаций на INT4-веса | Не реализовано |
+| 2 | Умножение BF16-активаций на INT4-веса | Код готов; нативная GPU-проверка ожидает sm80+ |
 | 3 | Сравнение с BF16 matmul, 128/512/2048 токенов | Не реализовано |
 | 4 | `QuantLinear` и замена всех Linear в Llama | Не реализовано |
 | 5 | Скорость модели и perplexity на WikiText-2 | Не реализовано |
@@ -51,6 +51,33 @@ W_restored = dequantize_reference(Q, dtype=torch.bfloat16)
 - Для нечётной ширины и неполных групп есть дополнительное выравнивание.
 
 Это размер сохраняемых тензоров, а не обещание четырёхкратного уменьшения всей VRAM: вход W, временные данные, Python-метаданные и CUDA allocator считаются отдельно. Для пяти размеров весов Llama ширина кратна 128.
+
+## Второй этап: BF16 × INT4
+
+```python
+from llm_int4 import matmul
+
+X = torch.randn((128, 2048), dtype=torch.bfloat16, device="cuda")
+Y = matmul(X, Q)  # [128, 512], BF16
+```
+
+Кернель восстанавливает блоки INT4-весов внутри вычисления, округляет их в BF16, накапливает произведение в FP32 и возвращает BF16. Отдельная полная матрица восстановленных весов не выделяется. Поддерживаются M=1, произвольные хвосты M/N/K, размеры групп формата первого этапа и неконтинуальные X.
+
+Кернель требует GPU sm80+ с нативными BF16 Tensor Cores, например L4. На T4 он выдаёт ошибку о неподдерживаемом GPU. Формат BF16 сохраняется согласно заданию.
+
+```bash
+python -m pytest -q
+python scripts/run_task2.py --device cpu --output results/task2_cpu_validation.json
+python scripts/run_task2.py --device cuda --large --output results/task2_gpu_validation.json
+python scripts/build_kaggle_task2.py
+kaggle kernels push -p kaggle/task2
+kaggle kernels output makskhan/llm-int4-project-task2-validation -p results/kaggle_task2
+python scripts/write_task2_report.py
+```
+
+`--large` проверяет все пять размеров W при M=1/128/512/2048. Ошибка кернеля относительно деквантизованных весов и ошибка квантизации относительно исходных весов учитываются отдельно.
+
+Мини-отчёт второго этапа: [reports/TASK2_REPORT.md](reports/TASK2_REPORT.md). Сравнение скорости с BF16 matmul относится к этапу 3.
 
 ## Локальная проверка на CPU
 
@@ -102,8 +129,11 @@ python scripts/write_task1_report.py
 | `src/llm_int4/reference.py` | Независимые от Triton операции PyTorch |
 | `src/llm_int4/kernels.py` | Собственный Triton-кернель |
 | `src/llm_int4/quantize.py` | CUDA API и проверка аргументов |
+| `src/llm_int4/matmul.py` | BF16 × INT4 API и эталон |
+| `src/llm_int4/matmul_kernel.py` | Распаковка и матричное умножение внутри тайлов |
 | `tests/` | Известные байты, округление, края, память, GPU-сравнение |
-| `scripts/run_task1.py` | Проверки и метрики, JSON-артефакт |
+| `scripts/run_task1.py` | Проверки первого этапа, JSON-артефакт |
+| `scripts/run_task2.py` | Проверки второго этапа, JSON-артефакт |
 | `scripts/build_kaggle.py` | Воспроизводимая упаковка исходников для Kaggle |
 | `scripts/write_task1_report.py` | Мини-отчёт из фактических результатов |
 | `kaggle/task1/` | Подготовленный standalone запуск и метаданные |
