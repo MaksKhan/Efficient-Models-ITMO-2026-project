@@ -14,7 +14,7 @@ logits на 128 токенах и все токены генерации. Про
 ## Путь от исходных весов к выходу
 
 1. Загружается BF16-checkpoint по фиксированному revision
-   `5a8abab4a5d6f164389b1079fb721cfab8d7126c`; attention — PyTorch SDPA.
+   `5a8abab4a5d6f164389b1079fb721cfab8d7126c`. Для attention используется PyTorch SDPA.
 2. Для каждого Linear его BF16-веса явно переводятся в FP16. Проверяется,
    что перевод не дал NaN/Inf. Это входной контракт кернеля этапа 1.
 3. Собственный Triton-квантизатор создаёт INT8-packed и FP16-scales.
@@ -31,7 +31,7 @@ logits на 128 токенах и все токены генерации. Про
 ```python
 from llm_int4.linear import replace_linears, save_quantized, load_quantized
 
-# model уже загружена в BF16 на CUDA; tuning — JSON этапа 3.
+# model загружена на GPU в BF16, tuning содержит результаты этапа 3.
 replaced = replace_linears(model, tuning=tuning)
 save_quantized(model, 'quantized_model', replaced,
                original_tied_embeddings=True)
@@ -51,7 +51,7 @@ restored = load_quantized('quantized_model', device='cuda')
 Поэтому нельзя считать всю модель как «число параметров × полбайта».
 
 `model_storage` считает уникальные storage тензоров state_dict: общая таблица
-в baseline считается один раз; packed-веса, масштабы и нормы — в INT4.
+в baseline считается один раз. У INT4-модели учитываются также упакованные веса и их масштабы.
 Активации, KV-кеш, nonpersistent RoPE-буферы и allocator сюда не входят.
 
 | Модель | Уникальное хранение весов и persistent buffers, байт |
@@ -88,7 +88,7 @@ restored = load_quantized('quantized_model', device='cuda')
 ошибка первого блока **0.080716**,
 финальных logits последних 8 позиций **0.331861**.
 Эти две последние величины включают потери квантизации, а не только погрешность кернеля.
-Полное измерение качества — [этап 5](TASK5_REPORT.md).
+Качество на полном корпусе измерено на [этапе 5](TASK5_REPORT.md).
 
 Конвертация всех слоёв заняла **1.543 с** в этом запуске.
 Время включает первый запуск/компиляцию квантизатора на этих формах,
@@ -128,7 +128,7 @@ restored = load_quantized('quantized_model', device='cuda')
 в каталоге `quantized_model/`. В Git находятся код, метаданные, SHA256 и результаты;
 гигабайты весов в репозиторий не добавлялись. Копия smoke-checkpoint удалена
 после проверки, чтобы не хранить второй большой файл.
-Статус финальной сессии — [COMPLETE](../results/kaggle_task45/run_status.json).
+Финальная сессия получила статус [COMPLETE](../results/kaggle_task45/run_status.json).
 Наличие всех восьми файлов и их размеры в удалённом storage подтверждены
 [отдельной проверкой](../results/kaggle_task45/checkpoint_receipt.json)
 без скачивания гигабайтного checkpoint на локальный компьютер.

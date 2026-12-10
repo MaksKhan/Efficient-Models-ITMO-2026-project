@@ -1,9 +1,4 @@
-"""Quantized Linear and explicit checkpoint format for inference.
-
-Packed weights/scales are buffers, not trainable parameters. A custom loader is
-required: vanilla HF save_pretrained cannot reconstruct arbitrary QuantLinear
-modules from their state_dict keys.
-"""
+"""Quantized linear layers and checkpoint I/O."""
 
 import json
 from pathlib import Path
@@ -17,7 +12,7 @@ from .quantize import quantize
 
 
 class QuantLinear(nn.Module):
-    """BF16 [..., K] -> BF16 [..., N], with the stage-1 packed INT4 format."""
+    """Linear layer with BF16 activations and packed INT4 weights."""
 
     def __init__(
         self,
@@ -62,8 +57,6 @@ class QuantLinear(nn.Module):
     @classmethod
     @torch.no_grad()
     def from_linear(cls, layer, group_size=128, *, quantizer=quantize, configs=None):
-        # Checkpoint weights are BF16. Stage 1 deliberately accepts FP16, so the
-        # conversion is explicit and applied one layer at a time.
         fp16 = layer.weight.detach().to(torch.float16)
         if not torch.isfinite(fp16).all():
             raise ValueError("weight conversion to FP16 produced nonfinite values")
@@ -104,11 +97,7 @@ class QuantLinear(nn.Module):
 
 
 def replace_linears(model, *, group_size=128, quantizer=quantize, tuning=None):
-    """Replace every Linear, including lm_head; keep the BF16 embedding table.
-
-    The old tied lm_head weight remains alive through embed_tokens, while the
-    new head owns a separate packed copy. Disable HF retying after replacement.
-    """
+    """Quantize every Linear, including lm_head. Tied embeddings keep their BF16 table."""
     rows = (tuning or {}).get("cases", [])
     replaced = []
     for name, layer in list(model.named_modules()):
@@ -141,12 +130,7 @@ def replace_linears(model, *, group_size=128, quantizer=quantize, tuning=None):
 
 
 def model_storage(model):
-    """Unique tensor storage: avoid counting tied embedding/head twice.
-
-    State_dict contains parameters and persistent buffers (packed weights,
-    scales). RoPE caches and other nonpersistent runtime buffers are excluded.
-    CUDA allocator reserved memory and activations are separate measurements.
-    """
+    """Count distinct storages in state_dict, including persistent buffers."""
     seen = set()
     total = 0
     by_dtype = {}
@@ -183,7 +167,6 @@ def save_quantized(model, folder, replaced, *, original_tied_embeddings):
         linears=replaced,
     )
     (folder / "quantization.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    # CPU tensors make the checkpoint independent of the CUDA device index.
     torch.save(
         {k: v.detach().cpu() for k, v in model.state_dict().items()},
         folder / "quantized_state.pt",
@@ -199,8 +182,7 @@ def load_quantized(folder, *, device="cuda"):
         raise ValueError("unsupported checkpoint format")
     config = AutoConfig.from_pretrained(folder, local_files_only=True)
     config.tie_word_embeddings = False
-    # CPU BF16 construction also initializes nonpersistent RoPE buffers. A meta
-    # template + assign=True alone could leave such buffers stranded on meta.
+    # Construct on CPU so the nonpersistent RoPE buffers are initialized.
     model = AutoModelForCausalLM.from_config(
         config, torch_dtype=torch.bfloat16, attn_implementation="sdpa"
     )
@@ -227,6 +209,5 @@ def load_quantized(folder, *, device="cuda"):
         model.generation_config = GenerationConfig.from_pretrained(
             folder, local_files_only=True
         )
-    # Move device only. Casting the entire quantized module to another floating
-    # dtype would also cast the FP16 scale buffers and change the format.
+    # Keep scale buffers in FP16 when moving to the target device.
     return model.to(device=device).eval()

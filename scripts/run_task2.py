@@ -2,7 +2,6 @@
 
 import argparse
 import datetime as dt
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -12,15 +11,9 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from llm_int4 import dequantize_reference, matmul, quantize, quantize_reference
+from llm_int4.experiments import source_manifest
 from llm_int4.matmul import matmul_backend
 from run_task1 import LLAMA_SHAPES, environment
-
-
-def source_manifest():
-    paths = sorted((ROOT / "src").rglob("*.py")) + sorted((ROOT / "tests").glob("*.py"))
-    paths += [ROOT / "scripts/run_task1.py", ROOT / "scripts/run_task2.py", ROOT / "pyproject.toml"]
-    files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-    return {"sha256": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), "files": files}
 
 
 @torch.no_grad()
@@ -100,7 +93,7 @@ def main():
     torch.manual_seed(args.seed)
     report = {
         'schema_version': 1, 'created_at_utc': dt.datetime.now(dt.timezone.utc).isoformat(),
-        'seed': args.seed, 'environment': environment(device), 'source': source_manifest(),
+        'seed': args.seed, 'environment': environment(device), 'source': source_manifest(ROOT, scripts=("run_task1.py", "run_task2.py")),
         'backend': selected, 'native_bf16_tensorcore_executed': selected == 'tensorcore',
         'contract': 'BF16 X @ BF16(dequantize(INT4 W)).T, FP32 accumulator, BF16 output',
         'scope': 'task 2 correctness; synthetic weights; no speedup benchmark or model inference',

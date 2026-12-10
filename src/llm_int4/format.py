@@ -1,4 +1,4 @@
-"""Storage contract shared by the quantizer and future INT4 matmul."""
+"""Packed INT4 weights and per-group scales."""
 
 from dataclasses import dataclass
 

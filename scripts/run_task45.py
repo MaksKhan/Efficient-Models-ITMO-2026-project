@@ -1,9 +1,4 @@
-"""Real Llama integration, checkpoint roundtrip, speed and WikiText-2 PPL.
-
-Run smoke first. The evaluate mode changes corpus length and timing repetitions,
-not the model or evaluation protocol. All assets must already be local: offline
-GPU jobs never download weights or install packages from the network.
-"""
+"""Quantize Llama and measure speed, memory and WikiText-2 perplexity."""
 
 import argparse
 import datetime as dt
@@ -26,7 +21,6 @@ from llm_int4.evaluation import perplexity
 from llm_int4.experiments import cuda_timing, source_manifest, write_json
 from llm_int4.format import PackedInt4
 from llm_int4.linear import (
-    QuantLinear,
     load_quantized,
     model_storage,
     replace_linears,
@@ -53,8 +47,6 @@ def errors(actual, reference):
 
 
 def load_dense(assets):
-    # No device_map/accelerate dependency. There is enough CPU memory for the
-    # 1B BF16 checkpoint; only the completed model is transferred to one L4.
     return (
         AutoModelForCausalLM.from_pretrained(
             assets / "model",
@@ -79,7 +71,6 @@ def probe(model, ids):
     handle = model.model.layers[0].register_forward_hook(hook)
     try:
         logits = model(input_ids=ids, use_cache=False).logits
-        # A small slice is sufficient for bit-exact checkpoint verification.
         capture["last_logits"] = logits[:, -8:, :].detach().cpu()
         capture["finite"] = bool(torch.isfinite(logits).all())
     finally:
@@ -89,12 +80,7 @@ def probe(model, ids):
 
 @torch.inference_mode()
 def speed(model, tokens, prompt, tokenizer, *, smoke):
-    """Full forward includes lm_head for every position; generation includes prefill.
-
-    Every output is consumed/synchronized inside cuda_timing. Model loading,
-    quantization, tokenization and compilation are outside the measured region.
-    Fixed generation length prevents EOS differences from changing the workload.
-    """
+    """Time full-logit forward and fixed-length greedy generation including prefill."""
     forward = []
     for length in (128, 512, 2048):
         ids = tokens[:, :length].to("cuda")
@@ -147,7 +133,6 @@ def speed(model, tokens, prompt, tokenizer, *, smoke):
 
 
 def score(model, tokens, path):
-    """Write a recoverable text/JSON progress record every ten windows."""
     progress_rows = []
 
     def update(row):
@@ -182,13 +167,12 @@ def main():
     smoke = args.mode == "smoke"
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)
-    assert torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
+    if not torch.cuda.is_available() or torch.cuda.get_device_capability()[0] < 8:
+        parser.error("BF16 evaluation requires an NVIDIA GPU with compute capability 8.0 or later")
     torch.manual_seed(20261121)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     manifest = json.loads((args.assets / "asset_manifest.json").read_text())
-    # Hash inputs before using them; matching filenames alone do not establish
-    # that two runs scored the same model revision, corpus or token sequence.
     for name, info in manifest["files"].items():
         if name.startswith("model/") or name.startswith("wikitext2_"):
             assert digest(args.assets / name) == info["sha256"], name
@@ -199,8 +183,6 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(
         args.assets / "model", local_files_only=True
     )
-    # This text is only a deterministic throughput/integration example. PPL
-    # uses the unformatted corpus, never this prompt or a chat template.
     prompt_text = "The capital of France is"
     prompt = tokenizer(prompt_text, return_tensors="pt")["input_ids"].to("cuda")
     tuning_path = next(Path("/kaggle/input").rglob("task3_benchmark.json"))
@@ -226,7 +208,6 @@ def main():
 
     print("LOAD_BASELINE", flush=True)
     model = load_dense(args.assets)
-    assert sum(isinstance(m, torch.nn.Linear) for m in model.modules()) == 113
     tied = model.lm_head.weight.data_ptr() == model.model.embed_tokens.weight.data_ptr()
     assert tied
     baseline_storage = model_storage(model)
@@ -237,8 +218,7 @@ def main():
         storage=baseline_storage, speed=baseline_speed, ppl=baseline_ppl
     )
     write_json(out / "task5_evaluation.json", report)
-    # Sequential models prevent one method's weights occupying GPU memory while
-    # timing the other. Reload the exact checkpoint for the quantization pass.
+    # Free the BF16 weights before measuring the quantized model.
     del model
     gc.collect()
     torch.cuda.empty_cache()
@@ -251,14 +231,12 @@ def main():
     torch.cuda.synchronize()
     conversion_seconds = time.perf_counter() - started
     assert len(replaced) == 113
-    assert sum(isinstance(m, QuantLinear) for m in model.modules()) == 113
     assert not any(isinstance(m, torch.nn.Linear) for m in model.modules())
     assert model.model.embed_tokens.weight.dtype == torch.bfloat16
     quant_storage = model_storage(model)
     quant_probe = probe(model, tokens[:, :128].to("cuda"))
     assert quant_probe["finite"] and baseline_probe["finite"]
-    # A real q_proj layer is compared to the same rounded dequantized weights.
-    # This isolates kernel/integration error from the intended quantization loss.
+    # Compare with the same rounded weights to isolate the matmul error.
     layer = model.model.layers[0].self_attn.q_proj
     x = torch.randn((1, 128, layer.in_features), device="cuda", dtype=torch.bfloat16)
     q = PackedInt4(
@@ -303,8 +281,6 @@ def main():
     checkpoint = out.parent / "quantized_model"
     save_quantized(model, checkpoint, replaced, original_tied_embeddings=tied)
     tokenizer.save_pretrained(checkpoint)
-    # Release the first instance before reconstruction; a loader cannot rely on
-    # any in-memory Python attributes of the original QuantLinear modules.
     del model
     gc.collect()
     torch.cuda.empty_cache()
@@ -326,8 +302,6 @@ def main():
     integration["generation_roundtrip_bit_exact"] = True
     integration["passed"] = True
     write_json(out / "task4_integration.json", integration)
-    # Repeat generation after reloading a checkpoint in a fresh model instance.
-    # probe already establishes full decoder/head restoration on 128 tokens.
     quant_ppl = score(model, tokens, out / "quantized_ppl.json")
     report["quantized"] = dict(storage=quant_storage, speed=quant_speed, ppl=quant_ppl)
     report["comparison"] = dict(
@@ -344,7 +318,6 @@ def main():
     report["passed"] = True
     write_json(out / "task5_evaluation.json", report)
     if smoke:
-        # Retain just the final evaluation checkpoint, not a second 1.16GB copy.
         shutil.rmtree(checkpoint)
     print("TASK45_COMPLETE", json.dumps(report["comparison"]), flush=True)
 

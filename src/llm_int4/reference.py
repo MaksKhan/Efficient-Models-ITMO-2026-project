@@ -1,4 +1,4 @@
-"""Readable PyTorch oracle; usable on CPU without importing Triton."""
+"""PyTorch reference for INT4 packing and reconstruction."""
 
 import torch
 import torch.nn.functional as F
@@ -43,7 +43,7 @@ def unpack_int4(weight: PackedInt4) -> torch.Tensor:
 
 @torch.no_grad()
 def dequantize_reference(weight: PackedInt4, dtype: torch.dtype = torch.float32) -> torch.Tensor:
-    """Full matrix reconstruction for checks only, not the future fast matmul."""
+    """Reconstruct a dense weight matrix for comparison with the Triton kernel."""
     if dtype not in (torch.float16, torch.bfloat16, torch.float32, torch.float64):
         raise TypeError("dequantization dtype must be floating point")
     q = unpack_int4(weight).float()

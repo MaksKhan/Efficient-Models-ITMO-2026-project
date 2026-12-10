@@ -9,10 +9,13 @@ import time
 import torch
 
 
-def source_manifest(root):
+def source_manifest(root, *, scripts=None):
     root = Path(root)
     paths = sorted((root / "src").rglob("*.py")) + sorted((root / "tests").glob("*.py"))
-    paths += sorted(p for p in (root / "scripts").glob("run_*.py"))
+    if scripts is None:
+        paths += sorted((root / "scripts").glob("run_*.py"))
+    else:
+        paths += [root / "scripts" / name for name in scripts]
     paths += [root / "pyproject.toml"]
     files = {
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -33,12 +36,7 @@ def write_json(path, value):
 
 
 def cuda_timing(fn, *, warmup=5, repeats=30):
-    """One result per iteration, CUDA events + synchronized wall time.
-
-    Warmup excludes compilation and first-use library setup. Each sample waits
-    for completion; both methods include output allocation and Python dispatch.
-    Report the median and spread rather than the fastest observed sample.
-    """
+    """Measure CUDA event time and synchronized wall time after warmup."""
     for _ in range(warmup):
         out = fn()
         del out

@@ -44,7 +44,7 @@ M = 128, 512, 2048. Все шесть конфигураций кернеля в
 численную проверку. Перед бенчмарком прошли **57 тестов, без пропусков**.
 
 Ускорения на этих размерах не получилось: отношение времени BF16 к INT4
-составило **{min(x['speedup'] for x in r['cases']):.3f}–{max(x['speedup'] for x in r['cases']):.3f}×**.
+составило **{min(x['speedup'] for x in r['cases']):.3f}-{max(x['speedup'] for x in r['cases']):.3f}×**.
 Значение меньше единицы означает замедление INT4. Экономия хранения весов
 при этом сохраняется: 4× для payload и 3,8788× с масштабами.
 
@@ -54,7 +54,7 @@ M = 128, 512, 2048. Все шесть конфигураций кернеля в
   карты, но все вычисления идут только на `cuda:0`; распределённого расчёта нет.
 - Python 3.12.13, PyTorch 2.10.0+cu128, CUDA runtime 12.8, Triton 3.6.0.
 - Веса синтетические: `randn(N,K) * 0.02 → FP16`. Здесь нужны **формы**
-  реальных слоёв; загрузка весов модели относится к этапам 4–5.
+  реальных слоёв; загрузка весов модели относится к этапам 4-5.
 - X имеет BF16, выход BF16. В нашем кернеле накопление FP32; для baseline
   выключены TF32 и BF16 reduced-precision reduction. Seed: `{r['seed']}`.
 - Формат этапа 1: INT4 `[-7,7]`, два веса в INT8, группа 128 вдоль K,
@@ -79,8 +79,8 @@ INT4:     matmul(X_bf16, Q) → decode/scale только внутри тайл�
 Максимальная относительная норма ошибки реализации по 15 случаям:
 **{max(x['kernel_relative_frobenius'] for x in r['cases']):.8f}**;
 максимальная абсолютная ошибка: **{max(x['kernel_max_abs'] for x in r['cases']):.6f}**.
-Потери квантизации на этих случайных входах —
-**{min(x['quantization_relative_frobenius'] for x in r['cases']):.4f}–{max(x['quantization_relative_frobenius'] for x in r['cases']):.4f}**
+Потери квантизации на этих случайных входах составили
+**{min(x['quantization_relative_frobenius'] for x in r['cases']):.4f}-{max(x['quantization_relative_frobenius'] for x in r['cases']):.4f}**
 относительной нормы. Это не PPL модели и не оценка её качества.
 
 ## Подбор параметров
@@ -134,7 +134,7 @@ INT4:     matmul(X_bf16, Q) → decode/scale только внутри тайл�
 аппаратного bottleneck**: Nsight-профилирование не проводилось. Размеры
 тайлов и шесть вариантов не исчерпывают пространство оптимизаций.
 Сам вариант `paired` также не гарантирует выигрыш: исходный кернель
-победил на 12 случаях, `paired` — на трёх случаях `lm_head`.
+победил в 12 случаях. Вариант `paired` выиграл во всех трёх замерах `lm_head`.
 
 ## Воспроизведение и доказательства
 
@@ -198,7 +198,7 @@ logits на 128 токенах и все токены генерации. Про
 ## Путь от исходных весов к выходу
 
 1. Загружается BF16-checkpoint по фиксированному revision
-   `{manifest['model_revision']}`; attention — PyTorch SDPA.
+   `{manifest['model_revision']}`. Для attention используется PyTorch SDPA.
 2. Для каждого Linear его BF16-веса явно переводятся в FP16. Проверяется,
    что перевод не дал NaN/Inf. Это входной контракт кернеля этапа 1.
 3. Собственный Triton-квантизатор создаёт INT8-packed и FP16-scales.
@@ -215,7 +215,7 @@ logits на 128 токенах и все токены генерации. Про
 ```python
 from llm_int4.linear import replace_linears, save_quantized, load_quantized
 
-# model уже загружена в BF16 на CUDA; tuning — JSON этапа 3.
+# model загружена на GPU в BF16, tuning содержит результаты этапа 3.
 replaced = replace_linears(model, tuning=tuning)
 save_quantized(model, 'quantized_model', replaced,
                original_tied_embeddings=True)
@@ -235,7 +235,7 @@ restored = load_quantized('quantized_model', device='cuda')
 Поэтому нельзя считать всю модель как «число параметров × полбайта».
 
 `model_storage` считает уникальные storage тензоров state_dict: общая таблица
-в baseline считается один раз; packed-веса, масштабы и нормы — в INT4.
+в baseline считается один раз. У INT4-модели учитываются также упакованные веса и их масштабы.
 Активации, KV-кеш, nonpersistent RoPE-буферы и allocator сюда не входят.
 
 | Модель | Уникальное хранение весов и persistent buffers, байт |
@@ -270,7 +270,7 @@ restored = load_quantized('quantized_model', device='cuda')
 ошибка первого блока **{i['first_block_error']['relative_frobenius']:.6f}**,
 финальных logits последних 8 позиций **{i['final_logits_error']['relative_frobenius']:.6f}**.
 Эти две последние величины включают потери квантизации, а не только погрешность кернеля.
-Полное измерение качества — [этап 5](TASK5_REPORT.md).
+Качество на полном корпусе измерено на [этапе 5](TASK5_REPORT.md).
 
 Конвертация всех слоёв заняла **{i['conversion_seconds']:.3f} с** в этом запуске.
 Время включает первый запуск/компиляцию квантизатора на этих формах,
@@ -303,7 +303,7 @@ restored = load_quantized('quantized_model', device='cuda')
 в каталоге `quantized_model/`. В Git находятся код, метаданные, SHA256 и результаты;
 гигабайты весов в репозиторий не добавлялись. Копия smoke-checkpoint удалена
 после проверки, чтобы не хранить второй большой файл.
-Статус финальной сессии — [COMPLETE](../results/kaggle_task45/run_status.json).
+Финальная сессия получила статус [COMPLETE](../results/kaggle_task45/run_status.json).
 Наличие всех восьми файлов и их размеры в удалённом storage подтверждены
 [отдельной проверкой](../results/kaggle_task45/checkpoint_receipt.json)
 без скачивания гигабайтного checkpoint на локальный компьютер.
@@ -333,7 +333,7 @@ restored = load_quantized('quantized_model', device='cuda')
 
 Одна L4, одна и та же Llama и весь тест WikiText-2; BF16 и INT4 запускаются
 последовательно. INT4-вариант использует только собственные кернели этапов
-1–2, без bitsandbytes, GPTQ, AWQ или runtime Unsloth.
+1-2, без bitsandbytes, GPTQ, AWQ или runtime Unsloth.
 
 | Показатель | BF16 | Наш INT4 |
 |---|---:|---:|

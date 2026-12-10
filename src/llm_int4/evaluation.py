@@ -8,11 +8,7 @@ import torch.nn.functional as F
 
 
 def evaluation_windows(length, window=2048, stride=1024):
-    """Yield (context_begin, context_end, first_new_target), absolute indices.
-
-    Causal prediction needs a preceding token, so token zero is never a target.
-    The overlap provides context, but its targets are not scored twice.
-    """
+    """Yield absolute indices (context_begin, context_end, first_new_target)."""
     if length < 2 or not 0 < stride < window:
         raise ValueError("require length>=2 and 0<stride<window")
     previous_end = 0
@@ -30,12 +26,7 @@ def evaluation_windows(length, window=2048, stride=1024):
 def perplexity(
     model, tokens, *, window=2048, stride=1024, head_chunk=128, progress=None
 ):
-    """Evaluate every target token exactly once; no chat template or KV cache.
-
-    Both models use the same decoder and chunked lm_head protocol. Chunking
-    only the independent vocabulary projection avoids materializing a full
-    [2048,128256] FP32 logits tensor. CE and accumulated NLL use FP32/FP64.
-    """
+    """Score each target once, projecting logits in chunks to limit peak memory."""
     device = next(model.parameters()).device
     length = tokens.shape[-1]
     total_nll = 0.0
@@ -49,8 +40,7 @@ def perplexity(
         hidden = model.model(
             input_ids=ids, use_cache=False, return_dict=True
         ).last_hidden_state
-        # hidden at position t predicts token t+1. Shift before counting, so a
-        # masked overlap does not lose an extra token at each window boundary.
+        # The hidden state just before target_start predicts the first new token.
         local_start = target_start - begin - 1
         selected = hidden[:, local_start : end - begin - 1, :].reshape(
             -1, hidden.shape[-1]

@@ -20,14 +20,14 @@ def main():
     gpu_path = folder/'task2_gpu_validation.json'
     gpu = json.loads(gpu_path.read_text()) if gpu_path.is_file() else None
     lines = [
-        '# Мини-отчёт: задание 2 — BF16 × INT4', '',
+        '# Задание 2. BF16 × INT4', '',
         '## Реализация', '',
         '`Y = matmul(X_bf16, Q)` принимает `[M,K]` и `PackedInt4` с исходной формой `[N,K]`; возвращает BF16 `[M,N]`. Формат первого этапа сохранён: два знаковых INT4 в INT8, FP16 scale на группу из 128 весов строки.', '',
-        'Одна Triton-программа вычисляет тайл выхода: загружает блок X, извлекает нужные тетрады W, расширяет знак, умножает на FP16 scales в FP32 и округляет веса в BF16. Накопление результата — FP32, сохранение — BF16. Маски обрабатывают края M/N/K, strides X передаются явно. Полной восстановленной матрицы и отдельного буфера деквантизации в рабочем кернеле нет.', '',
+        'Одна Triton-программа вычисляет тайл выхода: загружает блок X, извлекает нужные тетрады W, расширяет знак, умножает на FP16 scales в FP32 и округляет веса в BF16. Кернель накапливает результат в FP32 и сохраняет его в BF16. Маски обрабатывают края M/N/K, strides X передаются явно. Полной восстановленной матрицы и отдельного буфера деквантизации в рабочем кернеле нет.', '',
         'Для NVIDIA sm80+ реализован `tl.dot` с BF16 operands и Tensor Cores: BM=16 для M≤16, иначе 32; BN=64, BK=64, 4 warps, 2 stages. Автотюнинг и сравнение скорости относятся к следующему этапу.', '',
         'Рабочий кернель требует sm80+ с нативным BF16. На T4 он выдаёт ошибку о неподдерживаемом GPU. BF16 не заменяется на FP16 или программную эмуляцию.', '',
         '## Метод проверки', '',
-        'Эталон: `BF16(X.float() @ BF16(dequantize(Q)).float().T)`, TF32 отключён. Допуск сравнения кернеля с эталоном: atol=0.002, rtol=0.01. Это численная ошибка вычисления. Отдельно считается относительная ошибка Фробениуса между эталоном на Q и результатом на исходных BF16-весах — ошибка квантизации.', '',
+        'Эталон: `BF16(X.float() @ BF16(dequantize(Q)).float().T)`, TF32 отключён. Допуск сравнения кернеля с эталоном: atol=0.002, rtol=0.01. Это численная ошибка вычисления. Отдельно считается относительная ошибка Фробениуса между эталоном на Q и результатом на исходных BF16-весах. Эта разница характеризует ошибку квантизации.', '',
         'Подготовлены pytest-тесты на аналитически известный результат, M=1, нечётные размеры и хвосты, group_size=2/128/256/1024, входы со strides, нулевые веса и BF16-активации вне диапазона FP16. Проверяются Q от PyTorch и от Triton-квантизатора.', '',
         'После прогрева сравнивается дополнительная requested-память при вызове с размером выхода (допуск 4096 байт). Allocated-память сохраняется отдельно: caching allocator может выдать блок крупнее запрошенного тензора. Это проверка рабочего кернеля; эталон восстанавливает полные веса и измеряется отдельно.', '',
         '## Локальная проверка', '',
@@ -50,7 +50,7 @@ def main():
         ]
         for name in ['q_o_proj', 'k_v_proj', 'gate_up_proj', 'down_proj', 'lm_head']:
             cases = [c for c in gpu['cases'] if c['name'].startswith('llama_'+name+'_')]
-            lines.append(f"| {cases[0]['w_shape']} | {', '.join(str(c['x_shape'][0]) for c in cases)} | {max(c['kernel_max_abs_error'] for c in cases):.7g} | {max(c['kernel_relative_frobenius_error'] for c in cases):.7g} | {min(c['quantization_relative_frobenius_error'] for c in cases):.5f}–{max(c['quantization_relative_frobenius_error'] for c in cases):.5f} |")
+            lines.append(f"| {cases[0]['w_shape']} | {', '.join(str(c['x_shape'][0]) for c in cases)} | {max(c['kernel_max_abs_error'] for c in cases):.7g} | {max(c['kernel_relative_frobenius_error'] for c in cases):.7g} | {min(c['quantization_relative_frobenius_error'] for c in cases):.5f}-{max(c['quantization_relative_frobenius_error'] for c in cases):.5f} |")
         extras = [c['kernel_peak_extra_requested_bytes'] - c['output_bytes'] for c in gpu['cases']]
         rounding = [c['kernel_peak_extra_allocated_bytes'] - c['kernel_peak_extra_requested_bytes'] for c in gpu['cases']]
         lines += ['', f"Максимальный requested-расход сверх размера выхода: {max(extras)} байт (порог 4096). "
@@ -60,8 +60,8 @@ def main():
         lines += ['GPU-результат пока отсутствует; готовность кернеля на GPU не заявляется.', '']
     lines += [
         '## Ресурсы и ограничения', '',
-        'Ранние standalone-запросы Kaggle `NvidiaL4` и `NvidiaL4X1` не дали L4. Рабочая конфигурация прежних Gemma-ноутбуков: `NvidiaL4`, источник `gemma-4-developer-agent`, интернет выключен. По правилам Upgraded Accelerators такие привязанные notebooks имеют доступ к L4×4; ставка расхода квоты — 2×. В нашем запуске не загружается модель Gemma, тесты используют только cuda:0. Python-окружение взято из закреплённого образа прежнего notebook; внешние пакеты по сети не устанавливаются.', '',
-        'Использованы синтетические веса с размерами Llama. Модель, QuantLinear, генерация и PPL пока не подключены. Измерений ускорения здесь нет — это отдельный этап 3. Group size и формат INT4 совместимы с этапом 1.', '',
+        'Ранние standalone-запросы Kaggle `NvidiaL4` и `NvidiaL4X1` не дали L4. Рабочая конфигурация прежних Gemma-ноутбуков: `NvidiaL4`, источник `gemma-4-developer-agent`, интернет выключен. По правилам Upgraded Accelerators такие привязанные notebooks имеют доступ к L4×4; квота расходуется по ставке 2×. В нашем запуске не загружается модель Gemma, тесты используют только cuda:0. Python-окружение взято из закреплённого образа прежнего notebook; внешние пакеты по сети не устанавливаются.', '',
+        'Использованы синтетические веса с размерами Llama. Модель, QuantLinear, генерация и PPL пока не подключены. Скорость измеряется на этапе 3. Group size и формат INT4 совместимы с этапом 1.', '',
         '## Воспроизведение', '',
         '```bash\npython -m pip install -e ".[gpu,test]"\npython -m pytest -q\npython scripts/run_task2.py --device cuda --large --output results/task2_gpu_validation.json\n```', '',
         'Требуется NVIDIA sm80+, например L4. Для Kaggle: `python scripts/build_kaggle_task2.py`, затем `kaggle kernels push -p kaggle/task2` и скачивание output. Артефакты первого этапа остаются историческими результатами соответствующей версии исходников.', '',

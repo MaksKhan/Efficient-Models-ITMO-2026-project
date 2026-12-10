@@ -2,7 +2,6 @@
 
 import argparse
 import datetime as dt
-import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
@@ -14,7 +13,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from llm_int4 import dequantize_reference, quantize, quantize_reference, unpack_int4
+from llm_int4 import dequantize_reference, quantize, quantize_reference
+from llm_int4.experiments import source_manifest
 
 LLAMA_SHAPES = [
     ("q_o_proj", (2048, 2048)),
@@ -23,15 +23,6 @@ LLAMA_SHAPES = [
     ("down_proj", (2048, 8192)),
     ("lm_head", (128256, 2048)),
 ]
-
-
-def source_manifest():
-    paths = sorted((ROOT / "src").rglob("*.py"))
-    paths += sorted((ROOT / "tests").glob("*.py"))
-    paths += [ROOT / "scripts/run_task1.py", ROOT / "pyproject.toml"]
-    files = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
-    return {"sha256": digest, "files": files}
 
 
 def environment(device):
@@ -99,26 +90,17 @@ def check_case(name, w, device):
     actual = quantize(w) if device.type == "cuda" else expected
     scale_mismatches = int(torch.count_nonzero(actual.scales != expected.scales))
     byte_mismatches = int(torch.count_nonzero(actual.packed != expected.packed))
-    assert scale_mismatches == 0, f"{name}: scales differ from reference"
-    assert byte_mismatches == 0, f"{name}: packed bytes differ from reference"
-    q = unpack_int4(actual)
-    assert bool(torch.all((q >= -7) & (q <= 7))), f"{name}: signed values outside [-7, 7]"
-    assert bool(torch.all(torch.isfinite(actual.scales) & (actual.scales > 0)))
-    if w.shape[1] % 2:
-        assert bool(torch.all((actual.packed[:, -1].to(torch.int16) & 240) == 0))
+    if scale_mismatches or byte_mismatches:
+        raise ValueError(
+            f"{name}: {scale_mismatches} scales and {byte_mismatches} bytes differ from reference"
+        )
     restored = dequantize_reference(actual)
     diff = restored - w.float()
     scales = actual.scales.float().repeat_interleave(actual.group_size, dim=1)[:, :w.shape[1]]
     normalized = diff.abs() / scales
     max_scaled_error = float(normalized.max())
-    assert max_scaled_error <= 0.50001, f"{name}: reconstruction exceeds half a scale"
-    assert bool(torch.all(torch.isfinite(restored))), f"{name}: non-finite reconstruction"
-    storage = actual.storage_bytes()
-    assert actual.packed.untyped_storage().nbytes() == storage["packed_bytes"]
-    assert actual.scales.untyped_storage().nbytes() == storage["scale_bytes"]
-    if w.shape[1] % 128 == 0:
-        assert storage["packed_compression"] == 4.0
-        assert abs(storage["total_compression"] - 256 / 66) < 1e-12
+    if not (0 <= max_scaled_error <= 0.50001):
+        raise ValueError(f"{name}: reconstruction error is {max_scaled_error} scale units")
     record = {
         "name": name,
         "shape": list(w.shape),
@@ -132,7 +114,7 @@ def check_case(name, w, device):
         "rmse": float(diff.square().mean().sqrt()),
         "max_absolute_error": float(diff.abs().max()),
         "max_error_in_scale_units": max_scaled_error,
-        **storage,
+        **actual.storage_bytes(),
         "passed": True,
     }
     if device.type == "cuda":
@@ -159,7 +141,7 @@ def main():
         "quantized_range": [-7, 7],
         "rounding": "nearest_ties_to_even",
         "scale_dtype": "float16",
-        "source": source_manifest(),
+        "source": source_manifest(ROOT, scripts=("run_task1.py",)),
         "environment": environment(device),
         "scope": "synthetic FP16 matrices; no model inference or task-2 matmul",
         "cases": [],

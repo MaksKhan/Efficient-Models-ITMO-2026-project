@@ -4,7 +4,7 @@
 
 Одна L4, одна и та же Llama и весь тест WikiText-2; BF16 и INT4 запускаются
 последовательно. INT4-вариант использует только собственные кернели этапов
-1–2, без bitsandbytes, GPTQ, AWQ или runtime Unsloth.
+1-2, без bitsandbytes, GPTQ, AWQ или runtime Unsloth.
 
 | Показатель | BF16 | Наш INT4 |
 |---|---:|---:|
